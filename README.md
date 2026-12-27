@@ -29,6 +29,19 @@ Today every MCP server is wired independently in each client's config (`opencode
     process)     process)    process)                  process)
 ```
 
+## Screenshots
+
+The local dashboard (`marina start`, default `http://127.0.0.1:4310`) — dark theme, no external assets, no telemetry:
+
+![Marina dashboard Overview: runtime control center with tools/adapters KPIs and system health](docs/screenshots/dashboard-overview.png)
+
+**Overview** — live configuration, runtime metrics (589 tools · 34 adapters ready), system health, and per-adapter external-MCP toggles.
+
+|  |  |
+|---|---|
+| ![Marina Spec Kit: guided planning cards, feature list with spec/plan/tasks status](docs/screenshots/dashboard-spec-kit.png)<br>**Spec Kit** — beginner-friendly planning: guide steps, feature/bugfix/assessment cards, live task progress. | ![Marina Adapters: own-first adapter table with status, kind, tool counts, risk](docs/screenshots/dashboard-adapters.png)<br>**Adapters** — own-first table (43 adapters · 34 ready) with status/kind/tools/risk and enable/edit actions. |
+| ![Marina Tools & playground: tool catalog with JSON arguments editor and result pane](docs/screenshots/dashboard-tools.png)<br>**Tools & playground** — browse all 589 tools, edit JSON arguments, call with full policy checks. | ![Marina LSP servers: language server management table with availability and install actions](docs/screenshots/dashboard-lsp.png)<br>**LSP servers** — 79 recipes with detection, managed installs, info guides, and smoke checks. |
+
 ## Install
 
 **Prerequisites:** Node.js **>= 20** (`node --version`; Node **22+ recommended** — the `sqlite-own` adapter needs `node:sqlite` (Node 22.5+) and `browser-own` needs the global WebSocket client (Node 22+, or Node 20 with `--experimental-websocket`)). Optional: `git` (git-backed tools), `uv`/`uvx` (only for external PyPI adapters — `marina doctor` requires it only when such an adapter is enabled). Marina itself has **zero runtime dependencies**, so a clone runs with plain Node.
