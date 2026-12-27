@@ -395,7 +395,10 @@ test('Powerful coding tools: git_blame ranges + package.json script discovery/va
     const browserAdapter = OWN_FACTORIES['browser-own']({ allowDataUrls: true }, { projectDir: dir });
     const bFind = (n) => browserAdapter.tools.find((t) => t.name === n);
     const bStatus = JSON.parse((await bFind('browser_status').handler({})).content[0].text);
-    if (bStatus.available) {
+    if (bStatus.available && typeof WebSocket === 'undefined') {
+      await assert.rejects(() => bFind('browser_launch').handler({}), /global WebSocket/, 'Node <22 without --experimental-websocket must fail with a clear error, not a ReferenceError');
+    }
+    if (bStatus.available && typeof WebSocket !== 'undefined') {
       await bFind('browser_launch').handler({});
       try {
         await bFind('browser_goto').handler({ url: 'data:text/html,' + encodeURIComponent('<title>Pass12</title><p id="msg">hello-marina-wait</p>') });

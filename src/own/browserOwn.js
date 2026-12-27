@@ -128,6 +128,7 @@ function createBrowserOwnAdapter(cfg, ctx) {
       await closeBrowser();
       const exe = findBrowser(cfg);
       if (!exe) throw new Error('No Chrome/Edge/Chromium executable found. Set config.executable or CHROME_PATH/MARINA_BROWSER_PATH.');
+      if (typeof WebSocket === 'undefined') throw new Error('browser-own needs the global WebSocket client (Node >= 22, or Node 20 with --experimental-websocket)');
       state.executable = exe;
       const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-browser-'));
       state.userDataDir = userDataDir;
