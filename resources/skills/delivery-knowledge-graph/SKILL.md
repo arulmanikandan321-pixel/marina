@@ -18,7 +18,7 @@ tool, patched for the LLM/visualization issues hit in practice.
 
 ## Setup (scratch dir, NOT the repo)
 ```powershell
-$scratch = "C:\Users\arulm\AppData\Local\Temp\opencode\ai-knowledge-graph"
+$scratch = Join-Path $env:TEMP 'opencode\ai-knowledge-graph'
 git clone --depth 1 https://github.com/robert-mcdermott/ai-knowledge-graph.git $scratch
 cd $scratch
 uv venv --python 3.12 .venv          # project requires-python >= 3.12

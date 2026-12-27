@@ -33,8 +33,20 @@ function evaluate(policy, adapterId, toolName, args) {
     if (matches(rule.deny, toolName) || matches(rule.deny, adapterId + '__' + toolName)) allowed = false;
   }
   if (allowed && rule && Array.isArray(rule.argsDeny) && rule.argsDeny.length) {
-    const serialized = JSON.stringify(args || {});
-    if (rule.argsDeny.some((pat) => serialized.includes(String(pat)))) allowed = false;
+    // Whitespace-normalized matching over individual string values (plus the
+    // serialized form): "rm  -rf" / "rm\t-rf" must not slip past a "rm -rf" deny
+    // pattern the way a plain JSON substring check allowed.
+    const norm = (s) => String(s).replace(/\s+/g, ' ');
+    const strings = [];
+    const collect = (v, depth) => {
+      if (depth > 6 || strings.length > 200) return;
+      if (typeof v === 'string') strings.push(v);
+      else if (Array.isArray(v)) for (const x of v) collect(x, depth + 1);
+      else if (v && typeof v === 'object') for (const x of Object.values(v)) collect(x, depth + 1);
+    };
+    collect(args || {}, 0);
+    const corpus = [JSON.stringify(args || {}), ...strings].map(norm);
+    if (rule.argsDeny.some((pat) => { const p = norm(String(pat)); return p !== '' && corpus.some((c) => c.includes(p)); })) allowed = false;
   }
   const requireConfirm = !!(rule && rule.requireConfirm === true);
   const maxOutputChars = rule && Number.isFinite(Number(rule.maxOutputChars)) ? Math.max(1000, Number(rule.maxOutputChars)) : 60000;

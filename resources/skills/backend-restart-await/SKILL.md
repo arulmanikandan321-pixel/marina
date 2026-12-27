@@ -22,7 +22,7 @@ pattern is:
 # ONE command: kill listeners -> start -> health-poll -> login -> test
 Get-NetTCPConnection -LocalPort 3006 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }
 Start-Sleep -Milliseconds 1200
-$proc = Start-Process -FilePath node -ArgumentList 'lib/backend/server.js' -WorkingDirectory 'C:\Users\arulm\Downloads\delivery_app' -RedirectStandardOutput 'C:\Users\arulm\Downloads\delivery_app\server_e2e_out.log' -RedirectStandardError 'C:\Users\arulm\Downloads\delivery_app\server_e2e_err.log' -PassThru
+$proc = Start-Process -FilePath node -ArgumentList 'lib/backend/server.js' -WorkingDirectory '<your-project-dir>' -RedirectStandardOutput '<your-project-dir>\server_e2e_out.log' -RedirectStandardError '<your-project-dir>\server_e2e_err.log' -PassThru
 Set-Content -Path '.server_pid' -Value $proc.Id
 $up=$false; for($i=0;$i -lt 40;$i++){ Start-Sleep -Milliseconds 700; try { $r = Invoke-WebRequest -Uri http://loopback-host:3006/api/health -UseBasicParsing -TimeoutSec 3; $body = $r.Content | ConvertFrom-Json; if ($body.status -eq 'ok') { $up=$true; break } } catch {} }
 if(-not $up){ "DOWN"; Get-Content server_e2e_err.log -Tail 8; exit 1 }
@@ -70,7 +70,7 @@ Start-Sleep -Milliseconds 1000
 ## Start + bounded health poll (single command, no hang)
 
 ```powershell
-$proc = Start-Process -FilePath node -ArgumentList 'lib/backend/server.js' -WorkingDirectory 'C:\Users\arulm\Downloads\delivery_app' -RedirectStandardOutput 'C:\Users\arulm\Downloads\delivery_app\server_e2e_out.log' -RedirectStandardError 'C:\Users\arulm\Downloads\delivery_app\server_e2e_err.log' -PassThru
+$proc = Start-Process -FilePath node -ArgumentList 'lib/backend/server.js' -WorkingDirectory '<your-project-dir>' -RedirectStandardOutput '<your-project-dir>\server_e2e_out.log' -RedirectStandardError '<your-project-dir>\server_e2e_err.log' -PassThru
 Set-Content -Path '.server_pid' -Value $proc.Id
 # Bounded poll — max ~25s total, checks every 700ms; if up, print UP and BREAK.
 $up = $false

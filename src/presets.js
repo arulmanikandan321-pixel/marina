@@ -43,6 +43,8 @@ const READ_ONLY_DENY = [
   'dev-tools__run_npm_test', 'dev-tools__run_node_test', 'dev-tools__run_tsc', 'dev-tools__run_package_script', 'dev-tools__run_npm_audit', 'dev-tools__run_semgrep', 'dev-tools__npm_outdated',
   // Fast-Anything workload execution (scan/resources/run spawn the supplied workload command)
   'fast-anything__fast_anything_scan', 'fast-anything__fast_anything_resources', 'fast-anything__fast_anything_run',
+  // http-client sends caller-chosen methods/bodies to arbitrary hosts; read-only modes must not mutate outbound HTTP
+  'http-client__*',
   // Workflow persistence (thinking sessions + reset write workflows.json)
   'workflow__plan_create', 'workflow__plan_update_step', 'workflow__think_step', 'workflow__think_reset', 'workflow__checkpoint_save', 'workflow__checkpoint_restore',
   // Browser automation / interactive browser state

@@ -20,8 +20,11 @@ function writeFileAtomicSync(target, data, opts = {}) {
   // is given (avoids widening 0600 config/secret files on replacement).
   let mode = opts.mode;
   if (mode == null && process.platform !== 'win32') {
+    // New files are private by default (0600): state/config/audit files can hold
+    // secrets or sensitive arguments and must not be world-readable via umask.
+    mode = 0o600;
     // Follow a symlinked target so the replacement keeps the real file's mode.
-    try { const st = fs.statSync(target); if (st.isFile()) mode = st.mode & 0o777; } catch (_) { /* new file */ }
+    try { const st = fs.statSync(target); if (st.isFile()) mode = st.mode & 0o777; } catch (_) { /* new file: keep 0600 */ }
   }
   const tmpDir = fs.mkdtempSync(path.join(dir, '.marina-tmp-'));
   // Only clean up paths that were validated as our own temp dir; never touch a

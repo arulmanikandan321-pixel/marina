@@ -129,3 +129,10 @@ Include: affected file/version, reproduction, and impact.
 - Upstream API error bodies (Stripe/Sentry/PostHog/Figma) are returned as capped, token-
   redacted text; Marina does not HTML-escape third-party error content, so render tool
   output as plain text.
+- LSP release installs download official upstream release assets over HTTPS with Marina's
+  own archive hardening, but release specifications do not yet pin SHA-256 hashes (and a
+  few use mutable `latest`/snapshot URLs). Treat installed language-server binaries as
+  untrusted downloads from their upstream publishers, exactly like any other installer.
+- New state/config/audit files are created owner-only (`0600`) on POSIX; files that
+  already exist keep their previous mode on rewrite. On Windows, default user-profile
+  ACLs apply.

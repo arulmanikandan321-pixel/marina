@@ -128,7 +128,7 @@ more than once without a NEW result, STOP and apply this skill.
   A PowerShell here-string parse error is NOT a reason to stop — it just means switch
   to a file-based approach (write inputs to a temp file, then diff) and finish.
 - **If a command fails to parse, simplify it** (write lists to
-  `C:\Users\arulm\AppData\Local\Temp\opencode\*.txt`, use `Compare-Object`/`Where-Object`
+  `%TEMP%\opencode\*.txt`, use `Compare-Object`/`Where-Object`
   on files) rather than abandoning the comparison.
 - **Finish what you started.** If you began a multi-step task (e.g. diffing the 154-model
   Prisma schema against a user list), complete the comparison and report the result in
@@ -155,7 +155,7 @@ more than once without a NEW result, STOP and apply this skill.
 - **StateNotifier can be constructed directly** in Flutter tests (no
   ProviderContainer needed) when the notifier's constructor deps are plain values:
   `AvailabilityNotifier(GovernanceStatus(GovernanceState.forceOffline))`.
-- **semgrep on this machine needs PATH + reinstall**: python -m semgrep is broken (1.38+ deprecation errors, exit 2); the semgrep.exe wrapper needs pysemgrep.exe on PATH (C:\Users\arulm\AppData\Roaming\Python\Python314\Scripts). If xecuting pysemgrep failed, run pip install -U semgrep then prepend that Scripts dir to PATH for the scan command. Verify with a synthetic bad file (negative control) before trusting a clean result.
+- **semgrep on this machine needs PATH + reinstall**: python -m semgrep is broken (1.38+ deprecation errors, exit 2); the semgrep.exe wrapper needs pysemgrep.exe on PATH (your Python `Scripts` directory). If xecuting pysemgrep failed, run pip install -U semgrep then prepend that Scripts dir to PATH for the scan command. Verify with a synthetic bad file (negative control) before trusting a clean result.
 - **semgrep: top-level sibling pattern-not does NOT combine** (verified 1.176): pattern: + pattern-not: as siblings silently ignores the negation. Always use the explicit patterns: list form (- pattern:, - pattern-not:). Same for pattern-either mixes.
 - **semgrep metavariables are SHARED across pattern/pattern-not**: pattern: $X.price * $Y + pattern-not: $X.price * $Y.quantity never excludes (Y binds to the full right side, so $Y.quantity can't match). Either use fresh names AND the patterns-list form, or express the carve-out with pattern-not-regex.
 - **Set-Content default encoding can silently break rule/config files**: a UTF-16-written semgrep rule file parses but patterns misbehave (a pattern-not test falsely passed). Write rule/config files via the file-write tool or python io.open with explicit utf-8, never Set-Content for such files.

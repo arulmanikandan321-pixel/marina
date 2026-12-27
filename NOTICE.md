@@ -1,8 +1,25 @@
-# Third-party notices (attribution only — no third-party code is bundled)
+# Third-party notices (attribution — bundled skill content documented below; no third-party MCP server code is bundled)
 
 Marina (MIT) launches third-party MCP servers from their own packages at the user's request.
-Nothing listed here is copied into, linked into, or distributed with Marina's source or installers.
+Nothing in the server table below is copied into, linked into, or distributed with Marina's source or installers.
 Names and licenses are recorded for attribution and transparency.
+
+## Bundled skill content (`resources/skills/`)
+
+The `skills` adapter also ships a bundled library of community skill content (SKILL.md folders,
+references, and supporting files) under `resources/skills/`, read at runtime as the
+"marina bundled skills" root. This content is **not** Marina code and is **not** relicensed
+under Marina's MIT LICENSE:
+
+- Each skill retains its original author's copyright and its own license terms, recorded in
+  that skill's `LICENSE` file and/or its frontmatter `license` field where present.
+- Most bundled skills carry Apache-2.0 or MIT terms; check the individual skill folder
+  before redistributing modified copies.
+- No skill in the current bundle declares a GPL license, and no GPL code is bundled.
+- Marina does not execute bundled skill scripts itself; skill files are instructions and
+  reference content for agents, loaded as MCP resources/prompts.
+
+Bundled-skill attribution corrections are welcome via an issue; please name the skill folder.
 
 | Project / package | Maintainer | License | Used as |
 |---|---|---|---|

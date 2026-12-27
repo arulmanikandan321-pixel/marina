@@ -5,7 +5,7 @@
 - **License:** MIT (this project's own code only)
 - **Status:** v1.0.0 — core complete (own adapters, dashboard, MCP host; see `docs/ROADMAP.md`); published on GitHub: [arulmanikandan321-pixel/marina](https://github.com/arulmanikandan321-pixel/marina)
 - **Free forever core:** the CLI, the host/router, the dashboard and our own adapters.
-- **No third-party code is vendored here.** Third-party MCP servers are *launched as separate processes* using their published packages (see `PERMISSIONS.md`). **Serena (GPL-3.0-or-later) is never bundled or copied into Marina's source, tarball, or Docker image** — users install and launch it themselves if they want it.
+- **No third-party MCP server code is vendored here.** Third-party MCP servers are *launched as separate processes* using their published packages (see `PERMISSIONS.md`). The bundled skills library under `resources/skills/` is community skill *content* — each skill keeps its own license and attribution (see `NOTICE.md`). **Serena (GPL-3.0-or-later) is never bundled or copied into Marina's source, tarball, or Docker image** — users install and launch it themselves if they want it.
 
 ## Why Marina
 
@@ -34,7 +34,7 @@ Today every MCP server is wired independently in each client's config (`opencode
 - **One endpoint for everything** — connect your MCP client once (stdio or Streamable HTTP) and reach every tool, resource, and prompt through Marina, instead of wiring each server into each client separately.
 - **34 own adapters, 565 tools, built in** — file/code tools, Git, browser automation, databases, dev tools, LSP orchestration, GitHub REST, memory, and more work immediately after install: no downloads, no containers, no accounts, works fully offline.
 - **Zero runtime dependencies** — plain Node.js >= 20, one clone/installer command, runs the same on Windows, macOS, and Linux. No admin rights needed.
-- **Clean-room and license-safe** — all Marina code is MIT; third-party servers are launched as separate processes from their published packages, and GPL components are never bundled — the own adapters even cover the full Serena-style capability set on their own.
+- **Clean-room and license-safe** — Marina's own code is MIT; third-party servers are launched as separate processes from their published packages, bundled skill content keeps its own per-skill licenses (see `NOTICE.md`), and GPL components are never bundled — the own adapters even cover the full Serena-style capability set on their own.
 - **Beginner-friendly local dashboard** — guided "Start here" walkthroughs in plain language, dark/light themes, command palette (`Ctrl/Cmd+K`), live health/KPI views — all local, zero external assets, no telemetry.
 - **Plan before you build** — the built-in Spec Kit workspace turns ideas, features, and bug reports into simple planning files (`.specify/`) with step-by-step to-do lists you can tick off, per project.
 - **Safety by default** — modes from read-only planning to interactive confirmations, per-tool policy rules, a redaction-aware audit log, and secrets that stay on your machine (redacted in views, exports, and logs).
@@ -54,12 +54,12 @@ The local dashboard (`marina start`, default `http://127.0.0.1:4310`) — dark t
 
 ![Marina dashboard Overview: runtime control center with tools/adapters KPIs and system health](docs/screenshots/dashboard-overview.png)
 
-**Overview** — live configuration, runtime metrics (589 tools · 34 adapters ready), system health, and per-adapter external-MCP toggles.
+**Overview** — live configuration, runtime metrics, system health, and per-adapter external-MCP toggles. _(Screenshots show a configured workspace; a fresh install starts with the 34 own adapters / 565 tools.)_
 
 |  |  |
 |---|---|
-| ![Marina Spec Kit: guided planning cards, feature list with spec/plan/tasks status](docs/screenshots/dashboard-spec-kit.png)<br>**Spec Kit** — beginner-friendly planning: guide steps, feature/bugfix/assessment cards, live task progress. | ![Marina Adapters: own-first adapter table with status, kind, tool counts, risk](docs/screenshots/dashboard-adapters.png)<br>**Adapters** — own-first table (43 adapters · 34 ready) with status/kind/tools/risk and enable/edit actions. |
-| ![Marina Tools & playground: tool catalog with JSON arguments editor and result pane](docs/screenshots/dashboard-tools.png)<br>**Tools & playground** — browse all 589 tools, edit JSON arguments, call with full policy checks. | ![Marina LSP servers: language server management table with availability and install actions](docs/screenshots/dashboard-lsp.png)<br>**LSP servers** — 79 recipes with detection, managed installs, info guides, and smoke checks. |
+| ![Marina Spec Kit: guided planning cards, feature list with spec/plan/tasks status](docs/screenshots/dashboard-spec-kit.png)<br>**Spec Kit** — beginner-friendly planning: guide steps, feature/bugfix/assessment cards, live task progress. | ![Marina Adapters: own-first adapter table with status, kind, tool counts, risk](docs/screenshots/dashboard-adapters.png)<br>**Adapters** — own-first table with status/kind/tools/risk and enable/edit actions. |
+| ![Marina Tools & playground: tool catalog with JSON arguments editor and result pane](docs/screenshots/dashboard-tools.png)<br>**Tools & playground** — browse every aggregated tool, edit JSON arguments, call with full policy checks. | ![Marina LSP servers: language server management table with availability and install actions](docs/screenshots/dashboard-lsp.png)<br>**LSP servers** — 79 recipes with detection, managed installs, info guides, and smoke checks. |
 
 ## Install
 

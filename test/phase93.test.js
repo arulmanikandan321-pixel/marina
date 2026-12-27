@@ -255,7 +255,9 @@ test('filesystem: negative maxBytes, read errors, hardlink-via-symlink, search s
     if (linked) {
       const link = path.join(dir, 'link.txt');
       try { fs.symlinkSync(hard, link, 'file'); } catch (_) { /* ignore */ }
-      if (fs.existsSync(link) || fs.lstatSync(link)) {
+      let linkLst = null;
+      try { linkLst = fs.lstatSync(link); } catch (_) { linkLst = null; }
+      if (linkLst) {
         const viaLink = await tool(adapter, 'read_file').handler({ path: link });
         assert.equal(viaLink.isError, true, 'symlink to hardlinked file refused');
         assert.match(viaLink.content[0].text, /hardlinked/);

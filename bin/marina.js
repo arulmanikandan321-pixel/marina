@@ -30,7 +30,7 @@ Usage:
   marina mcp [--http [--host H] [--port 4312] [--token S]] [--dashboard]   Serve one aggregated MCP endpoint (stdio; or Streamable HTTP POST /mcp — non-loopback --host requires --token/MARINA_MCP_TOKEN unless MARINA_ALLOW_INSECURE_MCP=1; --dashboard / MARINA_AUTO_DASHBOARD=1 opens the dashboard popup for stdio sessions)
   marina list-tools                Print aggregated tool names
   marina search-tools <query> [--adapter A] [--limit N] [--json]   Ranked keyword search over tool names/descriptions (zero-dep)
-  marina call <tool> [jsonArgs]    Call one tool once (e.g. marina call filesystem__list_dir '{"path":"."}')
+  marina call <tool> [jsonArgs]    Call one tool once (e.g. marina call filesystem_list_dir '{"path":"."}')
   marina export opencode [--out F] Merge a marina entry into opencode.json (opt-in)
   marina export claude [--out F]   Write a Claude Desktop mcpServers.marina entry (opt-in)
   marina export generic            Print a generic MCP client config snippet

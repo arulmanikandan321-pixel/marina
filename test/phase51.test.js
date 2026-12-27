@@ -84,6 +84,12 @@ test('lspInstall installs into $MARINA_HOME/lsp-servers (fake runner), makes ser
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p51b-'));
   const project = path.join(home, 'proj'); fs.mkdirSync(project, { recursive: true });
   const env = { ...process.env, MARINA_HOME: home };
+  // Stub `go` on PATH so the gopls install path is exercised on machines without a Go toolchain.
+  const fakeBin = path.join(home, 'fakebin'); fs.mkdirSync(fakeBin, { recursive: true });
+  if (process.platform === 'win32') fs.writeFileSync(path.join(fakeBin, 'go.cmd'), '@echo off\r\ngo version\r\n', 'utf8');
+  else { fs.writeFileSync(path.join(fakeBin, 'go'), '#!/bin/sh\necho "go version go1.22.0 linux"\n', 'utf8'); fs.chmodSync(path.join(fakeBin, 'go'), 0o755); }
+  env.PATH = fakeBin + path.delimiter + (env.PATH || env.Path || '');
+  env.Path = env.PATH;
   const calls = [];
   const runner = async (exe, args, opts) => {
     calls.push({ exe, args });

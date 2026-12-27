@@ -114,3 +114,57 @@ test('dashboard audit API: status/adapter/tool/q filters narrow entries, total c
     rmDir(root);
   }
 });
+
+test('policy argsDeny: whitespace variants of a denied pattern are blocked', () => {
+  const policy = require('../src/policy');
+  const rule = { default: 'allow', perTool: { 'a__t': { argsDeny: ['rm -rf'] } } };
+  assert.equal(policy.evaluate(rule, 'a', 't', { c: 'rm -rf /' }).allowed, false);
+  assert.equal(policy.evaluate(rule, 'a', 't', { c: 'rm  -rf /' }).allowed, false, 'double space must not bypass');
+  assert.equal(policy.evaluate(rule, 'a', 't', { c: 'rm\t-rf /' }).allowed, false, 'tab must not bypass');
+  assert.equal(policy.evaluate(rule, 'a', 't', { nested: { cmd: 'echo rm\n-rf /' } }).allowed, false, 'newline inside nested string must not bypass');
+  assert.equal(policy.evaluate(rule, 'a', 't', { c: 'rm -r /' }).allowed, true, 'non-matching command stays allowed');
+});
+
+test('planning mode denies http-client outbound mutation tools', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p166plan-'));
+  const marina = new Marina({
+    projectDir: dir, mode: 'planning',
+    adapters: { 'http-client': { enabled: true, allowedDomains: ['example.com'] } },
+    policy: { default: 'allow', perTool: {} }, audit: { enabled: false },
+  }, { log: () => {} });
+  try {
+    await marina.init();
+    const r = await marina.call('http_client_http_request', { url: 'https://example.com/', method: 'POST', body: 'x' });
+    assert.equal(r.isError, true);
+    assert.match(r.content[0].text, /Disabled by Marina mode/);
+  } finally { marina.stop(); rmDir(dir); }
+});
+
+test('atomic write: new files are 0600 on POSIX (existing files keep their mode)', async (t) => {
+  if (process.platform === 'win32') { t.skip('POSIX file modes only'); return; }
+  const { writeFileAtomicSync } = require('../src/atomicWrite');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p166mode-'));
+  try {
+    const fresh = path.join(dir, 'state.json');
+    writeFileAtomicSync(fresh, '{}');
+    assert.equal(fs.statSync(fresh).mode & 0o777, 0o600, 'new file must be owner-only');
+    fs.chmodSync(fresh, 0o644);
+    writeFileAtomicSync(fresh, '{"a":1}');
+    assert.equal(fs.statSync(fresh).mode & 0o777, 0o644, 'existing file mode preserved on rewrite');
+  } finally { rmDir(dir); }
+});
+
+test('provenance docs stay honest: bundled skills documented, no-vendoring claim scoped to MCP servers', () => {
+  const read = (p) => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
+  const notice = read('NOTICE.md');
+  assert.ok(notice.includes('Bundled skill content'), 'NOTICE documents resources/skills');
+  assert.ok(notice.includes('resources/skills/'), 'NOTICE names the bundled skills path');
+  const permissions = read('PERMISSIONS.md');
+  assert.ok(!permissions.includes('nothing copied into Marina'), 'PERMISSIONS no longer denies bundled skills exist');
+  assert.ok(permissions.includes('resources/skills/'), 'PERMISSIONS skills row describes the bundled library');
+  const readme = read('README.md');
+  assert.ok(!readme.includes('No third-party code is vendored here'), 'README over-claim removed');
+  assert.ok(readme.includes('No third-party MCP server code is vendored'), 'README scopes the claim to MCP servers');
+  const pkg = JSON.parse(read('package.json'));
+  assert.ok(pkg.files.includes('resources/'), 'npm package includes the bundled skills library');
+});

@@ -45,7 +45,7 @@ function record(entry) {
   try {
     const day = new Date().toISOString().slice(0, 10);
     const file = path.join(auditDir(), 'audit-' + day + '.jsonl');
-    fs.appendFileSync(file, JSON.stringify(entry) + '\n', 'utf8');
+    fs.appendFileSync(file, JSON.stringify(entry) + '\n', { encoding: 'utf8', mode: 0o600 });
   } catch (_) { /* audit must never break a tool call */ }
 }
 
