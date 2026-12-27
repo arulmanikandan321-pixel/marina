@@ -49,11 +49,13 @@ test('db-query: read-only SQL guard blocks INTO/nextval/pg_read_file/EXPLAIN ANA
   } finally { rmDir(dir); }
 });
 
-test('sqlite-own: database/sidecar containment and symlink/hardlink refusal', async () => {
+test('sqlite-own: database/sidecar containment and symlink/hardlink refusal', async (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p94sq-'));
   const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p94sqout-'));
   try {
-    const { DatabaseSync } = require('node:sqlite');
+    let DatabaseSync = null;
+    try { ({ DatabaseSync } = require('node:sqlite')); } catch (_) { DatabaseSync = null; }
+    if (!DatabaseSync) { t.skip('node:sqlite needs Node >= 22.5'); return; }
     const goodDb = path.join(dir, 'app.db');
     const db = new DatabaseSync(goodDb);
     db.exec("CREATE TABLE t(x TEXT); INSERT INTO t VALUES ('inside');");

@@ -242,11 +242,13 @@ test('popup log URL redaction, installer latest version, httpMcp CRLF SSE, MCP c
   } finally { rmDir(dir); }
 });
 
-test('sqlite-own exec reports changes and query rejects multi-statement SQL', async () => {
+test('sqlite-own exec reports changes and query rejects multi-statement SQL', async (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p41sq-'));
   try {
     const dbPath = path.join(dir, 'data.db');
-    const { DatabaseSync } = require('node:sqlite');
+    let DatabaseSync = null;
+    try { ({ DatabaseSync } = require('node:sqlite')); } catch (_) { DatabaseSync = null; }
+    if (!DatabaseSync) { t.skip('node:sqlite needs Node >= 22.5'); return; }
     const db = new DatabaseSync(dbPath);
     db.exec("CREATE TABLE items(id INTEGER PRIMARY KEY, name TEXT); INSERT INTO items(name) VALUES ('a');");
     db.close();

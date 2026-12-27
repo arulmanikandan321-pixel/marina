@@ -35,11 +35,22 @@ test('cross-OS path guards: case-insensitive on win32/darwin, case-sensitive on 
     const spec = path.join(dir, '.specify');
     fs.mkdirSync(spec);
     fs.writeFileSync(path.join(spec, 'state.json'), '{}');
-    withPlatform('darwin', () => {
-      const res = removeProjectSpecKit(dir.toUpperCase());
-      assert.equal(res.removed, true, 'macOS cleanup removes .specify via case-variant project path');
-    });
-    assert.equal(fs.existsSync(spec), false);
+    if (process.platform === 'linux') {
+      // Simulated-darwin platform override cannot change the real case-sensitive
+      // filesystem: the case-variant path simply does not exist here, so cleanup
+      // must refuse (case-insensitive behavior is verified on win32/darwin hosts).
+      withPlatform('darwin', () => {
+        const res = removeProjectSpecKit(dir.toUpperCase());
+        assert.equal(res.removed, false, 'case-variant path does not exist on a case-sensitive filesystem');
+      });
+      assert.equal(fs.existsSync(spec), true);
+    } else {
+      withPlatform('darwin', () => {
+        const res = removeProjectSpecKit(dir.toUpperCase());
+        assert.equal(res.removed, true, 'macOS cleanup removes .specify via case-variant project path');
+      });
+      assert.equal(fs.existsSync(spec), false);
+    }
   } finally { rmDir(dir); }
 });
 

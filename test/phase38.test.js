@@ -132,19 +132,22 @@ test('new own adapters work offline: code-memory graph, deps-audit manifest, web
     assert.equal(upd.progress.done, 1);
     assert.equal((await callParsed(wf, 'plan_list', {})).total, 1);
 
-    // sqlite own
-    const dbPath = path.join(dir, 'app.db');
-    const { DatabaseSync } = require('node:sqlite');
-    const db = new DatabaseSync(dbPath); db.exec("CREATE TABLE items(id INTEGER PRIMARY KEY, name TEXT); INSERT INTO items(name) VALUES ('x'),('y');"); db.close();
-    const sq = OWN_FACTORIES['sqlite-own']({ database: dbPath }, { projectDir: dir });
-    const tables = await callParsed(sq, 'sqlite_tables', { counts: true });
-    assert.equal(tables.tables[0].name, 'items');
-    assert.equal(tables.tables[0].rows, 2);
-    const q = await callParsed(sq, 'sqlite_query', { sql: 'select * from items order by id' });
-    assert.equal(q.rows, 2);
-    const denied = await callJson(sq, 'sqlite_exec', { sql: "update items set name='z'", confirm: true });
-    assert.equal(denied.isError, true);
-    assert.match(denied.body, /writes are disabled/);
+    // sqlite own (node:sqlite needs Node >= 22.5; skip only this block on Node 20)
+    let DatabaseSync = null;
+    try { ({ DatabaseSync } = require('node:sqlite')); } catch (_) { DatabaseSync = null; }
+    if (DatabaseSync) {
+      const dbPath = path.join(dir, 'app.db');
+      const db = new DatabaseSync(dbPath); db.exec("CREATE TABLE items(id INTEGER PRIMARY KEY, name TEXT); INSERT INTO items(name) VALUES ('x'),('y');"); db.close();
+      const sq = OWN_FACTORIES['sqlite-own']({ database: dbPath }, { projectDir: dir });
+      const tables = await callParsed(sq, 'sqlite_tables', { counts: true });
+      assert.equal(tables.tables[0].name, 'items');
+      assert.equal(tables.tables[0].rows, 2);
+      const q = await callParsed(sq, 'sqlite_query', { sql: 'select * from items order by id' });
+      assert.equal(q.rows, 2);
+      const denied = await callJson(sq, 'sqlite_exec', { sql: "update items set name='z'", confirm: true });
+      assert.equal(denied.isError, true);
+      assert.match(denied.body, /writes are disabled/);
+    }
 
     assert.deepEqual(parseRedisUrl('redis://:secret@127.0.0.1:6380/2'), { host: '127.0.0.1', port: 6380, username: '', password: 'secret', db: 2 });
 

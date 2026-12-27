@@ -361,16 +361,19 @@ test('Powerful coding tools: git_blame ranges + package.json script discovery/va
     assert.ok(est.topFiles.length > 0);
     assert.ok(est.byExtension['.js'] && est.byExtension['.js'].tokens > 0);
     const litePath = path.join(dir, 'pass12.db');
-    const { DatabaseSync } = require('node:sqlite');
-    const lite = new DatabaseSync(litePath);
-    lite.exec('CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT); CREATE UNIQUE INDEX idx_users_email ON users(email);');
-    lite.close();
-    const liteAdapter = OWN_FACTORIES['sqlite-own']({ database: litePath }, { projectDir: dir });
-    const liteIndexesTool = liteAdapter.tools.find((t) => t.name === 'sqlite_indexes');
-    assert.ok(liteIndexesTool, 'sqlite_indexes tool exists');
-    const liteIndexes = JSON.parse((await liteIndexesTool.handler({ database: litePath })).content[0].text);
-    assert.equal(liteIndexes.ok, true);
-    assert.ok(liteIndexes.indexes.some((i) => i.name === 'idx_users_email' && i.unique === true && i.columns.includes('email')));
+    let DatabaseSync = null;
+    try { ({ DatabaseSync } = require('node:sqlite')); } catch (_) { DatabaseSync = null; }
+    if (DatabaseSync) {
+      const lite = new DatabaseSync(litePath);
+      lite.exec('CREATE TABLE users (id INTEGER PRIMARY KEY, email TEXT); CREATE UNIQUE INDEX idx_users_email ON users(email);');
+      lite.close();
+      const liteAdapter = OWN_FACTORIES['sqlite-own']({ database: litePath }, { projectDir: dir });
+      const liteIndexesTool = liteAdapter.tools.find((t) => t.name === 'sqlite_indexes');
+      assert.ok(liteIndexesTool, 'sqlite_indexes tool exists');
+      const liteIndexes = JSON.parse((await liteIndexesTool.handler({ database: litePath })).content[0].text);
+      assert.equal(liteIndexes.ok, true);
+      assert.ok(liteIndexes.indexes.some((i) => i.name === 'idx_users_email' && i.unique === true && i.columns.includes('email')));
+    }
     const http = require('node:http');
     const rssSrv = http.createServer((req, res) => {
       res.writeHead(200, { 'content-type': 'application/rss+xml' });

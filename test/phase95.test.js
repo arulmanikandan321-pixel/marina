@@ -264,15 +264,18 @@ test('sqlite-own: explicit roots exclude projectDir and redis RESP parser reject
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p95sq-'));
   const other = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p95sqother-'));
   try {
-    const { DatabaseSync } = require('node:sqlite');
-    const dbPath = path.join(dir, 'app.db');
-    const db = new DatabaseSync(dbPath);
-    db.exec('CREATE TABLE t(x TEXT)');
-    db.close();
-    const ad = OWN_FACTORIES['sqlite-own']({ database: dbPath, roots: [other] }, { projectDir: dir });
-    const r = await tool(ad, 'sqlite_tables').handler({});
-    assert.equal(r.isError, true);
-    assert.match(r.content[0].text, /outside allowed roots/);
+    let DatabaseSync = null;
+    try { ({ DatabaseSync } = require('node:sqlite')); } catch (_) { DatabaseSync = null; }
+    if (DatabaseSync) {
+      const dbPath = path.join(dir, 'app.db');
+      const db = new DatabaseSync(dbPath);
+      db.exec('CREATE TABLE t(x TEXT)');
+      db.close();
+      const ad = OWN_FACTORIES['sqlite-own']({ database: dbPath, roots: [other] }, { projectDir: dir });
+      const r = await tool(ad, 'sqlite_tables').handler({});
+      assert.equal(r.isError, true);
+      assert.match(r.content[0].text, /outside allowed roots/);
+    }
   } finally { rmDir(dir); rmDir(other); }
 
   let p = createRespParser(64);

@@ -225,7 +225,9 @@ async function cmdDoctor(argv) {
   else checks.push({ name: 'node:sqlite (sqlite-own)', ok: true, skipped: true, detail: 'needs Node >= 22.5; sqlite-own unavailable on ' + process.versions.node });
   push('git on PATH', which('git'), which('git') ? 'found' : 'missing (git-own adapter needs it)');
   push('npx on PATH', which('npx'), which('npx') ? 'found' : 'missing (external-npm adapters need it)');
-  push('uvx on PATH', which('uvx'), which('uvx') ? 'found' : 'missing (external-pypi adapters need it; or pipx)');
+  // uvx is only required by enabled external-pypi adapters (opt-in, disabled by
+  // default); those adapters already fail readiness below when uvx is missing,
+  // so an own-only/minimal setup without uvx must not fail doctor.
   const adirs = adapterDirs(getHome());
   if (fs.existsSync(adirs.base)) push('adapter dependencies', true, adirs.base);
   else checks.push({ name: 'adapter dependencies', ok: true, skipped: true, detail: 'not installed yet (optional; run: marina install-adapters for external packages)' });
@@ -234,6 +236,12 @@ async function cmdDoctor(argv) {
   for (const a of marina.status()) {
     if (a.status === 'disabled') { checks.push({ name: 'adapter ' + a.id, ok: true, skipped: true, detail: 'disabled (skipped)' }); continue; }
     push('adapter ' + a.id, a.status === 'ready', a.status + (a.error ? ' - ' + a.error : ''));
+  }
+  {
+    const needsUvx = [...(marina.state ? marina.state.values() : [])].some((rt) => rt.status !== 'disabled' && rt.manifest && rt.manifest.type === 'external-pypi');
+    if (which('uvx')) push('uvx on PATH', true, 'found');
+    else if (needsUvx) push('uvx on PATH', false, 'missing (external-pypi adapters need it; or pipx)');
+    else checks.push({ name: 'uvx on PATH', ok: true, skipped: true, detail: 'missing (not needed: no enabled external-pypi adapters)' });
   }
   try {
     const lspRt = marina.state && typeof marina.state.get === 'function' ? marina.state.get('lsp') : null;

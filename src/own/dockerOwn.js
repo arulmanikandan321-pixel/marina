@@ -6,7 +6,7 @@ function run(cmd, args, cwd, timeoutMs = 120000) {
   return new Promise((resolve) => {
     let out = ''; let err = ''; let done = false;
     let child;
-    if (process.platform === 'win32' && /\.(cmd|bat)$/i.test(cmd)) {
+    if (/\.(cmd|bat)$/i.test(cmd)) {
       return resolve({ ok: false, code: -1, stdout: '', stderr: 'batch/cmd docker shims are not supported (use docker.exe)' });
     }
     try {

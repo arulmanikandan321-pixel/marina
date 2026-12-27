@@ -45,6 +45,7 @@ test('dev-tools adapter: all 16 tools + node_check, health, ports, npm test, nod
   fs.writeFileSync(path.join(dir, 'tsconfig.json'), JSON.stringify({ compilerOptions: { strict: true } }), 'utf8');
   fs.mkdirSync(path.join(dir, 'node_modules', '.bin'), { recursive: true });
   fs.writeFileSync(path.join(dir, 'node_modules', '.bin', process.platform === 'win32' ? 'tsc.cmd' : 'tsc'), process.platform === 'win32' ? '@echo off\r\necho TSC-OK %*\r\n' : '#!/bin/sh\necho TSC-OK "$@"\n', 'utf8');
+  if (process.platform !== 'win32') fs.chmodSync(path.join(dir, 'node_modules', '.bin', 'tsc'), 0o755);
   spawnSync('git', ['init', '-q'], { cwd: dir });
   const srv = http.createServer((req, res) => { res.writeHead(200, { 'content-type': 'application/json' }); res.end('{"status":"ok"}'); });
   await new Promise((r) => srv.listen(0, '127.0.0.1', r));
