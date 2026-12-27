@@ -29,6 +29,19 @@ Today every MCP server is wired independently in each client's config (`opencode
     process)     process)    process)                  process)
 ```
 
+## Highlights
+
+- **One endpoint for everything** — connect your MCP client once (stdio or Streamable HTTP) and reach every tool, resource, and prompt through Marina, instead of wiring each server into each client separately.
+- **34 own adapters, 565 tools, built in** — file/code tools, Git, browser automation, databases, dev tools, LSP orchestration, GitHub REST, memory, and more work immediately after install: no downloads, no containers, no accounts, works fully offline.
+- **Zero runtime dependencies** — plain Node.js >= 20, one clone/installer command, runs the same on Windows, macOS, and Linux. No admin rights needed.
+- **Clean-room and license-safe** — all Marina code is MIT; third-party servers are launched as separate processes from their published packages, and GPL components are never bundled — the own adapters even cover the full Serena-style capability set on their own.
+- **Beginner-friendly local dashboard** — guided "Start here" walkthroughs in plain language, dark/light themes, command palette (`Ctrl/Cmd+K`), live health/KPI views — all local, zero external assets, no telemetry.
+- **Plan before you build** — the built-in Spec Kit workspace turns ideas, features, and bug reports into simple planning files (`.specify/`) with step-by-step to-do lists you can tick off, per project.
+- **Safety by default** — modes from read-only planning to interactive confirmations, per-tool policy rules, a redaction-aware audit log, and secrets that stay on your machine (redacted in views, exports, and logs).
+- **Switch projects live** — register multiple project folders and switch the whole workspace at runtime; tools, memory, and Spec Kit follow the active project.
+- **Portable and shareable** — signed skill/prompt packs, secret-free profile bundles, and trust-tiered catalogs let you move a working Marina setup between machines — or share it — without leaking credentials.
+- **Free forever core** — the CLI, host/router, dashboard, and all own adapters are free and open source under MIT.
+
 ## Screenshots
 
 The local dashboard (`marina start`, default `http://127.0.0.1:4310`) — dark theme, no external assets, no telemetry:
