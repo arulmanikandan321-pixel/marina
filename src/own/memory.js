@@ -138,7 +138,7 @@ function deleteNote(id) {
   return removed;
 }
 
-/* ---------- Project memories (.marina/memory/*.md, Serena-style workflow) ---------- */
+/* ---------- Project memories (.marina/memory/*.md, project-memory workflow) ---------- */
 
 function projectMemoryDir(projectDir) {
   return path.join(path.resolve(projectDir || process.cwd()), '.marina', 'memory');

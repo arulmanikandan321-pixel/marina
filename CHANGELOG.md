@@ -6,6 +6,9 @@ All notable changes to Marina are recorded here. Format: [Keep a Changelog](http
 
 > Counts in entries below reflect each entry's time of writing. Current HEAD: 34 own adapters / 565 tools / 69 LSP tools.
 
+### Removed
+- Removed the optional external Serena adapter manifest and its dashboard replica mapping. Marina's own adapters (53-tool `marina` master plus filesystem/memory/code-tools/semantic/workspace) already cover the full advanced code-intelligence capability set clean-room, so no external GPL adapter ships with Marina.
+
 ### Added
 - **Code-intelligence + efficiency upgrade**: new `lsp_code_intelligence` one-call summary (diagnostics + symbols + optional hover/definition/declaration/type-definition/references with per-section graceful errors; LSP tools now 69) and `workspace_route_task` guided workflow/tool/skill/prompt router to reduce 600-tool overload.
 - **Precise symbolic rename**: `code_tools_rename_symbol_preview` / `code_tools_rename_symbol` now skip comments/string literals by default (opt-in `includeComments`/`includeStrings`), report precise previews, and apply multi-file writes transactionally with rollback on failure.

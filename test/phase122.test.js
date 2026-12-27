@@ -53,7 +53,7 @@ test('ecosystem doctor: clean state, installed/tampered packs, untrusted local m
     assert.equal(checkById(clean, 'config').status, 'ok');
     const cat = checkById(clean, 'catalog');
     assert.equal(cat.status, 'ok');
-    assert.ok(cat.details.total >= 59);
+    assert.ok(cat.details.total >= 58);
     assert.equal(cat.details.invalid, 0);
     const packsCheck = checkById(clean, 'packs');
     assert.equal(packsCheck.status, 'ok');

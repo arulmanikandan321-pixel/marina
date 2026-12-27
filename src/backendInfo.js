@@ -13,7 +13,6 @@ const REPLICAS = {
   playwright: { adapter: null, complete: false, note: 'Browser automation engine — keep external MCP toggle (optional fallback).' },
   context7: { adapter: null, complete: false, note: 'Hosted Context7 docs service — no local replica; external toggle only.' },
   catalyst: { adapter: null, complete: false, note: 'Hosted Zoho Catalyst service (OAuth/API auth required) — external toggle only.' },
-  serena: { adapter: 'marina', complete: true, note: 'All 53 capabilities replicated clean-room in Marina own adapters, with a 53-tool independent Marina master adapter (marina_*; legacy marina__* accepted) — no external backend required; optional upstream adapter is disabled by default (GPL, never bundled into Marina source/tarball/image; enable per project if wanted).' },
 };
 const DEFAULT_NOTE = 'No complete own replica yet — keep external MCP toggle.';
 

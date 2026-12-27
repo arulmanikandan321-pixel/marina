@@ -1906,7 +1906,7 @@ function createCodeToolsAdapter(cfg, ctx) {
       } },
     );
   }
-  // Own master inspection/debug tools (clean-room; no IDE/Serena dependency).
+  // Own master inspection/debug tools (clean-room; no external IDE dependency).
   const qualityBase = tools.find((t) => t.name === 'quality_checks');
   tools.push(
     {

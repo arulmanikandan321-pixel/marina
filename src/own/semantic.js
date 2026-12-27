@@ -1203,7 +1203,7 @@ function createSemanticAdapter(cfg, ctx) {
     ['replace_symbol_body', 'replace', 'Replace a symbol definition body (compatibility name for edit_symbol replace).'],
     ['insert_before_symbol', 'insert_before', 'Insert text before a symbol definition (compatibility name for edit_symbol insert_before).'],
     ['insert_after_symbol', 'insert_after', 'Insert text after a symbol definition (compatibility name for edit_symbol insert_after).'],
-    ['safe_delete_symbol', 'delete', 'Preview/apply deletion of a symbol definition (compatibility name for edit_symbol delete). Blocked when other files still reference the symbol unless force:true (Serena-style safe_delete).'],
+    ['safe_delete_symbol', 'delete', 'Preview/apply deletion of a symbol definition (compatibility name for edit_symbol delete). Blocked when other files still reference the symbol unless force:true (structured safe deletion).'],
   ];
   for (const [aliasName, action, description] of aliasDefs) {
     tools.push({

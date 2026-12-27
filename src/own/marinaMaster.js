@@ -2,10 +2,9 @@
 /**
  * Marina Master Tools (own, MIT, clean-room).
  *
- * One independent master adapter exposing all 53 capabilities that an external
- * Serena/JetBrains MCP server would otherwise provide — implemented by Marina's
- * own adapters and Marina-native tool names (no external LSP, no JetBrains, no
- * Serena code copied or required).
+ * One independent master adapter exposing all 53 advanced code-intelligence
+ * capabilities — implemented by Marina's own adapters and Marina-native tool
+ * names (no external LSP server and no third-party code copied or required).
  */
 const fs = require('node:fs');
 const path = require('node:path');

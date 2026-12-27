@@ -148,7 +148,7 @@
 - [ ] Monthly metrics review: revenue vs trust impact; kill ads if they hurt adoption
 
 ## Out of scope / never
-- Copying or bundling Serena or any GPL/third-party source
+- Copying or bundling any GPL/third-party source
 - Re-hosting Zoho Catalyst / Context7 endpoints
 - Shipping delivery_app-specific scripts or secrets
 - Ads inside tool results, CLI output, or local dashboard by default

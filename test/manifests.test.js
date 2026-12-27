@@ -21,14 +21,18 @@ test('every adapter manifest has the required schema', () => {
   }
 });
 
-test('GPL adapters are never enabled by default or bundled', () => {
+test('no GPL adapter ships with Marina (removed: serena manifest deleted)', () => {
+  let gplCount = 0;
   for (const { file, json: m } of manifests) {
     const lic = String(m.source && m.source.license || '');
     if (/GPL/i.test(lic) || m.distribution === 'upstream-gpl-DO-NOT-BUNDLE') {
+      gplCount += 1;
       assert.equal(m.defaultEnabled, false, file + ' GPL adapter must be disabled by default');
       assert.ok(m.distribution.includes('DO-NOT-BUNDLE'), file + ' GPL adapter must be marked DO-NOT-BUNDLE');
     }
   }
+  assert.equal(gplCount, 0, 'Marina ships no GPL adapter manifest (generic GPL handling stays for user-added manifests)');
+  assert.ok(!manifests.some(({ json: m }) => m.id === 'serena'), 'serena manifest must stay removed');
 });
 
 test('unverified licenses and hosted services are opt-in only', () => {

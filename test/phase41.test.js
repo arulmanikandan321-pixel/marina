@@ -284,12 +284,12 @@ test('config validation rejects bad adapter fields; doctor skips disabled adapte
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p41home-'));
   try {
     const cfgPath = path.join(dir, 'marina.config.json');
-    const cfg = { version: 1, projectDir: dir, dashboard: { host: '127.0.0.1', port: 4310 }, adapters: { memory: { enabled: true }, serena: { enabled: false } }, policy: { default: 'allow', perTool: {} }, audit: { enabled: false } };
+    const cfg = { version: 1, projectDir: dir, dashboard: { host: '127.0.0.1', port: 4310 }, adapters: { memory: { enabled: true }, git: { enabled: false } }, policy: { default: 'allow', perTool: {} }, audit: { enabled: false } };
     fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2));
     const BIN = path.join(__dirname, '..', 'bin', 'marina.js');
     const r = spawnSync(process.execPath, [BIN, 'doctor', '--config', cfgPath], { cwd: dir, encoding: 'utf8', env: { ...process.env, MARINA_HOME: home } });
     assert.equal(r.status, 0, r.stdout + r.stderr);
-    assert.match(r.stdout, /\[skip\] adapter serena — disabled \(skipped\)|\[skip\] adapter serena - disabled \(skipped\)/);
+    assert.match(r.stdout, /\[skip\] adapter git — disabled \(skipped\)|\[skip\] adapter git - disabled \(skipped\)/);
     assert.match(r.stdout, /\[ok\]\s+adapter memory/);
 
     // Failing enabled adapter makes doctor exit nonzero.

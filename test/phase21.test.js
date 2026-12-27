@@ -69,11 +69,12 @@ test('adapterPaths: resolve locally installed npm + uv packages into direct laun
     assert.match(crg.command.replace(/\\/g, '/'), /adapters\/uv-bin\/code-review-graph/);
     assert.deepEqual(crg.args, ['serve', '--repo', 'C:/p']);
 
-    createFakeUvBin(home, 'serena');
-    const serena = resolveInstalledLaunch(manifests.get('serena'), { command: 'serena', args: ['start-mcp-server', '--project', 'C:/p'] }, home);
-    assert.ok(serena);
-    assert.match(serena.command.replace(/\\/g, '/'), /adapters\/uv-bin\/serena/);
-    assert.deepEqual(serena.args, ['start-mcp-server', '--project', 'C:/p']);
+    createFakeUvBin(home, 'fake-gpl');
+    const fakeGplManifest = { id: 'fake-gpl', type: 'external-pypi', source: { pkg: 'fake-gpl-agent', version: '2.1.0', license: 'GPL-3.0-or-later' }, launch: { command: 'uvx', args: ['--from', 'fake-gpl-agent==2.1.0', 'fake-gpl', 'serve', '--project', '${PROJECT_DIR}'] } };
+    const fakeGpl = resolveInstalledLaunch(fakeGplManifest, { command: 'uvx', args: ['--from', 'fake-gpl-agent==2.1.0', 'fake-gpl', 'serve', '--project', 'C:/p'] }, home);
+    assert.ok(fakeGpl);
+    assert.match(fakeGpl.command.replace(/\\/g, '/'), /adapters\/uv-bin\/fake-gpl/);
+    assert.deepEqual(fakeGpl.args, ['serve', '--project', 'C:/p']);
 
     // Pure arg parsers
     assert.deepEqual(stripNpxArgs(['-y', 'pkg@1.2.3', '--flag', 'x'], 'pkg', '1.2.3'), ['--flag', 'x']);
@@ -91,7 +92,7 @@ test('installAdapters: dry-run plan, GPL skip/opt-in, fake installs, state, forc
     assert.equal(dry.dryRun, true);
     assert.equal(dry.summary.builtin, 34);
     assert.equal(dry.summary.remote, 6);
-    assert.equal(dry.summary['skipped-gpl'], 1);
+    assert.equal(dry.summary['skipped-gpl'] || 0, 0);
     assert.equal(dry.summary.planned, 18);
     assert.ok(!fs.existsSync(adapterDirs(home).base), 'dry-run must not create adapter dirs');
     const dockerPlan = dry.results.find((r) => r.id === 'docker');
@@ -106,17 +107,21 @@ test('installAdapters: dry-run plan, GPL skip/opt-in, fake installs, state, forc
     const gitStep = buildSteps(classifyAdapters(manifests, {}).find((e) => e.id === 'git'), home, {})[0];
     assert.equal(gitStep.env.UV_TOOL_DIR, adapterDirs(home).uvToolDir);
     assert.equal(gitStep.env.UV_TOOL_BIN_DIR, adapterDirs(home).uvBinDir);
-    const serena = dry.results.find((r) => r.id === 'serena');
-    assert.equal(serena.status, 'skipped-gpl');
-    assert.match(serena.detail, /GPL-3\.0-or-later/);
-    assert.equal(serena.steps.length, 0);
+    // GPL handling is exercised with a synthetic GPL manifest (none ship by default).
+    const manifestsGpl = new Map(manifests);
+    manifestsGpl.set('fake-gpl', { id: 'fake-gpl', type: 'external-pypi', source: { pkg: 'fake-gpl-agent', version: '2.1.0', license: 'GPL-3.0-or-later' }, launch: { command: 'uvx', args: ['--from', 'fake-gpl-agent==2.1.0', 'fake-gpl', 'serve'] } });
+    const dryGpl = installAdapters({ home, manifests: manifestsGpl, dryRun: true });
+    const fakePlan = dryGpl.results.find((r) => r.id === 'fake-gpl');
+    assert.equal(fakePlan.status, 'skipped-gpl');
+    assert.match(fakePlan.detail, /GPL-3\.0-or-later/);
+    assert.equal(fakePlan.steps.length, 0);
 
     // --include-gpl opts in explicitly (still fetched from upstream, never bundled).
-    const withGpl = installAdapters({ home, manifests, dryRun: true, includeGpl: true, only: 'serena' });
+    const withGpl = installAdapters({ home, manifests: manifestsGpl, dryRun: true, includeGpl: true, only: 'fake-gpl' });
     assert.equal(withGpl.results.length, 1);
     assert.equal(withGpl.results[0].action, 'pypi');
     assert.equal(withGpl.results[0].status, 'planned');
-    assert.ok(withGpl.results[0].steps[0].args.includes('serena-agent==2.1.0'));
+    assert.ok(withGpl.results[0].steps[0].args.includes('fake-gpl-agent==2.1.0'));
     // --only unknown throws
     assert.throws(() => installAdapters({ home, manifests, dryRun: true, only: 'nope' }), /unknown adapter id/);
 
@@ -219,7 +224,7 @@ test('CLI install-adapters --dry-run --json + installer scripts/package hooks ar
     assert.equal(plan.ok, true);
     assert.equal(plan.dryRun, true);
     assert.equal(plan.summary.planned, 18);
-    assert.equal(plan.summary['skipped-gpl'], 1);
+    assert.equal(plan.summary['skipped-gpl'] || 0, 0, 'no GPL adapters ship by default');
     assert.equal(plan.results.find((x) => x.id === 'git').status, 'planned');
     assert.ok(!fs.existsSync(adapterDirs(home).base));
 

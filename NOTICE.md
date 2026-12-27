@@ -25,7 +25,6 @@ Bundled-skill attribution corrections are welcome via an issue; please name the 
 
 | Project / package | Maintainer | License | Used as |
 |---|---|---|---|
-| Serena (`oraios/serena`, PyPI `serena-agent`) | Oraios AI | **GPL-3.0-or-later** | Opt-in external adapter only; **never bundled**; user installs separately |
 | Playwright MCP (`@playwright/mcp`) | Microsoft | Apache-2.0 | External adapter (user installs/launches) |
 | Model Context Protocol servers (`@modelcontextprotocol/server-filesystem`, `mcp-server-git`) | MCP / LF Projects | filesystem: MIT OR Apache-2.0 (verified `src/filesystem/LICENSE`); mcp-server-git: MIT | External adapters, opt-in (the former `server-github` package is replaced by Marina's own MIT `github` adapter) |
 | `mcp-server-docker` | adamdude828 | MIT | External adapter, opt-in |

@@ -241,7 +241,6 @@ test('own-first backend metadata + dashboard External MCP toggle buttons; enabli
     github: { enabled: false },
     context7: { enabled: false },
     catalyst: { enabled: false },
-    serena: { enabled: false },
   };
   fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2));
   const marina = new Marina(cfg, { projectDir: dir, configPath: cfgPath, log: () => {} });
@@ -255,9 +254,9 @@ test('own-first backend metadata + dashboard External MCP toggle buttons; enabli
     assert.equal(cc.backendLabel, 'MCP (own)');
     assert.equal(cc.ownAdapters, 2);
     assert.equal(cc.ownReady, 1);
-    assert.equal(cc.replicatedExternal, 5);
+    assert.equal(cc.replicatedExternal, 4);
     const ext = Object.fromEntries(cc.externalAdapters.map((e) => [e.id, e]));
-    for (const id of ['git', 'filesystem-upstream', 'postgres', 'docker', 'serena']) {
+    for (const id of ['git', 'filesystem-upstream', 'postgres', 'docker']) {
       assert.equal(ext[id].replicaComplete, true, id + ' should have complete own replica');
       assert.ok(ext[id].replica, id + ' replica id');
     }
@@ -270,7 +269,7 @@ test('own-first backend metadata + dashboard External MCP toggle buttons; enabli
     assert.equal(manifests.get('github').type, 'own');
     assert.equal(ext.git.enabled, false);
     assert.equal(ext.git.status, 'disabled');
-    assert.equal(cc.externalDisabled, 7);
+    assert.equal(cc.externalDisabled, 6);
     assert.equal(cc.externalEnabled, 0);
     // External toggle API (existing adapter route) works for an external adapter.
     const on = await fetch(dash.url + '/api/adapters/git', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ enabled: true }) });
@@ -296,7 +295,7 @@ test('own-first backend metadata + dashboard External MCP toggle buttons; enabli
     // backendInfo direct helper with own replica git-own etc on a real config
     const info = buildExternalInfo(marina);
     assert.equal(info.backendMode, 'own-first');
-    assert.equal(info.replicatedExternal, 5);
+    assert.equal(info.replicatedExternal, 4);
   } finally { await dash.close(); marina.stop(); rmDir(dir); }
 });
 

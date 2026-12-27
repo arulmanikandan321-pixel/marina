@@ -35,11 +35,11 @@ test('CLI init --enable enables requested adapters and rejects unknown ids', () 
     assert.equal(r3.status, 1);
     assert.match(r3.stderr, /unknown adapter id/);
 
-    // GPL note printed but still allowed as user-installed external manifest.
+    // No GPL adapter ships with Marina: the former serena manifest is gone, so
+    // enabling it is now an unknown-id error like any other removed adapter.
     const r4 = spawnSync(process.execPath, [BIN, 'init', '--force', '--enable', 'serena'], { cwd: dir, encoding: 'utf8' });
-    assert.equal(r4.status, 0, r4.stderr);
-    assert.match(r4.stderr, /GPL-3\.0-or-later/);
-    assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'marina.config.json'), 'utf8')).adapters.serena.enabled, true);
+    assert.equal(r4.status, 1, r4.stderr);
+    assert.match(r4.stderr, /unknown adapter id/);
   } finally {
     rmDir(dir);
   }

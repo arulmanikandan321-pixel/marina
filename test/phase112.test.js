@@ -46,10 +46,10 @@ test('plugin SDK + ecosystem catalog: validation, scaffold, local add/show/searc
     const result = withHome(home, async () => {
       const stats0 = ecosystem.catalogStats({});
       assert.equal(stats0.ok, true);
-      assert.equal(stats0.total, 59);
+      assert.equal(stats0.total, 58);
       assert.equal(stats0.invalid, 0);
       assert.ok(stats0.byTier.own >= 34);
-      assert.ok(stats0.gpl >= 1);
+      assert.equal(stats0.gpl, 0, 'no GPL adapter manifests ship with Marina');
       const search = ecosystem.listCatalog({ query: 'lsp' });
       assert.ok(search.entries.some((e) => e.id === 'lsp' && e.tier === 'own'));
       const gh = ecosystem.inspectCatalogEntry('github');
@@ -75,10 +75,10 @@ test('plugin SDK + ecosystem catalog: validation, scaffold, local add/show/searc
       assert.equal(listed.entries[0].id, 'demo-mcp');
       const stats1 = ecosystem.catalogStats({});
       assert.equal(stats1.local, 1);
-      assert.equal(stats1.total, 60);
+      assert.equal(stats1.total, 59);
       const val = ecosystem.validateCatalog({});
       assert.equal(val.ok, true);
-      assert.equal(val.checked, 60);
+      assert.equal(val.checked, 59);
       assert.throws(() => ecosystem.removeLocalManifest('github'), /cannot remove built-in/);
       const removed = ecosystem.removeLocalManifest('demo-mcp');
       assert.equal(removed.removed, 'demo-mcp');
@@ -231,7 +231,7 @@ test('CLI ecosystem commands: catalog/ecosystem/adapter/bundle', () => {
     assert.equal(eco.status, 0, eco.stderr);
     const es = JSON.parse(eco.stdout);
     assert.equal(es.ok, true);
-    assert.equal(es.total, 59);
+    assert.equal(es.total, 58);
 
     const scaffoldDir = path.join(root, 'scaffold');
     const sc = run(['adapter', 'new', 'cli-demo', '--type', 'external-npm', '--pkg', '@example/cli-demo', '--out', scaffoldDir]);

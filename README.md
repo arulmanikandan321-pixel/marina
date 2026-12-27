@@ -5,7 +5,7 @@
 - **License:** MIT (this project's own code only)
 - **Status:** v1.0.0 — core complete (own adapters, dashboard, MCP host; see `docs/ROADMAP.md`); published on GitHub: [arulmanikandan321-pixel/marina](https://github.com/arulmanikandan321-pixel/marina)
 - **Free forever core:** the CLI, the host/router, the dashboard and our own adapters.
-- **No third-party MCP server code is vendored here.** Third-party MCP servers are *launched as separate processes* using their published packages (see `PERMISSIONS.md`). The bundled skills library under `resources/skills/` is community skill *content* — each skill keeps its own license and attribution (see `NOTICE.md`). **Serena (GPL-3.0-or-later) is never bundled or copied into Marina's source, tarball, or Docker image** — users install and launch it themselves if they want it.
+- **No third-party MCP server code is vendored here.** Third-party MCP servers are *launched as separate processes* using their published packages (see `PERMISSIONS.md`). The bundled skills library under `resources/skills/` is community skill *content* — each skill keeps its own license and attribution (see `NOTICE.md`). **GPL components are never bundled or copied into Marina's source, tarball, or Docker image** — no GPL adapter ships by default.
 
 ## Why Marina
 
@@ -34,7 +34,7 @@ Today every MCP server is wired independently in each client's config (`opencode
 - **One endpoint for everything** — connect your MCP client once (stdio or Streamable HTTP) and reach every tool, resource, and prompt through Marina, instead of wiring each server into each client separately.
 - **34 own adapters, 565 tools, built in** — file/code tools, Git, browser automation, databases, dev tools, LSP orchestration, GitHub REST, memory, and more work immediately after install: no downloads, no containers, no accounts, works fully offline.
 - **Zero runtime dependencies** — plain Node.js >= 20, one clone/installer command, runs the same on Windows, macOS, and Linux. No admin rights needed.
-- **Clean-room and license-safe** — Marina's own code is MIT; third-party servers are launched as separate processes from their published packages, bundled skill content keeps its own per-skill licenses (see `NOTICE.md`), and GPL components are never bundled — the own adapters even cover the full Serena-style capability set on their own.
+- **Clean-room and license-safe** — Marina's own code is MIT; third-party servers are launched as separate processes from their published packages, bundled skill content keeps its own per-skill licenses (see `NOTICE.md`), and GPL components are never bundled — the own adapters even cover the full advanced code-intelligence capability set on their own.
 - **Beginner-friendly local dashboard** — guided "Start here" walkthroughs in plain language, dark/light themes, command palette (`Ctrl/Cmd+K`), live health/KPI views — all local, zero external assets, no telemetry.
 - **Plan before you build** — the built-in Spec Kit workspace turns ideas, features, and bug reports into simple planning files (`.specify/`) with step-by-step to-do lists you can tick off, per project.
 - **Safety by default** — modes from read-only planning to interactive confirmations, per-tool policy rules, a redaction-aware audit log, and secrets that stay on your machine (redacted in views, exports, and logs).
@@ -79,7 +79,7 @@ sh scripts/install.sh           # packs + installs globally
 sh scripts/install.sh --link    # dev mode: link this clone instead
 ```
 
-Both installers then run `marina install-adapters --best-effort` to fetch the permissive external adapter packages into `$MARINA_HOME/adapters` (GPL Serena is never installed unless you pass `-IncludeGpl` / `--include-gpl`). Skip that step with `-SkipAdapters` / `--skip-adapters` (or set `MARINA_SKIP_ADAPTERS=1`) and run `marina install-adapters` later.
+Both installers then run `marina install-adapters --best-effort` to fetch the permissive external adapter packages into `$MARINA_HOME/adapters` (no GPL adapter is installed unless you pass `-IncludeGpl` / `--include-gpl` for a manifest you added yourself). Skip that step with `-SkipAdapters` / `--skip-adapters` (or set `MARINA_SKIP_ADAPTERS=1`) and run `marina install-adapters` later.
 
 **Option B — from a clone, no install:**
 
@@ -206,7 +206,7 @@ Which kind needs what:
 | Own (MIT) | 34 adapters · 565 tools | No — built in | Marina itself |
 | Permissive external | 18 installable | Yes — npm/PyPI registries | `$MARINA_HOME/adapters/…` |
 | Remote hosted | 6 endpoints | No package | Opt-in endpoint URL |
-| GPL (`serena`) | 1 | Never bundled | Your own user install only |
+| GPL adapters | 0 bundled | Never bundled | Only if you add a manifest yourself |
 
 #### When downloads happen
 
@@ -244,7 +244,7 @@ Full set, grouped by area (see the dashboard/catalog for per-adapter tool lists)
 
 **Remote hosted (no package, opt-in endpoints):** `context7`, `catalyst`, `linear` (`https://mcp.linear.app/mcp`), `jira` (`https://mcp.atlassian.com/v1/mcp`), `slack` (`https://mcp.slack.com/mcp`), `railway` (`https://mcp.railway.com/mcp`). Configure Authorization via `adapters.<id>.headers` (supports `${env:VAR}` expansion; editable as Headers JSON in the adapter editor).
 
-**GPL `serena`:** never bundled and skipped by default. Install it yourself (`uv tool install serena-agent`) or opt in with `marina install-adapters --include-gpl` (fetches upstream only; still never bundled/copied into Marina's source, tarball, or Docker image).
+**GPL adapters:** none ship by default and none are ever bundled. If you add a GPL community manifest yourself, `marina install-adapters` skips it unless you pass `--include-gpl` (fetches upstream only; still never bundled/copied into Marina's source, tarball, or Docker image).
 
 #### Manage adapter packages
 
@@ -253,14 +253,14 @@ marina install-adapters --dry-run                 # preview what would be instal
 marina install-adapters --only git,docker         # installs selected adapters only
 marina install-adapters --skip notion             # skip selected adapters
 marina install-adapters --force --json            # reinstall, machine-readable output
-marina install-adapters --include-gpl             # also fetch upstream Serena (never bundled)
+marina install-adapters --include-gpl             # also fetch a self-added GPL manifest (never bundled)
 ```
 
 Other flags: `--best-effort`, `--quiet`. Installer scripts also accept `-ForceAdapters` / `--force-adapters` and `-IncludeGpl` / `--include-gpl`.
 
 #### How adapters show up in Marina
 
-- **Serena-style coverage, clean-room:** all 53 Serena-style capabilities are implemented across the own adapters, plus the independent `marina` master adapter (53 `marina_*` tools) — no external Serena/JetBrains backend required.
+- **Clean-room coverage:** all 53 advanced code-intelligence capabilities are implemented across the own adapters, plus the independent `marina` master adapter (53 `marina_*` tools) — no external backend required.
 - **Config-defined local servers:** any `adapters.<id>` entry with `command` (+ optional `args`/`cwd`/`envVars`) works without a manifest (e.g. `opencode-code-tools` or custom local scripts), shown in the dashboard as `local-custom`.
 - **Own-first dashboard:** built-in own adapters sort first, then local-custom, then external. **+ Add adapter** (grouped own/external dropdown) covers enabling installed manifests, installing packages with `marina install-adapters`, or adding a config-defined server; adapters are added/edited through a structured modal (redacted env values preserved on save) instead of raw JSON.
 - **Backend panel:** shows `Backend: MCP (own)` with own replica counts and an **External MCPs** row of per-adapter on/off toggles — disable any external replica your own adapters already cover, per project.
@@ -376,7 +376,7 @@ How they behave:
 ## Non-negotiable rules
 
 1. **No vendoring of third-party MCP servers.** Adapters reference published packages (`npm` / `uv` registry) or remote URLs; installers fetch packages into `$MARINA_HOME/adapters` at install time, never into Marina's source tree or npm tarball.
-2. **GPL components (e.g. Serena) stay external, opt-in, process-boundary only.** No source reading for reimplementation of the same features; no linking; never bundled in Marina packages, installers by default, or Docker images. The default installer skips GPL adapters; fetching one requires an explicit user opt-in (`--include-gpl`) or separate install.
+2. **GPL components stay external, opt-in, process-boundary only.** No source reading for reimplementation of the same features; no linking; never bundled in Marina packages, installers by default, or Docker images. The default installer skips GPL adapters; fetching one requires an explicit user opt-in (`--include-gpl`) or separate install.
 3. **Remote services (Catalyst/Zoho, Context7) are opt-in URLs** used under their own terms; never re-hosted or proxied by default.
 4. **Own code is MIT.** External adapters keep their upstream licenses and attributions.
 5. **Ads only on the hosted/landing/docs surfaces**, never in CLI output, MCP responses or tool results; consent-first (see `docs/ADS-POLICY.md`).

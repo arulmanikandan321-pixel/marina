@@ -5,7 +5,7 @@ const os = require('node:os');
 const toolNames = require('./toolNames');
 
 /**
- * Mode & client-context presets (Serena-style modes/contexts, implemented for Marina).
+ * Mode & client-context presets (advanced modes/contexts, implemented for Marina).
  * Modes gate tools/policies; contexts describe client integration presets.
  */
 const READ_ONLY_DENY = [
@@ -237,7 +237,7 @@ function modeRequiresConfirm(modeId, adapterId, toolName) {
   return matchesToolPatterns(mode.requireConfirmTools, adapterId, toolName);
 }
 
-// Client contexts (equivalent of Serena contexts): integration presets exposed in the dashboard.
+// Client contexts: integration presets exposed in the dashboard.
 const CONTEXTS = [
   { id: 'agent', name: 'Agent', description: 'Generic agent runtime; stdio or HTTP MCP endpoint.', transport: 'stdio' },
   { id: 'antigravity', name: 'Antigravity', description: 'Antigravity agent environment; stdio MCP entry.', transport: 'stdio' },

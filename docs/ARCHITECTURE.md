@@ -67,7 +67,7 @@ Precedence: `--config <file>` > `<project>/marina.config.json` > `$MARINA_HOME/m
 | Type | Definition | Examples |
 |---|---|---|
 | `external-npm` | `npx -y <pkg>@<pinned>` | playwright, docker, filesystem-upstream (MIT OR Apache-2.0, verified upstream `src/filesystem/LICENSE` 2026-12-23; GitHub is now own) |
-| `external-pypi` | `uvx --from <pkg>==<ver>` or console script | git, aws, (opt-in) serena |
+| `external-pypi` | `uvx --from <pkg>==<ver>` or console script | git, aws |
 | `remote-http` | URL + optional headers | context7, catalyst, linear, jira, slack, railway (opt-in only) |
 | `own` | Marina's built-in MCP server (in-process) | filesystem, http-client, powershell, context-stats, db-query (generic) |
 
@@ -83,7 +83,7 @@ Manifest (`adapters/<id>.json`) fields: `id, name, type, source {pkg, version, l
 - `adapters/uv-tools` + `adapters/uv-bin` via `uv tool install` with isolated `UV_TOOL_DIR` / `UV_TOOL_BIN_DIR` for `external-pypi` manifests
 - `adapters/installed.json` records versions/paths/results.
 
-`src/adapterPaths.js` resolves installed packages (`node <pkg bin>`, `uv-bin/<exe>`) so the router launches them directly; otherwise it falls back to manifest `npx`/`uvx`. Flags: `--dry-run`, `--force`, `--only`, `--skip`, `--include-gpl`, `--json`, `--best-effort`, `--quiet`. Own adapters are built in; remote adapters need no package; GPL `serena` is skipped by default and fetched only on explicit `--include-gpl` (still never bundled in Marina's source/tarball/Docker image).
+`src/adapterPaths.js` resolves installed packages (`node <pkg bin>`, `uv-bin/<exe>`) so the router launches them directly; otherwise it falls back to manifest `npx`/`uvx`. Flags: `--dry-run`, `--force`, `--only`, `--skip`, `--include-gpl`, `--json`, `--best-effort`, `--quiet`. Own adapters are built in; remote adapters need no package; GPL-licensed manifests (none ship) are skipped by default and fetched only on explicit `--include-gpl` (still never bundled in Marina's source/tarball/Docker image).
 
 ## 5. Policy & safety
 
@@ -162,7 +162,7 @@ Tech: thin Node HTTP server (no framework) + static SPA (vanilla or Preact/Lit, 
 ## 9. Non-goals (v1)
 
 - Not an LLM, not an agent runtime, not a code editor.
-- No copied or linked Serena/GPL code; Serena-style capabilities are implemented clean-room (see §6).
+- No copied or linked GPL code; advanced code-intelligence capabilities are implemented clean-room (see §6).
 - No cloud backend, no account, no telemetry by default. (Hosted dashboard optional later for monetization.)
 
 ## Ecosystem layer

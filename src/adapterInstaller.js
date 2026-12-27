@@ -7,7 +7,7 @@
  *   - npm adapters  -> $MARINA_HOME/adapters/node/node_modules (launched directly by node)
  *   - PyPI adapters -> $MARINA_HOME/adapters/uv-tools + uv-bin (isolated uv tool env)
  * Own adapters are built in; remote hosted adapters need no package.
- * GPL adapters (serena) are skipped by default and only installed when the user explicitly
+ * GPL-licensed manifests (none ship by default) are skipped unless the user explicitly
  * passes --include-gpl (the package is fetched from its upstream registry, never bundled).
  */
 const fs = require('node:fs');
@@ -57,7 +57,7 @@ function classifyAdapters(manifests, opts = {}) {
         entry.reason = 'explicit --include-gpl opt-in (installed from upstream; never bundled)';
       } else {
         entry.action = 'skipped-gpl';
-        entry.reason = 'GPL-3.0-or-later — skipped by default; install separately (e.g. uv tool install serena-agent) or pass --include-gpl explicitly';
+        entry.reason = 'GPL-3.0-or-later — skipped by default; install separately or pass --include-gpl explicitly';
       }
     } else if (m.type === 'external-npm') {
       entry.action = 'npm';
