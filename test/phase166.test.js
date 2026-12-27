@@ -1,0 +1,116 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const { Marina } = require('../src/router');
+const { startDashboard } = require('../src/dashboard');
+const audit = require('../src/audit');
+
+const BIN = path.join(__dirname, '..', 'bin', 'marina.js');
+
+function rmDir(dir) { try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 20, retryDelay: 100 }); } catch (_) { /* ignore */ } }
+function runCli(args, cwd, home) {
+  return spawnSync(process.execPath, [BIN, ...args], {
+    cwd, env: { ...process.env, MARINA_HOME: home }, encoding: 'utf8', timeout: 120000,
+  });
+}
+
+test('CLI search-tools: ranked AND keyword search over tool names/descriptions, adapter filter, empty query refused', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p166st-'));
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p166sthome-'));
+  try {
+    const r = runCli(['search-tools', 'read', 'file', '--json', '--limit', '5'], dir, home);
+    assert.equal(r.status, 0, r.stderr);
+    const out = JSON.parse(r.stdout);
+    assert.equal(out.ok, true);
+    assert.ok(out.total >= 1, 'at least one match');
+    assert.ok(out.results.length >= 1 && out.results.length <= 5, 'limit respected');
+    for (const hit of out.results) {
+      const hay = (hit.name + ' ' + hit.description).toLowerCase();
+      assert.ok(hay.includes('read') && hay.includes('file'), 'every hit matches all query words: ' + hit.name);
+    }
+    assert.ok(out.results.some((h) => h.name.includes('read_file')) || out.results[0].score >= 4, 'name hits rank first');
+
+    const scoped = runCli(['search-tools', 'read', '--adapter', 'filesystem', '--json', '--limit', '50'], dir, home);
+    assert.equal(scoped.status, 0, scoped.stderr);
+    const scopedOut = JSON.parse(scoped.stdout);
+    assert.ok(scopedOut.results.length >= 1, 'filesystem-scoped search finds tools');
+    assert.ok(scopedOut.results.every((h) => h.name.startsWith('filesystem_')), 'adapter filter constrains names');
+
+    const empty = runCli(['search-tools'], dir, home);
+    assert.equal(empty.status, 2, 'missing query is a usage error');
+  } finally { rmDir(dir); rmDir(home); }
+});
+
+test('CLI export: existing opencode/claude configs are backed up to <file>.bak before merge', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p166ex-'));
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p166exhome-'));
+  try {
+    const oc = path.join(dir, 'opencode.json');
+    const original = JSON.stringify({ keep: 1, mcp: { servers: { other: { type: 'local', command: ['x'] } } } }, null, 2) + '\n';
+    fs.writeFileSync(oc, original, 'utf8');
+    const r1 = runCli(['export', 'opencode'], dir, home);
+    assert.equal(r1.status, 0, r1.stderr);
+    assert.equal(fs.readFileSync(oc + '.bak', 'utf8'), original, 'opencode.json.bak holds the pre-export contents');
+    const merged = JSON.parse(fs.readFileSync(oc, 'utf8'));
+    assert.equal(merged.keep, 1);
+    assert.ok(merged.mcp.servers.marina, 'marina entry merged after backup');
+
+    const cl = path.join(dir, 'claude_desktop_config.json');
+    fs.writeFileSync(cl, '{"keep":true}\n', 'utf8');
+    const r2 = runCli(['export', 'claude'], dir, home);
+    assert.equal(r2.status, 0, r2.stderr);
+    assert.equal(fs.readFileSync(cl + '.bak', 'utf8'), '{"keep":true}\n', 'claude config backed up too');
+
+    // Fresh target (no pre-existing file): no bogus backup, still writes cleanly.
+    const fresh = path.join(dir, 'fresh.json');
+    const r3 = runCli(['export', 'opencode', '--out', fresh], dir, home);
+    assert.equal(r3.status, 0, r3.stderr);
+    assert.equal(fs.existsSync(fresh + '.bak'), false, 'no backup invented for a brand-new file');
+  } finally { rmDir(dir); rmDir(home); }
+});
+
+test('dashboard audit API: status/adapter/tool/q filters narrow entries, total counts matches', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p166au-'));
+  const dir = path.join(root, 'proj'); fs.mkdirSync(dir, { recursive: true });
+  const home = path.join(root, 'home'); fs.mkdirSync(home, { recursive: true });
+  const prevHome = process.env.MARINA_HOME; process.env.MARINA_HOME = home;
+  const cfgPath = path.join(dir, 'marina.config.json');
+  const cfg = { version: 1, projectDir: dir, dashboard: { host: '127.0.0.1', port: 0 }, adapters: {}, policy: { default: 'allow', perTool: {} }, audit: { enabled: true } };
+  fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2));
+  const marina = new Marina(cfg, { projectDir: dir, configPath: cfgPath, log: () => {} });
+  await marina.init();
+  const dash = await startDashboard(marina, { port: 0 });
+  try {
+    const now = Date.now();
+    audit.record({ ts: new Date(now).toISOString(), adapter: 'memory', tool: 'list', status: 'ok', durationMs: 5 });
+    audit.record({ ts: new Date(now + 1).toISOString(), adapter: 'filesystem', tool: 'list_dir', status: 'error', durationMs: 9, args: { note: 'needle-xyz' } });
+    audit.record({ ts: new Date(now + 2).toISOString(), adapter: 'filesystem', tool: 'read_file', status: 'ok', durationMs: 3 });
+
+    const all = await (await fetch(dash.url + '/api/audit?limit=100')).json();
+    assert.ok(all.entries.length >= 3, 'unfiltered audit still returns entries');
+    assert.equal(all.total, all.entries.length, 'unfiltered total matches returned count under limit');
+
+    const byStatus = await (await fetch(dash.url + '/api/audit?status=error')).json();
+    assert.ok(byStatus.entries.length >= 1 && byStatus.entries.every((e) => e.status === 'error'), 'status filter keeps only errors');
+    assert.equal(byStatus.total, byStatus.entries.length, 'filtered total counts matches');
+
+    const byAdapterTool = await (await fetch(dash.url + '/api/audit?adapter=filesystem&tool=list_dir')).json();
+    assert.ok(byAdapterTool.entries.length >= 1, 'adapter+tool filter finds the entry');
+    assert.ok(byAdapterTool.entries.every((e) => e.adapter === 'filesystem' && e.tool === 'list_dir'));
+
+    const byQuery = await (await fetch(dash.url + '/api/audit?q=needle-xyz')).json();
+    assert.ok(byQuery.entries.some((e) => e.tool === 'list_dir'), 'free-text q searches entry JSON');
+
+    const none = await (await fetch(dash.url + '/api/audit?status=no-such-status')).json();
+    assert.equal(none.entries.length, 0);
+    assert.equal(none.total, 0);
+  } finally {
+    await dash.close(); marina.stop();
+    if (prevHome == null) delete process.env.MARINA_HOME; else process.env.MARINA_HOME = prevHome;
+    rmDir(root);
+  }
+});

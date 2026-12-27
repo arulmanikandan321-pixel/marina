@@ -29,6 +29,7 @@ Usage:
   marina start [--port N] [--host H]   Start adapters + local dashboard
   marina mcp [--http [--host H] [--port 4312] [--token S]] [--dashboard]   Serve one aggregated MCP endpoint (stdio; or Streamable HTTP POST /mcp — non-loopback --host requires --token/MARINA_MCP_TOKEN unless MARINA_ALLOW_INSECURE_MCP=1; --dashboard / MARINA_AUTO_DASHBOARD=1 opens the dashboard popup for stdio sessions)
   marina list-tools                Print aggregated tool names
+  marina search-tools <query> [--adapter A] [--limit N] [--json]   Ranked keyword search over tool names/descriptions (zero-dep)
   marina call <tool> [jsonArgs]    Call one tool once (e.g. marina call filesystem__list_dir '{"path":"."}')
   marina export opencode [--out F] Merge a marina entry into opencode.json (opt-in)
   marina export claude [--out F]   Write a Claude Desktop mcpServers.marina entry (opt-in)
@@ -406,6 +407,55 @@ async function cmdListTools(argv) {
   return 0;
 }
 
+// Ranked keyword search over aggregated tools (lightweight smart routing:
+// every query word must hit the name or description; name hits score higher).
+function scoreToolForQuery(tool, words) {
+  const name = String(tool.name || '').toLowerCase();
+  const desc = String(tool.description || '').toLowerCase();
+  let score = 0;
+  for (const w of words) {
+    const inName = name.includes(w);
+    const inDesc = desc.includes(w);
+    if (!inName && !inDesc) return -1;
+    if (inName) score += 3;
+    if (inDesc) score += 1;
+    if (name === w) score += 5;
+  }
+  return score;
+}
+
+async function cmdSearchTools(argv) {
+  const { flags, rest } = parseFlags(argv);
+  const query = rest.join(' ').trim();
+  if (!query) { console.error('usage: marina search-tools <query> [--adapter A] [--limit N] [--json]'); return 2; }
+  const limitRaw = Number(flags.limit);
+  const limit = Number.isFinite(limitRaw) && limitRaw > 0 ? Math.min(Math.floor(limitRaw), 500) : 20;
+  const adapterFilter = typeof flags.adapter === 'string' ? flags.adapter.trim().toLowerCase() : '';
+  const { marina } = await buildMarina({ config: flags.config, projectDir: process.cwd(), project: flags.project });
+  try {
+    const words = query.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+    if (!words.length) { console.error('usage: marina search-tools <query> (letters/numbers required)'); return 2; }
+    const scored = [];
+    for (const t of marina.listTools()) {
+      if (adapterFilter && !String(t.name || '').toLowerCase().startsWith(adapterFilter + '_')) continue;
+      const score = scoreToolForQuery(t, words);
+      if (score >= 0) scored.push({ name: t.name, description: t.description || '', score });
+    }
+    scored.sort((a, b) => (b.score - a.score) || a.name.localeCompare(b.name));
+    const results = scored.slice(0, limit);
+    if (flags.json === true) {
+      console.log(JSON.stringify({ ok: true, query, total: scored.length, results }, null, 2));
+    } else if (!results.length) {
+      console.log('No tools match: ' + query);
+    } else {
+      for (const r of results) console.log(r.name + ' — ' + r.description);
+    }
+    return 0;
+  } finally {
+    marina.stop();
+  }
+}
+
 async function cmdCall(argv) {
   const { flags, rest } = parseFlags(argv);
   if (!rest[0]) { console.error('usage: marina call <tool> [jsonArgs]'); return 2; }
@@ -602,6 +652,15 @@ function cmdExportGeneric() {
   return 0;
 }
 
+// Before merging into an existing client config, keep a one-step backup
+// (<file>.bak) so an export gone wrong is a copy away from undo.
+function backupBeforeWrite(out) {
+  try {
+    if (fs.existsSync(out)) { fs.copyFileSync(out, out + '.bak'); return true; }
+  } catch (_) { /* backup is best-effort; the atomic write below still protects the target */ }
+  return false;
+}
+
 function cmdExportClaude(argv) {
   const { flags } = parseFlags(argv);
   if (flags.out === true) { console.error('--out requires a file path'); return 2; }
@@ -612,8 +671,10 @@ function cmdExportClaude(argv) {
   if (!cfg.mcpServers || typeof cfg.mcpServers !== 'object' || Array.isArray(cfg.mcpServers)) cfg.mcpServers = {};
   const bin = path.join(__dirname, 'marina.js');
   cfg.mcpServers.marina = { command: process.execPath || 'node', args: [bin, 'mcp'] };
+  const backedUp = backupBeforeWrite(out);
   writeFileAtomicSync(out, JSON.stringify(cfg, null, 2) + '\n', { encoding: 'utf8' });
   console.log('Added mcpServers.marina to ' + out);
+  if (backedUp) console.log('Previous config backed up to ' + out + '.bak');
   console.log('On Windows Claude Desktop reads %APPDATA%\\Claude\\claude_desktop_config.json (merge manually if this file is elsewhere).');
   return 0;
 }
@@ -633,8 +694,10 @@ function cmdExport(argv) {
     command: [process.execPath || 'node', bin, 'mcp'],
     enabled: true,
   };
+  const backedUp = backupBeforeWrite(out);
   writeFileAtomicSync(out, JSON.stringify(cfg, null, 2) + '\n', { encoding: 'utf8' });
   console.log('Added mcp.servers.marina to ' + out);
+  if (backedUp) console.log('Previous config backed up to ' + out + '.bak');
   console.log('Restart OpenCode to pick it up. All Marina tools appear as flat <adapter>_<tool> names (legacy <adapter>__<tool> aliases still accepted).');
   return 0;
 }
@@ -1273,6 +1336,7 @@ async function main() {
       case 'start': return await cmdStart(rest);
       case 'mcp': return await cmdMcp(rest);
       case 'list-tools': return await cmdListTools(rest);
+      case 'search-tools': return await cmdSearchTools(rest);
       case 'call': return await cmdCall(rest);
       case 'status': return await cmdStatus(rest);
       case 'doctor': return await cmdDoctor(rest);

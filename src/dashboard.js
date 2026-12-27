@@ -1968,7 +1968,22 @@ function startDashboard(initialMarina, opts = {}) {
         return res.end(entries.map((e) => JSON.stringify(e)).join('\n') + '\n');
       }
       if (req.method === 'GET' && u.pathname === '/api/audit') {
-        return send(200, { ok: true, entries: audit.tail(Number(u.searchParams.get('limit')) || 100) });
+        const limit = Math.min(Math.max(Number(u.searchParams.get('limit')) || 100, 1), 1000);
+        const fStatus = String(u.searchParams.get('status') || '').trim().toLowerCase();
+        const fAdapter = String(u.searchParams.get('adapter') || '').trim().toLowerCase();
+        const fTool = String(u.searchParams.get('tool') || '').trim().toLowerCase();
+        const fQuery = String(u.searchParams.get('q') || '').trim().toLowerCase();
+        let entries = audit.tail(1000);
+        if (fStatus || fAdapter || fTool || fQuery) {
+          entries = entries.filter((e) => {
+            if (fStatus && String(e.status || '').toLowerCase() !== fStatus) return false;
+            if (fAdapter && String(e.adapter || '').toLowerCase() !== fAdapter) return false;
+            if (fTool && String(e.tool || '').toLowerCase() !== fTool) return false;
+            if (fQuery && !JSON.stringify(e).toLowerCase().includes(fQuery)) return false;
+            return true;
+          });
+        }
+        return send(200, { ok: true, total: entries.length, entries: entries.slice(0, limit) });
       }
       if (req.method === 'POST' && u.pathname === '/api/audit/clear') {
         const rawClear = await readBody(req);
