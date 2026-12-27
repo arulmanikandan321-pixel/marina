@@ -3,7 +3,7 @@
 **Marina** is a free, open-source **own-first MCP host / aggregator + dashboard**: one place to run, route, govern and inspect your MCP servers (Git, Docker, Postgres, Playwright, Context7, …) with a single MCP endpoint and a local web dashboard.
 
 - **License:** MIT (this project's own code only)
-- **Status:** v1.0.0 — core complete (own adapters, dashboard, MCP host; see `docs/ROADMAP.md`); public publish pending
+- **Status:** v1.0.0 — core complete (own adapters, dashboard, MCP host; see `docs/ROADMAP.md`); published on GitHub: [arulmanikandan321-pixel/marina](https://github.com/arulmanikandan321-pixel/marina)
 - **Free forever core:** the CLI, the host/router, the dashboard and our own adapters.
 - **No third-party code is vendored here.** Third-party MCP servers are *launched as separate processes* using their published packages (see `PERMISSIONS.md`). **Serena (GPL-3.0-or-later) is never bundled or copied into Marina's source, tarball, or Docker image** — users install and launch it themselves if they want it.
 
@@ -29,6 +29,41 @@ Today every MCP server is wired independently in each client's config (`opencode
     process)     process)    process)                  process)
 ```
 
+## Install
+
+**Prerequisites:** Node.js **>= 20** (`node --version`; Node **22+ recommended** — the `sqlite-own` adapter needs `node:sqlite` (Node 22.5+) and `browser-own` needs the global WebSocket client (Node 22+, or Node 20 with `--experimental-websocket`)). Optional: `git` (git-backed tools), `uv`/`uvx` (only for external PyPI adapters — `marina doctor` requires it only when such an adapter is enabled). Marina itself has **zero runtime dependencies**, so a clone runs with plain Node.
+
+**Option A — installer scripts (puts a global `marina` command on your PATH):**
+
+```powershell
+# Windows (PowerShell, from the marina folder)
+powershell -ExecutionPolicy Bypass -File scripts\install.ps1            # packs + installs globally
+powershell -ExecutionPolicy Bypass -File scripts\install.ps1 -Link     # dev mode: link this clone instead
+```
+
+```sh
+# macOS / Linux (from the marina folder)
+sh scripts/install.sh           # packs + installs globally
+sh scripts/install.sh --link    # dev mode: link this clone instead
+```
+
+Both installers then run `marina install-adapters --best-effort` to fetch the permissive external adapter packages into `$MARINA_HOME/adapters` (GPL Serena is never installed unless you pass `-IncludeGpl` / `--include-gpl`). Skip that step with `-SkipAdapters` / `--skip-adapters` (or set `MARINA_SKIP_ADAPTERS=1`) and run `marina install-adapters` later.
+
+**Option B — from a clone, no install:**
+
+```bash
+git clone https://github.com/arulmanikandan321-pixel/marina.git
+cd marina
+node bin/marina.js doctor   # check prerequisites + adapter readiness
+# run it against YOUR project folder (see Quick start below), or `npm link` here for a global `marina` command
+```
+
+**Verify:** `marina --version` prints `1.0.0`; `marina doctor` exits 0 when prerequisites and enabled adapters are ready.
+
+**Update:** `git pull` in the clone, then re-run the installer (or `npm link` again). Your state (`~/.marina`: config fallback, project registry, audit logs, installed adapters) is preserved. **Uninstall:** `npm uninstall -g marina-mcp` (if globally installed) and delete the clone; `~/.marina` can be deleted entirely if you no longer want local state.
+
+Useful environment variables: `MARINA_HOME` (state folder, default `~/.marina`), `MARINA_SKIP_ADAPTERS=1`, `MARINA_MCP_TOKEN` (token for `marina mcp --http`), `MARINA_AUTO_DASHBOARD=1` (open the dashboard popup for stdio MCP sessions). Avoid `MARINA_ALLOW_INSECURE_MCP=1` (allows non-loopback HTTP MCP without a token) unless you fully control that network.
+
 ## Quick start
 
 ```bash
@@ -47,6 +82,84 @@ node /path/to/marina/bin/marina.js doctor            # check prerequisites + ada
 ```
 
 Environment: `MARINA_HOME` overrides the state folder (default `~/.marina`: global fallback config `marina.config.json`, project registry, memory notes, audit logs, installed adapter packages under `adapters/`). Secret env files default to `~/.config/marina/.env` (configurable via `secrets.files`, paths editable in the dashboard; values masked in tables/exports/logs — the Update dialog fetches a value only to prefill it, shown masked). Dashboard token auth (optional on loopback; required fail-closed when the effective host is non-loopback unless `MARINA_ALLOW_INSECURE_DASHBOARD=1`): `dashboard.token` in config, `--token <secret>`, or `MARINA_DASHBOARD_TOKEN` (the page reads the launch `?token=...` once, stores it tab-scoped for reloads, scrubs it from the URL/history, and API calls use `x-marina-token`; a page-only HttpOnly SameSite=Strict cookie lets reload work after the scrub and is never accepted on `/api/*`; `marina start` logs the URL with `?token=[redacted]`).
+
+## Commands
+
+Every command below is the `marina` command (from source: `node bin/marina.js <command>`). Flags accept both `--flag value` and `--flag=value`. Run `marina --help` for the built-in reference and `marina --version` to print the version.
+
+### Everyday
+
+| Command | What it does |
+|---|---|
+| `marina init [--force] [--enable a,b,c]` | Create `marina.config.json` in the current folder (all 34 own adapters on; `--enable` opts into external adapters) |
+| `marina start [--port N] [--host H]` | Start adapters + local dashboard (default `http://127.0.0.1:4310`) |
+| `marina status` | Adapter status as JSON |
+| `marina doctor` | Check runtime prerequisites + adapter readiness (exit 1 on failure) |
+| `marina validate [--config F]` | Validate `marina.config.json` (clear error list, exit 1 if invalid) |
+| `marina list-tools` | Print aggregated tool names |
+| `marina call <tool> [jsonArgs]` | Call one tool once, e.g. `marina call filesystem_list_dir '{"path":"."}'` |
+
+### Connect your agent (MCP)
+
+| Command | What it does |
+|---|---|
+| `marina mcp` | Serve one aggregated MCP endpoint over stdio (all tools/resources/prompts) |
+| `marina mcp --http [--host H] [--port 4312] [--token S]` | Streamable HTTP MCP (`POST /mcp`); a non-loopback `--host` requires `--token`/`MARINA_MCP_TOKEN` unless `MARINA_ALLOW_INSECURE_MCP=1` |
+| `marina mcp --dashboard` | Also open the dashboard popup for stdio sessions (`MARINA_AUTO_DASHBOARD=1`) |
+| `marina export opencode [--out F]` | Merge a `marina` entry into `opencode.json` (opt-in) |
+| `marina export claude [--out F]` | Write a Claude Desktop `mcpServers.marina` entry (opt-in) |
+| `marina export generic` | Print a generic MCP client config snippet |
+
+### Projects, modes, contexts
+
+| Command | What it does |
+|---|---|
+| `marina project list\|add <path> [--name N]\|remove <name\|path>` | Registered projects (remove also deletes only that project's `.specify` planning folder; refuses the active project) |
+| `marina mode list\|use\|add\|remove\|set` | Modes (multi-mode supported): `interactive`, `editing`, `planning`, `one-shot`, `benchmark`, `query-projects`, `onboarding`, `no-onboarding`, `no-memories` |
+| `marina context list\|use <name> [--export]` | Client contexts (`opencode-full`, `claude-code`, `codex`, `vscode`, `chatgpt`, …) |
+| `marina context export <name> [--write\|--dry-run] [--out F] [--http] [--port N] [--token T] [--auto-dashboard]` | Generate/merge that client's MCP config entry for Marina |
+
+`--project <name|path>` works on `start`, `mcp`, `call`, `list-tools`, `status`, and `doctor` to run against a registered project other than the current folder.
+
+### Install & maintain adapters
+
+| Command | What it does |
+|---|---|
+| `marina install-adapters [--dry-run] [--force] [--only a,b] [--skip a,b] [--include-gpl] [--json] [--best-effort] [--quiet]` | Install external adapter packages into `$MARINA_HOME/adapters` (GPL skipped unless `--include-gpl`) |
+| `marina catalog list\|search [query] [--type T] [--tier own\|verified\|community\|local] [--json]` | Browse the built-in + local adapter catalog |
+| `marina catalog show <id>\|validate [file...]\|add <manifest.json> [--force] [--tier community\|verified]\|remove <id>` | Inspect/validate/manage local manifests in `$MARINA_HOME/catalog/manifests` |
+| `marina catalog sync\|remote [--url URL] [--sources URL,URL] [--sha256 HEX] [--require-signature] [--force] [--allow-remote] [--json]` | Sync/list opt-in remote catalogs (HTTPS only; never auto-loads manifests) |
+| `marina catalog sources [--url URL] [--sources URL,URL]` | List configured remote catalog sources (no fetch) |
+| `marina catalog install-remote <id> [...]` | Explicitly install a validated remote manifest into the local catalog |
+| `marina catalog outdated [--refresh] [--json]` | Compare local manifests with the remote catalog cache |
+| `marina catalog upgrade <id> [--force] [--dry-run] [--json]` | Upgrade a local manifest from the remote catalog (newer only unless `--force`) |
+| `marina catalog sign <manifest.json> --key <private.pem> [--out FILE] [--force]\|verify <manifest.json> [--json]` | Sign/verify manifest publisher signatures (Ed25519) |
+| `marina adapter validate <manifest.json...>\|new <id> [--type external-npm\|external-pypi\|remote-http\|own] [--pkg P] [--license MIT] [--out DIR] [--force]` | Validate or scaffold a community adapter package |
+
+### Language servers (LSP)
+
+| Command | What it does |
+|---|---|
+| `marina lsp status [--json]` | List LSP servers (79 recipes) and detection state in `$MARINA_HOME/lsp-servers` |
+| `marina lsp install [server...] [--all] [--dry-run] [--json]` | Install language servers into `$MARINA_HOME/lsp-servers` (opt-in; no global installs) |
+| `marina lsp smoke [server...] [--all] [--live] [--json]` | Smoke-check LSP servers (dry-run by default; `--live` starts them) |
+
+### Packs, bundles, ecosystem & signing
+
+| Command | What it does |
+|---|---|
+| `marina pack validate <pack.json>\|install <pack.json> [--force] [--dry-run]\|list [--json]\|remove <id>` | Validate/install/list/remove skill+prompt resource packs (under `$MARINA_HOME/packs`) |
+| `marina pack build <out.json> --from-dir DIR --id I --name N [--sign-key KEY] [--force]\|sign <pack.json> --key KEY [--out FILE]` | Build/sign `marina.pack/v1` packs |
+| `marina pack sync\|remote [--allow-remote] [--force] [--json]` | Sync/list an opt-in remote pack catalog index (never auto-installs) |
+| `marina pack install-remote <id> [--allow-remote] [--force] [--dry-run]` | Fetch, validate, and explicitly install a remote pack |
+| `marina pack inspect <id> [--json]\|export <id> <out.json> [--force]` | Verify an installed pack for drift / export its stored `pack.json` |
+| `marina pack outdated\|upgrade <id> [...]` | Compare installed packs with the remote catalog and upgrade |
+| `marina bundle export <file> [--name N] [--sign-key KEY] [--force]\|inspect <file> [--json]\|sign <file> --key KEY [--out FILE]\|verify <file> [--require-signature] [--json]` | Export/inspect/sign/verify secret-free portable profile bundles |
+| `marina bundle import <file> [--apply] [--require-signature] [--config F]` | Preview (or with `--apply`, apply) a bundle import into a config |
+| `marina ecosystem [summary] [--json]` | Summarize ecosystem/catalog health and adapter coverage |
+| `marina ecosystem doctor [--config F] [--json]` | Read-only ecosystem health checks (config, catalog, packs, trust, remote sync) |
+| `marina ecosystem keygen [--out PREFIX] [--name N] [--force]` | Generate an Ed25519 publisher key pair (private key stays local) |
+| `marina ecosystem trust <public-key.pem> [--name N]\|keys [--json]\|untrust <keyId>` | Manage trusted publisher keys |
 
 ### Adapter dependencies (installed with Marina)
 
@@ -92,7 +205,7 @@ The own **`lsp`** adapter is enabled by default and works on a fresh machine wit
 
 **Environment requirements** in **Security & env** cover every configured adapter (API: enabled and disabled; table: enabled only), ordered **no env required first, then set, then connected, then not set** (with a `no env · set · connected · not set` count badge). Ready external adapters show **connected** for unset variables (adapter is ready) while keeping **Set value** for credentials/overrides; ready own adapters show connected only for unset optional variables, and own token-required adapters and disabled adapters stay **not set**, and set rows show their source (`adapter settings`, `secret file`, or `process env`), and show an **info icon (i)** per variable (hover tooltip + click **Format** modal) with format/example guidance and an **Expected format** box in the Set/Update modal (e.g. PostgreSQL `postgresql://user:password@127.0.0.1:5432/database`, GitHub `ghp_...`, Flutter `C:\src\flutter`, Docker `tcp://127.0.0.1:2375`) plus an **Action** column: click **Set value** on any `not set` variable (or **Update / Clear** when set), enter it in a masked field with Show/Hide, and Marina saves it to that adapter's `envVars`, restarts the adapter and keeps the value redacted in tables/exports/logs (the Update dialog fetches it via `/api/env/get` to prefill, shown masked). **Update** loads the existing value masked into the editor (Show reveals) with a source note (adapter settings / secret file / process env); adapter `envVars` override global secrets/process env for that adapter. A **How to set** callout also explains using `NAME=value` lines in a secret file.
 
-(Once published: `npx marina-mcp init|start|mcp|call|export`.)
+(The npm package `marina-mcp` is not published yet — install from source via [Install](#install) above, then use the same `marina init|start|mcp|call|export` commands.)
 
 ### Ecosystem: catalog, adapter SDK & portable bundles
 
