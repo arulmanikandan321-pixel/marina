@@ -1824,7 +1824,7 @@ function renderCurrentConfig(d){
   const extList=cc.externalAdapters||[];
   $('#cfgBackend').innerHTML=esc(cc.backendLabel||((cc.backend||'mcp')==='mcp'?'MCP (own)':String(cc.backend||'')))+' <span class="muted">· own adapters '+esc(cc.ownReady==null?'':cc.ownReady)+'/'+esc(cc.ownAdapters==null?'':cc.ownAdapters)+(extList.length?' · external '+esc(cc.externalEnabled||0)+' on / '+esc(cc.externalDisabled||0)+' off':'')+'</span>';
   $('#cfgExternal').innerHTML=extList.length?extList.map(function(e){const state=e.enabled?'on':'off';const rep=e.replicaComplete&&e.replica?' <span class="chip-own" title="Complete own replica (clean-room) — external fallback not needed">own replica: '+esc(e.replica)+'</span>':'';return '<span class="chip '+(e.enabled?'chip-on':'chip-off')+'" title="'+esc(e.note||'')+'"><span class="chip-dot"></span><button data-act="ext-toggle" data-id="'+esc(e.id)+'" data-enable="'+(e.enabled?'0':'1')+'" title="Toggle external MCP '+esc(e.id)+'">'+esc(e.id)+': '+state+'</button>'+rep+'</span>';}).join(''):'<span class="muted">no external MCP configured</span>';
-  $('#cfgExtNote').textContent=extList.length?'Click a pill to toggle an external fallback adapter; own replicas are used where available.':'';
+  $('#cfgExtNote').textContent=extList.length?'Click a pill to toggle an external fallback adapter. If a pill shows an own replica chip, that MCP is fully covered by a Marina own adapter — leaving the external off is OK (the own replica is used); turning it on is also fine as a fallback.':'';
   renderLanguageChips(cc.languageServers||[]);
   const langAutoEl=$('#langAuto');if(langAutoEl)langAutoEl.checked=cc.languageServersAuto!==false;
   const detected=cc.languageServersDetected||[];
