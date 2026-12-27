@@ -8,8 +8,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-        node: [20, 22]
+        include:
+          - os: ubuntu-latest
+            node: 20
+          - os: ubuntu-latest
+            node: 22
+          - os: windows-latest
+            node: 20
+          - os: windows-latest
+            node: 22
+          # macOS on Node 22 only: free macos-latest runners are scarce (long queues,
+          # 10x minutes); one darwin job still covers macOS-specific paths.
+          - os: macos-latest
+            node: 22
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
