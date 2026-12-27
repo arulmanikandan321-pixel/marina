@@ -40,6 +40,12 @@ Today every MCP server is wired independently in each client's config (`opencode
 - **Safety by default** — modes from read-only planning to interactive confirmations, per-tool policy rules, a redaction-aware audit log, and secrets that stay on your machine (redacted in views, exports, and logs).
 - **Switch projects live** — register multiple project folders and switch the whole workspace at runtime; tools, memory, and Spec Kit follow the active project.
 - **Portable and shareable** — signed skill/prompt packs, secret-free profile bundles, and trust-tiered catalogs let you move a working Marina setup between machines — or share it — without leaking credentials.
+- **Built for solo developers, local-first** — one person, one machine: everything runs locally, your files and secrets never leave your computer, and an offline install keeps working with no network at all.
+- **Try before you trust** — browse all tools in the playground, generate starter arguments, and call them safely against the active project with full policy checks before any agent touches them.
+- **Language servers, handled** — 79 LSP recipes with detection, opt-in managed installs into Marina's own folder (no admin rights, no global changes), smoke checks, and 69 `lsp_*` tools for diagnostics and guarded refactors.
+- **See your usage** — per-tool call counts, execution queue, and token statistics (Advanced Stats) persisted locally across sessions, so you can see what your agents actually cost.
+- **Extensible without forking** — add config-defined local MCP servers, community catalog manifests, your own signed packs, and trusted publisher keys; everything integrates through the same endpoint, dashboard, and policy.
+- **One-command installers everywhere** — guided Windows (PowerShell) and macOS/Linux (`sh`) installers set up the `marina` command and optional adapter packages for you, with skip flags if you want only the built-in core.
 - **Free forever core** — the CLI, host/router, dashboard, and all own adapters are free and open source under MIT.
 
 ## Screenshots
