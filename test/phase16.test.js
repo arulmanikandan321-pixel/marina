@@ -251,7 +251,10 @@ test('POST /api/shutdown responds, calls onShutdown, closes server and stops Mar
   marina.stop = () => { marinaStopped += 1; return origStop(); };
   const dash = await startDashboard(marina, { port: 0, onShutdown: () => { shutdownCalled += 1; } });
   try {
-    const res = await fetch(dash.url + '/api/shutdown', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+    const unconfirmed = await fetch(dash.url + '/api/shutdown', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+    assert.equal(unconfirmed.status, 400, 'unconfirmed shutdown must be refused');
+    assert.equal(shutdownCalled, 0);
+    const res = await fetch(dash.url + '/api/shutdown', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ confirm: true }) });
     assert.equal(res.status, 200);
     const body = await res.json();
     assert.equal(body.ok, true);
@@ -292,7 +295,7 @@ test('CLI start: POST /api/shutdown exits the process cleanly', async () => {
     }
     assert.ok(m, 'dashboard URL not printed. stdout=' + out + ' stderr=' + err);
     const url = m[1];
-    const res = await fetch(url + '/api/shutdown', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' });
+    const res = await fetch(url + '/api/shutdown', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ confirm: true }) });
     assert.equal(res.status, 200);
     const result = await Promise.race([
       exitP,

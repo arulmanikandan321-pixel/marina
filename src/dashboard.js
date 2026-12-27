@@ -124,13 +124,17 @@ function readBody(req, max = 1024 * 1024) {
 }
 
 const SENSITIVE_CONFIG_KEY_RE = /(password|passwd|secret|token|api[_-]?key|authorization|cookie|private[_-]?key|access[_-]?key|session[_-]?id)/i;
+// Credentialed URLs (scheme://user:password@host) under innocuous keys (url,
+// database, ...) must not leak through config views either.
+const CRED_URL_TEST_RE = /[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^\s/:@]+:[^\s/@]+@/;
+const CRED_URL_SCRUB_RE = /([a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^\s/:@]+:)[^\s/@]+@/g;
 function redactConfigForView(cfg) {
   const source = JSON.parse(JSON.stringify(cfg || {}));
   if (source.secrets) {
     source.secrets = { files: Array.isArray(source.secrets.files) ? source.secrets.files : [] };
   }
   const mask = (value, parentKey) => {
-    if (Array.isArray(value)) return value.map((v) => mask(v, parentKey));
+    if (Array.isArray(value)) return value.map((v) => (typeof v === 'string' ? v.replace(CRED_URL_SCRUB_RE, '$1[redacted]@') : mask(v, parentKey)));
     if (!value || typeof value !== 'object') return value;
     const out = {};
     for (const [k, v] of Object.entries(value)) {
@@ -142,6 +146,9 @@ function redactConfigForView(cfg) {
       }
       if (parentKey === 'headers' && SENSITIVE_CONFIG_KEY_RE.test(k)) { out[k] = '[redacted]'; continue; }
       if (SENSITIVE_CONFIG_KEY_RE.test(k)) { out[k] = '[redacted]'; continue; }
+      // Whole-value redaction for credentialed URLs so mergeRedactedConfig can
+      // restore the real value when the UI saves an unchanged "[redacted]".
+      if (typeof v === 'string' && CRED_URL_TEST_RE.test(v)) { out[k] = '[redacted]'; continue; }
       out[k] = mask(v, k);
     }
     return out;
@@ -835,6 +842,9 @@ function startDashboard(initialMarina, opts = {}) {
         return send(200, { ok: true, ...info });
       }
       if (req.method === 'POST' && u.pathname === '/api/shutdown') {
+        const rawShutdown = await readBody(req).catch(() => '');
+        let shutdownBody = {}; try { shutdownBody = rawShutdown ? JSON.parse(rawShutdown) : {}; } catch (_) { return send(400, { ok: false, error: 'invalid JSON body' }); }
+        if (!shutdownBody || shutdownBody.confirm !== true) return send(400, { ok: false, error: 'confirm:true is required to shut down Marina' });
         send(200, { ok: true, message: 'Marina is shutting down' });
         const t = setTimeout(() => { shutdownInternal(true); }, 60);
         if (t.unref) t.unref();

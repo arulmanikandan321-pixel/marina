@@ -148,6 +148,35 @@ test('policy argsDeny: whitespace variants of a denied pattern are blocked', () 
   assert.equal(policy.evaluate(rule, 'a', 't', { c: 'RM -RF /tmp/x' }).allowed, false, 'case variant must not bypass');
 });
 
+test('policy argsDeny: path-prefixed commands (/bin/rm${IFS}-rf) are blocked', () => {
+  const policy = require('../src/policy');
+  const rule = { default: 'allow', perTool: { 'a__t': { argsDeny: ['rm -rf'] } } };
+  assert.equal(policy.evaluate(rule, 'a', 't', { c: '/bin/rm${IFS}-rf /tmp/x' }).allowed, false);
+  assert.equal(policy.evaluate(rule, 'a', 't', { c: '/usr/bin/rm -rf /tmp/x' }).allowed, false);
+});
+
+test('redactConfigForView: credentialed URLs under innocuous keys (url/database) are redacted', () => {
+  const { redactConfigForView } = require('../src/dashboard');
+  const view = redactConfigForView({
+    adapters: {
+      x: {
+        url: 'https://user:hunter2secret@example.com/api?x=1',
+        database: 'postgres://admin:hunter2secret@db.internal:5432/app',
+        list: ['https://user:hunter2secret@example.com/api'],
+        name: 'plain-name',
+        url2: 'https://example.com/no-creds',
+      },
+    },
+  });
+  const x = view.adapters.x;
+  assert.equal(x.url, '[redacted]', 'scalar credentialed URL fully redacted (restorable on save)');
+  assert.equal(x.database, '[redacted]');
+  assert.ok(!String(x.list[0]).includes('hunter2secret'), 'array credential scrubbed: ' + x.list[0]);
+  assert.match(String(x.list[0]), /\[redacted\]@/);
+  assert.equal(x.name, 'plain-name');
+  assert.equal(x.url2, 'https://example.com/no-creds', 'non-credentialed URL preserved');
+});
+
 test('planning mode denies http-client outbound mutation tools', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p166plan-'));
   const marina = new Marina({

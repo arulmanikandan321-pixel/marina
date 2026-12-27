@@ -54,10 +54,12 @@ function evaluate(policy, adapterId, toolName, args) {
     if (allowed) {
       const LONG_EQ = { recursive: '-r', force: '-f', interactive: '-i', verbose: '-v' };
       const expandTok = (tok) => {
-        if (tok.startsWith('--')) { const eq = LONG_EQ[tok.slice(2).split('=')[0]]; return eq ? [tok.split('=')[0], eq] : [tok]; }
+        let base = [tok];
+        if (tok.includes('/')) base.push(tok.split('/').pop()); // /bin/rm counts as rm
+        if (tok.startsWith('--')) { const eq = LONG_EQ[tok.slice(2).split('=')[0]]; return eq ? [...base, tok.split('=')[0], eq] : base; }
         if (/^-[a-z]$/.test(tok)) return [tok];
         if (/^-[a-z]{2,}$/.test(tok)) return [...tok.slice(1)].map((ch) => '-' + ch);
-        return [tok];
+        return base;
       };
       const patTokens = (pat) => norm(String(pat)).split(' ').filter(Boolean).flatMap(expandTok);
       const segSets = (value) => String(value).toLowerCase().replace(/["'`]/g, '').replace(/\$\{?IFS\}?/gi, ' ')
