@@ -115,6 +115,24 @@ test('dashboard audit API: status/adapter/tool/q filters narrow entries, total c
   }
 });
 
+test('truncateResult: JSON text results stay valid JSON under the output cap', () => {
+  const { truncateResult } = require('../src/router');
+  const big = { ok: true, total: 289, skills: Array.from({ length: 200 }, (_, i) => ({ id: 'skill-' + i, description: 'd'.repeat(300), path: '/x/' + i })) };
+  const text = JSON.stringify(big);
+  assert.ok(text.length > 60000, 'fixture exceeds the default cap');
+  const out = truncateResult({ content: [{ type: 'text', text }] }, 60000);
+  const fitted = out.content[0].text;
+  assert.ok(fitted.length <= 60000, 'fitted output within cap: ' + fitted.length);
+  const parsed = JSON.parse(fitted); // must not throw (raw slicing corrupted JSON)
+  assert.equal(parsed.ok, true);
+  assert.equal(parsed.truncated, true);
+  assert.ok(parsed.skills.length < 200, 'array pruned to fit');
+  assert.equal(parsed.total, 289, 'declared total preserved');
+  // Plain (non-JSON) text keeps the legacy slice+marker behavior.
+  const plain = truncateResult({ content: [{ type: 'text', text: 'x'.repeat(100) }] }, 50);
+  assert.match(plain.content[0].text, /\.\.\.\[truncated by marina\]$/);
+});
+
 test('policy argsDeny: whitespace variants of a denied pattern are blocked', () => {
   const policy = require('../src/policy');
   const rule = { default: 'allow', perTool: { 'a__t': { argsDeny: ['rm -rf'] } } };
@@ -123,6 +141,11 @@ test('policy argsDeny: whitespace variants of a denied pattern are blocked', () 
   assert.equal(policy.evaluate(rule, 'a', 't', { c: 'rm\t-rf /' }).allowed, false, 'tab must not bypass');
   assert.equal(policy.evaluate(rule, 'a', 't', { nested: { cmd: 'echo rm\n-rf /' } }).allowed, false, 'newline inside nested string must not bypass');
   assert.equal(policy.evaluate(rule, 'a', 't', { c: 'rm -r /' }).allowed, true, 'non-matching command stays allowed');
+  assert.equal(policy.evaluate(rule, 'a', 't', { c: 'rm -r -f /tmp/x' }).allowed, false, 'split short flags must not bypass');
+  assert.equal(policy.evaluate(rule, 'a', 't', { c: 'rm --recursive --force /tmp/x' }).allowed, false, 'long-flag equivalents must not bypass');
+  assert.equal(policy.evaluate(rule, 'a', 't', { c: 'rm${IFS}-rf /tmp/x' }).allowed, false, '${IFS} separator must not bypass');
+  assert.equal(policy.evaluate(rule, 'a', 't', { c: 'echo hi && rm -fr /tmp/x' }).allowed, false, 'compound command segment must not bypass');
+  assert.equal(policy.evaluate(rule, 'a', 't', { c: 'RM -RF /tmp/x' }).allowed, false, 'case variant must not bypass');
 });
 
 test('planning mode denies http-client outbound mutation tools', async () => {

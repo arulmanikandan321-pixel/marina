@@ -4852,7 +4852,7 @@ async function addProjectFromInput(){
   const inp=$('#projPath'),msg=$('#projMsg');
   let pathVal=(inp.value||'').trim();
   if(pathVal.length>=2&&((pathVal.startsWith('"')&&pathVal.endsWith('"'))||(pathVal.startsWith("'")&&pathVal.endsWith("'"))))pathVal=pathVal.slice(1,-1).trim();
-  if(!pathVal){msg.textContent='Type a project folder path first. Example: C:/Users/arulm/Downloads/marina';inp.focus();return;}
+  if(!pathVal){msg.textContent='Type a project folder path first. Example: C:/Users/you/Downloads/your-project (or ~/your-project)';inp.focus();return;}
   msg.textContent='Adding...';
   try{
     const d=await j('/api/projects/add',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({path:pathVal})});

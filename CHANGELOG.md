@@ -3,8 +3,11 @@
 All notable changes to Marina are recorded here. Format: [Keep a Changelog](https://keepachangelog.com/) style; versions follow SemVer.
 
 ## [Unreleased]
+
+> Counts in entries below reflect each entry's time of writing. Current HEAD: 34 own adapters / 565 tools / 69 LSP tools.
+
 ### Added
-- **Code-intelligence + efficiency upgrade**: new `lsp_code_intelligence` one-call summary (diagnostics + symbols + optional hover/definition/declaration/type-definition/references with per-section graceful errors; LSP tools now 55) and `workspace_route_task` guided workflow/tool/skill/prompt router to reduce 600-tool overload.
+- **Code-intelligence + efficiency upgrade**: new `lsp_code_intelligence` one-call summary (diagnostics + symbols + optional hover/definition/declaration/type-definition/references with per-section graceful errors; LSP tools now 69) and `workspace_route_task` guided workflow/tool/skill/prompt router to reduce 600-tool overload.
 - **Precise symbolic rename**: `code_tools_rename_symbol_preview` / `code_tools_rename_symbol` now skip comments/string literals by default (opt-in `includeComments`/`includeStrings`), report precise previews, and apply multi-file writes transactionally with rollback on failure.
 - **Managed LSP coverage**: installed additional managed servers (`json`, `css`, `html`, `markdown`, `vue`, `svelte`, `astro`) into `$MARINA_HOME/lsp-servers` (live availability 20/79).
 - **Own deep code intelligence (no JetBrains/LSP needed)**: added `semantic_symbol_context`, `semantic_call_graph`, and `semantic_type_hierarchy` — static symbol context/references/callers/callees, bounded call graphs and extends/implements type hierarchy with members across JS/TS/Python/Java/C#/Go/Rust/etc. (semantic adapter now 16 tools; static own tools 531).

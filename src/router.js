@@ -74,6 +74,45 @@ function sanitizeToolDescription(value) {
   return s.length > TOOL_DESC_MAX ? s.slice(0, TOOL_DESC_MAX - 1).trimEnd() + '…' : s;
 }
 
+// JSON-safe truncation: raw slicing corrupts JSON text results (consumers parse
+// them), so prune structure instead — drop trailing array items (largest array
+// first), then shrink long strings — and mark objects with `truncated: true`.
+function truncateJsonText(text, budget) {
+  let data;
+  try { data = JSON.parse(text); } catch (_) { return null; }
+  if (!data || typeof data !== 'object') return null;
+  if (data && !Array.isArray(data) && typeof data === 'object') data.truncated = true;
+  const collectArrays = (v, out, depth) => {
+    if (depth > 8 || v == null || typeof v !== 'object') return;
+    if (Array.isArray(v)) { out.push(v); for (const x of v) collectArrays(x, out, depth + 1); return; }
+    for (const x of Object.values(v)) collectArrays(x, out, depth + 1);
+  };
+  const shrinkLongestString = (v, depth) => {
+    if (depth > 8 || v == null || typeof v !== 'object') return false;
+    let best = null;
+    const walk = (node, parent, key, d) => {
+      if (d > 8 || node == null || typeof node !== 'object') return;
+      if (Array.isArray(node)) node.forEach((x, i) => { if (typeof x === 'string' && (!best || x.length > best.len)) best = { parent: node, key: i, len: x.length }; walk(x, node, i, d + 1); });
+      else Object.entries(node).forEach(([k, x]) => { if (typeof x === 'string' && (!best || x.length > best.len)) best = { parent: node, key: k, len: x.length }; walk(x, node, k, d + 1); });
+    };
+    walk(v, null, null, 0);
+    if (!best || best.len <= 20) return false;
+    best.parent[best.key] = best.parent[best.key].slice(0, Math.max(20, Math.floor(best.len / 2)));
+    return true;
+  };
+  let guard = 0;
+  while (JSON.stringify(data).length > budget && guard++ < 20000) {
+    const arrays = [];
+    collectArrays(data, arrays, 0);
+    arrays.sort((a, b) => b.length - a.length);
+    const target = arrays.find((a) => a.length > 0);
+    if (target) { target.pop(); continue; }
+    if (!shrinkLongestString(data, 0)) break;
+  }
+  const serialized = JSON.stringify(data);
+  return serialized.length <= budget ? serialized : null;
+}
+
 function truncateResult(result, maxChars) {
   if (!result || typeof result !== 'object') return result;
   let budget = maxChars;
@@ -81,8 +120,10 @@ function truncateResult(result, maxChars) {
     if (!c || c.type !== 'text' || typeof c.text !== 'string') return c;
     if (budget <= 0) return { ...c, text: '[truncated by marina]' };
     if (c.text.length <= budget) { budget -= c.text.length; return c; }
-    const t = c.text.slice(0, budget);
+    const jsonFit = truncateJsonText(c.text, budget);
+    const t = c.text.slice(0, Math.max(0, budget));
     budget = 0;
+    if (jsonFit != null) return { ...c, text: jsonFit };
     return { ...c, text: t + '\n...[truncated by marina]' };
   }) : result.content;
   return { ...result, content };
