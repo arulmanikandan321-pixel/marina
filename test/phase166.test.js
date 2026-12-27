@@ -140,6 +140,46 @@ test('planning mode denies http-client outbound mutation tools', async () => {
   } finally { marina.stop(); rmDir(dir); }
 });
 
+test('planning mode denies web egress tools (web_fetch) even with allowLocal', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p166web-'));
+  const marina = new Marina({
+    projectDir: dir, mode: 'planning',
+    adapters: { web: { enabled: true, allowLocal: true } },
+    policy: { default: 'allow', perTool: {} }, audit: { enabled: false },
+  }, { log: () => {} });
+  try {
+    await marina.init();
+    const r = await marina.call('web_web_fetch', { url: 'http://127.0.0.1:9/' });
+    assert.equal(r.isError, true);
+    assert.match(r.content[0].text, /Disabled by Marina mode/);
+  } finally { marina.stop(); rmDir(dir); }
+});
+
+test('bundled skills: attribution index lists every skill folder; no Windows absolute paths in bundled text', () => {
+  const skillsRoot = path.join(__dirname, '..', 'resources', 'skills');
+  const index = fs.readFileSync(path.join(skillsRoot, 'NOTICE.md'), 'utf8');
+  const dirs = fs.readdirSync(skillsRoot, { withFileTypes: true }).filter((d) => d.isDirectory() && fs.existsSync(path.join(skillsRoot, d.name, 'SKILL.md')));
+  assert.ok(dirs.length > 200, 'bundled skills present');
+  for (const d of dirs) assert.ok(index.includes('`' + d.name + '`'), 'attribution index missing skill: ' + d.name);
+  const winAbs = /[A-Za-z]:\\Users\\[A-Za-z0-9._-]+\\/g;
+  const textExt = new Set(['.md', '.js', '.cjs', '.py', '.sh', '.txt', '.json', '.yaml', '.yml']);
+  const stack = [skillsRoot];
+  let leaks = [];
+  while (stack.length) {
+    const cur = stack.pop();
+    for (const ent of fs.readdirSync(cur, { withFileTypes: true })) {
+      const full = path.join(cur, ent.name);
+      if (ent.isDirectory()) stack.push(full);
+      else if (ent.isFile() && textExt.has(path.extname(ent.name).toLowerCase())) {
+        const txt = fs.readFileSync(full, 'utf8');
+        if (winAbs.test(txt)) leaks.push(path.relative(skillsRoot, full));
+        winAbs.lastIndex = 0;
+      }
+    }
+  }
+  assert.deepEqual(leaks, [], 'Windows absolute user paths must not ship in bundled skills: ' + leaks.join(', '));
+});
+
 test('atomic write: new files are 0600 on POSIX (existing files keep their mode)', async (t) => {
   if (process.platform === 'win32') { t.skip('POSIX file modes only'); return; }
   const { writeFileAtomicSync } = require('../src/atomicWrite');

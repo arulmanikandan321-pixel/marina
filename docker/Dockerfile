@@ -6,7 +6,7 @@
 # SECURITY: the default CMD binds 0.0.0.0, and the dashboard REFUSES to start on a
 # non-loopback host without a token (fail-closed). Run it with a token, e.g.:
 #   docker run -e MARINA_DASHBOARD_TOKEN=<secret> -p 4310:4310 marina
-FROM node:20-alpine
+FROM node:22-alpine
 WORKDIR /workspace
 COPY bin /app/bin
 COPY src /app/src

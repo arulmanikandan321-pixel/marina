@@ -13,8 +13,10 @@ under Marina's MIT LICENSE:
 
 - Each skill retains its original author's copyright and its own license terms, recorded in
   that skill's `LICENSE` file and/or its frontmatter `license` field where present.
-- Most bundled skills carry Apache-2.0 or MIT terms; check the individual skill folder
-  before redistributing modified copies.
+- `resources/skills/NOTICE.md` indexes every bundled skill with its detected license and
+  declared origin: many carry Apache-2.0 or MIT terms in-folder, while others declare no
+  license in their folder — treat those as all-rights-reserved until the upstream author
+  clarifies, and check the individual skill folder before redistributing modified copies.
 - No skill in the current bundle declares a GPL license, and no GPL code is bundled.
 - Marina does not execute bundled skill scripts itself; skill files are instructions and
   reference content for agents, loaded as MCP resources/prompts.

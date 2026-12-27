@@ -640,7 +640,7 @@ test('Powerful coding tools: git_blame ranges + package.json script discovery/va
     assert.equal(presets.isToolDisabledByMode('planning', 'db-query', 'list_tables'), false);
     assert.equal(presets.isToolDisabledByMode('query-projects', 'db-query', 'list_tables'), true);
     assert.equal(presets.isToolDisabledByMode('planning', 'flutter', 'dart_format_check'), false);
-    assert.equal(presets.isToolDisabledByMode('planning', 'web', 'web_extract_links'), false);
+    assert.equal(presets.isToolDisabledByMode('planning', 'web', 'web_extract_links'), true);
     assert.equal(presets.isToolDisabledByMode('planning', 'figma-own', 'figma_comments'), false);
     assert.equal(presets.isToolDisabledByMode('planning', 'lsp', 'send_configuration'), true);
     assert.equal(presets.isToolDisabledByMode('query-projects', 'lsp', 'send_configuration'), true);
@@ -652,7 +652,7 @@ test('Powerful coding tools: git_blame ranges + package.json script discovery/va
     assert.equal(presets.isToolDisabledByMode('query-projects', 'context-stats', 'estimate_tokens'), false);
     assert.equal(presets.isToolDisabledByMode('query-projects', 'git-own', 'git_tag_info'), false);
     assert.equal(presets.isToolDisabledByMode('planning', 'sqlite-own', 'sqlite_indexes'), false);
-    assert.equal(presets.isToolDisabledByMode('planning', 'web', 'web_rss_feed'), false);
+    assert.equal(presets.isToolDisabledByMode('planning', 'web', 'web_rss_feed'), true);
     assert.equal(presets.isToolDisabledByMode('planning', 'browser-own', 'browser_wait_for'), true);
     assert.equal(presets.isToolDisabledByMode('planning', 'lsp', 'will_save_edits'), false);
     assert.equal(presets.isToolDisabledByMode('query-projects', 'lsp', 'will_save_edits'), false);

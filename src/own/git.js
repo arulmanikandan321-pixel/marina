@@ -1,4 +1,5 @@
 'use strict';
+const fs = require('node:fs');
 const { execFile } = require('node:child_process');
 const path = require('node:path');
 const { text, errResult } = require('./filesystem');
@@ -41,6 +42,20 @@ function fileList(a) {
   return raw.map((f) => String(f == null ? '' : f)).filter(Boolean);
 }
 
+async function confinedStatusArgs(cwd, cfg, args, a) {
+  // Default repoBoundary "project": when the project is nested inside a larger repo,
+  // confine status to the project subtree instead of listing parent-repo entries.
+  // Set adapters.git-own.repoBoundary="toplevel" to restore repo-wide status.
+  if ((cfg && cfg.repoBoundary) === 'toplevel') return args;
+  if (a && a.path) return args;
+  const top = await runGit(cwd, ['rev-parse', '--show-toplevel'], 10000);
+  if (!top.ok) return args;
+  try {
+    if (fs.realpathSync(top.stdout.trim()) !== fs.realpathSync(cwd)) return [...args, '--', '.'];
+  } catch (_) { /* fall through to repo-wide status */ }
+  return args;
+}
+
 function createGitAdapter(cfg, ctx) {
   const cwd = (cfg && cfg.cwd) ? String(cfg.cwd) : (ctx.projectDir || process.cwd());
   const tools = [
@@ -50,7 +65,7 @@ function createGitAdapter(cfg, ctx) {
       handler: async (a) => {
         const args = ['status', '--short', '--branch'];
         if (a && a.path) args.push('--', String(a.path));
-        return output(await runGit(cwd, args), '(clean)');
+        return output(await runGit(cwd, await confinedStatusArgs(cwd, cfg, args, a)), '(clean)');
       },
     },
     {
@@ -458,7 +473,7 @@ function createGitAdapter(cfg, ctx) {
       handler: async (a) => {
         const args = ['status', '--porcelain=v2', '--branch'];
         if (a && a.path) args.push('--', String(a.path));
-        const r = await runGit(cwd, args, 15000);
+        const r = await runGit(cwd, await confinedStatusArgs(cwd, cfg, args, a), 15000);
         if (!r.ok) return output(r, '(status unavailable)');
         let branch = null; let oid = null; let upstream = null; let ahead = null; let behind = null;
         const staged = []; const unstaged = []; const untracked = []; const conflicts = [];

@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { loadConfig, defaultConfig, globalConfigPath, getHome } = require('../src/config');
 const { Marina } = require('../src/router');
-const { startDashboard } = require('../src/dashboard');
+const { startDashboard, redactConfigForView } = require('../src/dashboard');
+const auditLog = require('../src/audit');
 const { serveStdio, startMcpHttp } = require('../src/mcpServer');
 const { adapterDirs } = require('../src/adapterPaths');
 const { openBrowserPopup, logPopup } = require('../src/popup');
@@ -37,6 +38,8 @@ Usage:
   marina status                    Print adapter status as JSON
   marina doctor                    Check runtime prerequisites + adapter readiness
   marina validate [--config F]     Validate marina.config.json (clear error list, exit 1 if invalid)
+  marina config show [--json]      Print the effective config (secrets redacted, same view as the dashboard)
+  marina audit tail|export [--limit N] [--status S] [--adapter A] [--tool T] [--q TEXT] [--json]   Read the local audit log (tail = text lines, export = JSONL); audit clear --confirm clears it
   marina lsp status|install [server...]|smoke [--all] [--dry-run] [--live] [--json]   List/install/smoke-check LSP servers in $MARINA_HOME/lsp-servers (opt-in; no global installs)
   marina install-adapters [--dry-run] [--force] [--only a,b] [--skip a,b] [--include-gpl] [--json] [--best-effort] [--quiet]   Install external adapter packages into $MARINA_HOME/adapters
   marina catalog list|search [query] [--type T] [--tier own|verified|community|local] [--json]   Browse built-in + local adapter catalog
@@ -454,6 +457,61 @@ async function cmdSearchTools(argv) {
   } finally {
     marina.stop();
   }
+}
+
+async function cmdConfig(argv) {
+  const { flags, rest } = parseFlags(argv);
+  const sub = rest[0] || 'show';
+  if (sub !== 'show') { console.error('usage: marina config show [--json] [--config F] [--project <name|path>]'); return 2; }
+  const { marina, cfgPath } = await buildMarina({ config: flags.config, projectDir: process.cwd(), project: flags.project });
+  try {
+    const view = {
+      configPath: cfgPath || null,
+      projectDir: marina.projectDir,
+      mode: typeof marina.getMode === 'function' ? marina.getMode() : undefined,
+      config: redactConfigForView(marina.config),
+    };
+    console.log(JSON.stringify(view, null, 2));
+    return 0;
+  } finally { marina.stop(); }
+}
+
+function cmdAudit(argv) {
+  const { flags, rest } = parseFlags(argv);
+  const sub = rest[0] || 'tail';
+  if (sub === 'clear') {
+    if (flags.confirm !== true) { console.error('refusing to clear the audit log without --confirm'); return 2; }
+    const cleared = auditLog.clearAuditFiles();
+    console.log(JSON.stringify({ ok: true, cleared: true, files: cleared.files, bytes: cleared.bytes }));
+    return 0;
+  }
+  if (sub !== 'tail' && sub !== 'export') {
+    console.error('usage: marina audit tail|export [--limit N] [--status S] [--adapter A] [--tool T] [--q TEXT] [--json] | marina audit clear --confirm');
+    return 2;
+  }
+  const limitRaw = Number(flags.limit);
+  const limit = Number.isFinite(limitRaw) && limitRaw > 0 ? Math.min(Math.floor(limitRaw), 1000) : 100;
+  const fStatus = typeof flags.status === 'string' ? flags.status.trim().toLowerCase() : '';
+  const fAdapter = typeof flags.adapter === 'string' ? flags.adapter.trim().toLowerCase() : '';
+  const fTool = typeof flags.tool === 'string' ? flags.tool.trim().toLowerCase() : '';
+  const fQuery = typeof flags.q === 'string' ? flags.q.trim().toLowerCase() : '';
+  let entries = auditLog.tail(1000);
+  if (fStatus || fAdapter || fTool || fQuery) {
+    entries = entries.filter((e) => {
+      if (fStatus && String(e.status || '').toLowerCase() !== fStatus) return false;
+      if (fAdapter && String(e.adapter || '').toLowerCase() !== fAdapter) return false;
+      if (fTool && String(e.tool || '').toLowerCase() !== fTool) return false;
+      if (fQuery && !JSON.stringify(e).toLowerCase().includes(fQuery)) return false;
+      return true;
+    });
+  }
+  entries = entries.slice(0, limit);
+  if (sub === 'export' || flags.json === true) {
+    if (entries.length) console.log(entries.map((e) => JSON.stringify(e)).join('\n'));
+  } else {
+    for (const e of entries) console.log(String(e.ts || '') + ' ' + String(e.status || '') + ' ' + String(e.adapter || '') + '__' + String(e.tool || '') + (e.durationMs != null ? ' ' + e.durationMs + 'ms' : ''));
+  }
+  return 0;
 }
 
 async function cmdCall(argv) {
@@ -1029,9 +1087,10 @@ function cmdEcosystem(argv) {
   return 2;
 }
 
-function cmdAdapter(argv) {
+async function cmdAdapter(argv) {
   const { flags, rest } = parseFlags(argv);
   const action = rest[0] || 'help';
+  if (action === 'list') return cmdCatalog(['list', ...rest.slice(1)]);
   if (action === 'validate') {
     if (rest.length < 2) { console.error('usage: marina adapter validate <manifest.json...>'); return 2; }
     let failed = 0;
@@ -1341,6 +1400,8 @@ async function main() {
       case 'status': return await cmdStatus(rest);
       case 'doctor': return await cmdDoctor(rest);
       case 'validate': return cmdValidate(rest);
+      case 'config': return await cmdConfig(rest);
+      case 'audit': return cmdAudit(rest);
       case 'install-adapters': return cmdInstallAdapters(rest);
       case 'catalog': return await cmdCatalog(rest);
       case 'ecosystem': return cmdEcosystem(rest);

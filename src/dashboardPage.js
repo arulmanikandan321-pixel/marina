@@ -2570,7 +2570,7 @@ function openEnvModal(adapterId,name,isSet){
   const input=$('#envValueInput');
   input.addEventListener('input',function(){userEdited=true;});
   if(isSet){
-    j('/api/env/get',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({adapter:adapterId,name:name})}).then(function(r){
+    j('/api/env/get',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({adapter:adapterId,name:name,reveal:true})}).then(function(r){
       const i=$('#envValueInput');const note=$('#envSourceNote');if(!i)return;
       if(r&&r.set&&r.value!=null){if(!userEdited)i.value=r.value;i.placeholder='Enter value for '+name;}
       else{i.placeholder='No stored value — enter a new value';}

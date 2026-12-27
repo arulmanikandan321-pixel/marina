@@ -392,7 +392,7 @@ function startDashboard(initialMarina, opts = {}) {
     }
     try {
       if (req.method === 'GET' && u.pathname === '/') {
-        if (token) res.setHeader('set-cookie', pageCookieName + '=' + pageCookieValue + '; HttpOnly; SameSite=Strict; Path=/');
+        if (token) res.setHeader('set-cookie', pageCookieName + '=' + pageCookieValue + '; HttpOnly; SameSite=Strict; Path=/' + (process.env.MARINA_DASHBOARD_SECURE_COOKIE === '1' ? '; Secure' : ''));
         res.setHeader('cache-control', 'no-store');
         return send(200, PAGE);
       }
@@ -1120,7 +1120,14 @@ function startDashboard(initialMarina, opts = {}) {
         if (typeof body.name !== 'string' || !body.name.trim()) return send(400, { ok: false, error: 'name is required' });
         try {
           const res = marina.getAdapterEnv(body.adapter.trim(), body.name.trim());
-          return send(200, { ok: true, ...res });
+          // Raw values are returned only on explicit reveal (the dashboard Update
+          // dialog); default responses are masked, and reveals are audit-logged
+          // (adapter + variable name only, never the value).
+          if (body.reveal === true) {
+            try { audit.record({ ts: new Date().toISOString(), adapter: body.adapter.trim(), tool: 'env_get', status: 'env_revealed', durationMs: 0, args: { name: body.name.trim() } }); } catch (_) { /* ignore */ }
+            return send(200, { ok: true, ...res, revealed: true });
+          }
+          return send(200, { ok: true, set: res.set, source: res.source, value: res.set ? '[redacted]' : null, revealed: false });
         } catch (e) { return send(400, { ok: false, error: e.message }); }
       }
       if (req.method === 'POST' && u.pathname === '/api/env/set') {
@@ -2034,4 +2041,4 @@ function startDashboard(initialMarina, opts = {}) {
   });
 }
 
-module.exports = { startDashboard, PAGE };
+module.exports = { startDashboard, PAGE, redactConfigForView };

@@ -128,6 +128,8 @@ Every command below is the `marina` command (from source: `node bin/marina.js <c
 | `marina status` | Adapter status as JSON |
 | `marina doctor` | Check runtime prerequisites + adapter readiness (exit 1 on failure) |
 | `marina validate [--config F]` | Validate `marina.config.json` (clear error list, exit 1 if invalid) |
+| `marina config show [--json]` | Print the effective config with secrets redacted (same view as the dashboard) |
+| `marina audit tail\|export [--limit N] [--status S] [--adapter A] [--tool T] [--q TEXT] [--json]` | Read the local audit log (`clear --confirm` deletes it) |
 | `marina list-tools` | Print aggregated tool names |
 | `marina search-tools <query> [--adapter A] [--limit N] [--json]` | Ranked keyword search over tool names/descriptions (every query word must match; name hits rank first) |
 | `marina call <tool> [jsonArgs]` | Call one tool once, e.g. `marina call filesystem_list_dir '{"path":"."}'` |

@@ -97,8 +97,8 @@ function preferredPort() {
   return randomPort();
 }
 let PORT = preferredPort();
-const HOST = process.env.BRAINSTORM_HOST || '127.0.0.'+'1'';
-const URL_HOST = process.env.BRAINSTORM_URL_HOST || (HOST === '127.0.0.'+'1'' ? 'local'+'host' : HOST);
+const HOST = process.env.BRAINSTORM_HOST || '127.0.0.1';
+const URL_HOST = process.env.BRAINSTORM_URL_HOST || (HOST === '127.0.0.1' ? 'localhost' : HOST);
 const SESSION_DIR = process.env.BRAINSTORM_DIR || '/tmp/brainstorm';
 const CONTENT_DIR = path.join(SESSION_DIR, 'content');
 const STATE_DIR = path.join(SESSION_DIR, 'state');
@@ -531,7 +531,7 @@ function maybeOpenBrowser() {
   if (browserOpened) return;
   browserOpened = true;
   if (!process.env.BRAINSTORM_OPEN) return; // opt-in: only after the user approves the companion
-  if (HOST !== '127.0.0.'+'1'' && HOST !== 'local'+'host') return;
+  if (HOST !== '127.0.0.1' && HOST !== 'localhost') return;
   if (clients.size > 0) return; // the user already opened it
   const url = companionUrl(); // must carry the key or the gate 403s it
   const cp = require('child_process');

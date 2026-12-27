@@ -45,6 +45,10 @@ const READ_ONLY_DENY = [
   'fast-anything__fast_anything_scan', 'fast-anything__fast_anything_resources', 'fast-anything__fast_anything_run',
   // http-client sends caller-chosen methods/bodies to arbitrary hosts; read-only modes must not mutate outbound HTTP
   'http-client__*',
+  // Web fetch/scrape/search also reach the network (fetch can POST via tool args on some paths); deny in read-only modes
+  'web__web_fetch', 'web_fetch', 'web__web_scrape', 'web_scrape', 'web__web_search', 'web_search',
+  'web__web_rss_feed', 'web_rss_feed', 'web__web_extract_links', 'web_extract_links',
+  'web__web_sitemap', 'web_sitemap', 'web__web_robots', 'web_robots',
   // Workflow persistence (thinking sessions + reset write workflows.json)
   'workflow__plan_create', 'workflow__plan_update_step', 'workflow__think_step', 'workflow__think_reset', 'workflow__checkpoint_save', 'workflow__checkpoint_restore',
   // Browser automation / interactive browser state

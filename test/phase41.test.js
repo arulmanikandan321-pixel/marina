@@ -47,6 +47,7 @@ test('planning/read-only modes deny all mutating aliases (own, external and Mari
     ['opencode-code-tools', 'move_file'], ['opencode-code-tools', 'ast_rewrite'], ['opencode-code-tools', 'batch_edit'],
     ['sqlite-own', 'sqlite_exec'], ['redis-own', 'redis_set'], ['redis-own', 'redis_del'], ['workflow', 'plan_create'], ['workflow', 'plan_update_step'],
     ['marina', 'create_text_file'], ['marina', 'execute_shell_command'], ['marina', 'replace_symbol_body'],
+    ['web', 'web_fetch'], ['web', 'web_extract_links'], ['http-client', 'http_request'],
   ];
   for (const [adapter, rawTool] of denied) {
     for (const modeId of ['planning', 'one-shot']) {
@@ -56,7 +57,7 @@ test('planning/read-only modes deny all mutating aliases (own, external and Mari
       assert.equal(presets.isToolDisabledByMode(modeId, canonAdapter, canonTool), true, modeId + ' should deny canonical ' + canonAdapter + '_' + canonTool);
     }
   }
-  const allowed = [['filesystem', 'read_file'], ['filesystem', 'search'], ['memory', 'memory_list'], ['git-own', 'git_status'], ['code-memory', 'graph_search'], ['web', 'web_fetch']];
+  const allowed = [['filesystem', 'read_file'], ['filesystem', 'search'], ['memory', 'memory_list'], ['git-own', 'git_status'], ['code-memory', 'graph_search']];
   for (const [adapter, rawTool] of allowed) {
     assert.equal(presets.isToolDisabledByMode('planning', adapter, rawTool), false, 'planning should allow ' + adapter + '__' + rawTool);
     const canonTool = toolNames.canonicalToolForLegacy(adapter, rawTool);

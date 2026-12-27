@@ -9,7 +9,5 @@ Thumbs.db
 coverage/
 .tmp/
 .serena/
-# Marina local project state; project memories are meant to travel with the project
-.marina/*
-!.marina/memory/
-!.marina/memory/**
+# Marina local project state (config, registry, memory) — never shipped in this repo
+.marina/

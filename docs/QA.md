@@ -1,5 +1,7 @@
 # Marina QA evidence (2026-12-23)
 
+> **Historical QA log.** Entries below describe the 2026-12-23 pre-publication run, not current HEAD — counts and claims in older entries are superseded. For current numbers run `npm test` (512 tests at the audit-fix commit) and `marina doctor`; see README for the current feature set.
+
 ## Automated (`npm test`, Node 20+)
 
 160 tests / 54 suites - `node --test` (all passing):

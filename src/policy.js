@@ -36,7 +36,7 @@ function evaluate(policy, adapterId, toolName, args) {
     // Whitespace-normalized matching over individual string values (plus the
     // serialized form): "rm  -rf" / "rm\t-rf" must not slip past a "rm -rf" deny
     // pattern the way a plain JSON substring check allowed.
-    const norm = (s) => String(s).replace(/\s+/g, ' ');
+    const norm = (s) => String(s).replace(/\s+/g, ' ').replace(/["'`]/g, '').toLowerCase();
     const strings = [];
     const collect = (v, depth) => {
       if (depth > 6 || strings.length > 200) return;

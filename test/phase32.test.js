@@ -61,12 +61,18 @@ test('environment requirements can be set, updated and cleared via /api/env/set'
     assert.equal(row.requires.find((e) => e.name === 'DATABASE_URL').set, true);
     const onDisk = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
     assert.equal(onDisk.adapters['db-query'].envVars.DATABASE_URL, 'postgres://user:secret@localhost:5432/db');
-    // Update dialog prefill endpoint returns the current value + source.
-    const got = await post('/api/env/get', { adapter: 'db-query', name: 'DATABASE_URL' });
+    // env/get is masked by default; the raw value requires explicit reveal:true.
+    const masked = await post('/api/env/get', { adapter: 'db-query', name: 'DATABASE_URL' });
+    assert.equal(masked.status, 200);
+    assert.equal(masked.body.set, true);
+    assert.equal(masked.body.value, '[redacted]');
+    assert.equal(masked.body.revealed, false);
+    const got = await post('/api/env/get', { adapter: 'db-query', name: 'DATABASE_URL', reveal: true });
     assert.equal(got.status, 200);
     assert.equal(got.body.set, true);
     assert.equal(got.body.value, 'postgres://user:secret@localhost:5432/db');
     assert.equal(got.body.source, 'adapter');
+    assert.equal(got.body.revealed, true);
     const undeclared = await post('/api/env/get', { adapter: 'db-query', name: 'UNRELATED_SECRET' });
     assert.equal(undeclared.status, 400);
     // Redacted in config API

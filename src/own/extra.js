@@ -42,8 +42,20 @@ function rootsOf(cfg, ctx) {
 function inside(p, roots) { return insideAnyRoot(p, roots); }
 
 // ── PowerShell ────────────────────────────────────────────────────────────────
+let cachedPowershellExe = null;
+function resolvePowershellExe(cfg) {
+  if (cfg && cfg.exe) return String(cfg.exe);
+  if (process.platform !== 'win32') return 'pwsh';
+  if (cachedPowershellExe) return cachedPowershellExe;
+  try {
+    const r = spawnSync('where.exe', ['pwsh'], { encoding: 'utf8', windowsHide: true, timeout: 5000 });
+    cachedPowershellExe = (r.status === 0 && String(r.stdout || '').trim()) ? 'pwsh.exe' : 'powershell.exe';
+  } catch (_) { cachedPowershellExe = 'powershell.exe'; }
+  return cachedPowershellExe;
+}
+
 function createPowershellAdapter(cfg, ctx) {
-  const exe = (cfg && cfg.exe) || (process.platform === 'win32' ? 'pwsh.exe' : 'pwsh');
+  const exe = resolvePowershellExe(cfg);
   const tools = [
     {
       name: 'powershell_run', description: 'Run a PowerShell command/script (non-interactive, timeout-bounded).',
