@@ -1,0 +1,27 @@
+{
+  "id": "spec-kit",
+  "name": "Spec Kit (Marina own adapter)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "medium",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Clean-room Marina own Spec Kit-style workflow adapter: spec-driven development (init/status/constitution/specify/clarify/plan/tasks/analyze/checklist/implement/task_update), bug-fix dossiers, idea assessments, workflows/templates resources and guided prompts under .specify/. No third-party source or specify CLI bundled; writes are policy/confirm gated.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "oTalVgduHxlH+oaxxR+umU5mnoPc3tlNoHRijrqZULe4xw936gHJLno3EvkOfU/hYcs4AQtw3h0mOC2VD+GjDA==",
+      "signedAt": "2026-12-26T05:46:44.240Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

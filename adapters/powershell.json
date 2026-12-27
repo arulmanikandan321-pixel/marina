@@ -1,0 +1,27 @@
+{
+  "id": "powershell",
+  "name": "PowerShell (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "high",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Replaces ~/.opencode/mcp/powershell-ex.js after genericizing exe discovery.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "bR+VSM+PLlS/gIRkzb7e7igewS8ZGF3yJeIye5abpww48omxvXQ+XDLGnb8KO0JH9b8RWwRJiAyjlttm+qjYBQ==",
+      "signedAt": "2026-12-26T05:46:44.231Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

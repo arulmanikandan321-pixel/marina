@@ -1,0 +1,27 @@
+{
+  "id": "workspace",
+  "name": "Workspace & agent meta tools (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "medium",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Own project/workspace/meta tools: activate_project, list_queryable_projects, query_project, remove_project, get_current_config, open_dashboard, initial_instructions, onboarding, get_diagnostics_for_file, get_diagnostics_for_symbol (static heuristics). Clean-room MIT project/workspace/meta tools; no external backend code.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "31hYBbQ3anv0iXSag2LoEn1JYq9Lstd7yhpAPW3XjMVyGjajInP/0nSbWcoRxyAYzx2kC4rGj3ZXoN69U8XpDw==",
+      "signedAt": "2026-12-26T05:46:44.248Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

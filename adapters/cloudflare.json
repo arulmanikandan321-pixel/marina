@@ -1,0 +1,26 @@
+{
+  "id": "cloudflare",
+  "name": "Cloudflare",
+  "type": "external-npm",
+  "source": {
+    "pkg": "@cloudflare/mcp-server-cloudflare",
+    "version": "0.2.0",
+    "license": "Apache-2.0",
+    "repo": "https://github.com/cloudflare/mcp-server-cloudflare"
+  },
+  "launch": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@cloudflare/mcp-server-cloudflare@0.2.0"
+    ]
+  },
+  "env": [
+    "CLOUDFLARE_API_TOKEN",
+    "CLOUDFLARE_ACCOUNT_ID"
+  ],
+  "risk": "high",
+  "distribution": "upstream-apache",
+  "defaultEnabled": false,
+  "notes": "Verified 2026-12-23 on npm registry: @cloudflare/mcp-server-cloudflare 0.2.0, Apache-2.0. Env CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID. External launch-only manifest."
+}

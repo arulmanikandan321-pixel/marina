@@ -1,0 +1,23 @@
+{
+  "id": "playwright",
+  "name": "Playwright",
+  "type": "external-npm",
+  "source": {
+    "pkg": "@playwright/mcp",
+    "version": "0.0.83",
+    "license": "Apache-2.0",
+    "repo": "https://github.com/microsoft/playwright-mcp"
+  },
+  "launch": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@playwright/mcp@0.0.83"
+    ]
+  },
+  "env": [],
+  "risk": "medium",
+  "distribution": "upstream-apache",
+  "defaultEnabled": false,
+  "notes": "Browser automation. Keep attribution/NOTICE in docs."
+}

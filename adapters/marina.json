@@ -1,0 +1,27 @@
+{
+  "id": "marina",
+  "name": "Marina Master Tools (own, independent)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "medium",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "53 independent clean-room Marina master tools covering filesystem edit, memory, symbols, refactors, inspections, debug, shell and workspace capabilities exposed under flat marina_* names (e.g. marina_info, marina_eval; legacy marina__* names remain accepted aliases). No external backend dependency or code.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "oGarZ/arKCm8v9TPYiTEXPjcpkEV2PzSVtnFqmV0SC1gdqi2xnimBQvwWrMtjOG9FLCcX7nfUSZVort2W6PnCQ==",
+      "signedAt": "2026-12-26T05:46:44.225Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "file-tools",
+  "name": "File tools (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "low",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Clean-room generic root-scoped file helpers (hash, tail, line count, find, size filters, type counts).",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "dgVuo8TX2y+59p9caWFb/L+KI6JEGKB7H5YhgSFNaP3xLO3TZ0193oLxJ3yogiOtGNO8BwtXPMW43jWH1o4qBQ==",
+      "signedAt": "2026-12-26T05:46:44.210Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

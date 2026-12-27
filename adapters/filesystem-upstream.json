@@ -1,0 +1,24 @@
+{
+  "id": "filesystem-upstream",
+  "name": "Filesystem (upstream, MIT OR Apache-2.0)",
+  "type": "external-npm",
+  "source": {
+    "pkg": "@modelcontextprotocol/server-filesystem",
+    "version": "2026.8.31",
+    "license": "MIT OR Apache-2.0 (project relicensing transition; verified from upstream src/filesystem/LICENSE 2026-12-23)",
+    "repo": "https://github.com/modelcontextprotocol/servers"
+  },
+  "launch": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@modelcontextprotocol/server-filesystem@2026.8.31",
+      "${PROJECT_DIR}"
+    ]
+  },
+  "env": [],
+  "risk": "medium",
+  "distribution": "upstream-mit",
+  "defaultEnabled": false,
+  "notes": "License verified upstream (MIT/Apache-2.0); installed package tarball lacks LICENSE file so keep external-only and opt-in. Own 'filesystem' adapter remains the default."
+}

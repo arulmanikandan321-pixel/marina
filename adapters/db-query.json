@@ -1,0 +1,29 @@
+{
+  "id": "db-query",
+  "name": "DB query (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [
+    "DATABASE_URL?"
+  ],
+  "risk": "high",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Replaces ~/.opencode/mcp/db-query.js; read-only SQL guard by default (single-statement select/with/show/explain/describe/values; blocks write/DDL and side-effecting functions, scanning double-quoted identifier text too, e.g. \"nextval\" or pg_catalog.\"pg_read_file\") plus PGOPTIONS default_transaction_read_only=on unless allowWrite=true; backslash/NUL rejected because psql stdin script mode executes backslash meta-commands; SQL goes over psql stdin (not argv), password via PGPASSWORD, URL/password redacted from output, invalid DB URLs refused; Prisma mutators (migrate dev/deploy/reset, db push/pull, format) require allowWrite=true while generate/validate/migrate status/db execute stay available (generate runs schema-defined generators); interactive-family raw query confirm when allowWrite; no repo paths.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "6ZaUv5vYjaB/qDTkrwRN6PNwVZC61sd8ufENmqESpj2MST8z52PBQRJHCYbsSuZmHC1m2yHmAgQXGgTcGwGECQ==",
+      "signedAt": "2026-12-26T05:46:44.201Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

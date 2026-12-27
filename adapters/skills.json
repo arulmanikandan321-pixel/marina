@@ -1,0 +1,27 @@
+{
+  "id": "skills",
+  "name": "Skills (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "low",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Discovers agent skills (SKILL.md folders) from project and user roots (OpenCode, Claude, Agents, Gemini/Antigravity, Marina home), deduplicates by normalized skill id (first root wins), exposes list/search/get/context/stats tools plus one MCP resource per skill. No skill source is copied into Marina.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "/E5pq+CMjJZG+rwBdMaLPQrLOkcLUXy13B+yLkB9hmXjw9QbEHqgkyFfUlpjzMUfhIBCodu7NjbHofXu5l+lAA==",
+      "signedAt": "2026-12-26T05:46:44.237Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

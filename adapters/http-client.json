@@ -1,0 +1,27 @@
+{
+  "id": "http-client",
+  "name": "HTTP client (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "low",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Replaces local mcp-http; optional allowedDomains allowlist (empty allows public hosts) enforced on redirects; local/private targets blocked unless config allowLocal=true (literal + DNS checks); cross-origin redirect header stripping; response size/time caps.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "a6wWX0NdfGYECp0ZdT3NhozmjniYhwMPWAsjrnd9QiVFG9bkMhl+qXCSLjj73T3uT5DSbHjRc8zZLW6JBHdLDA==",
+      "signedAt": "2026-12-26T05:46:44.219Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

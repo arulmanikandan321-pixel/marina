@@ -1,0 +1,27 @@
+{
+  "id": "memory",
+  "name": "Memory (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "low",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Persistent memory notes stored in $MARINA_HOME/memory.json (default ~/.marina/memory.json). Includes note export (JSON/Markdown) and Serena-style project memories under <project>/.marina/memory/*.md (memory_project_list/read/write/delete; writes confirm-gated, denied in read-only modes). Exposes tools, MCP resources (memory://<id>) and the 'recall' prompt.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "UBeAV8Vhca5+0WG3gQmGh/67su/H+qb6DIxVgutmXFgUOe9LkiW6MrchExHRz4pwwEgre8LVBk8x9mNaCNcTDQ==",
+      "signedAt": "2026-12-26T05:46:44.225Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "semantic",
+  "name": "Semantic retrieval & editing (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "medium",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Local semantic index/retrieval (TF-IDF/BM25, camelCase/snake_case tokenization), context bundles, fuzzy symbol search, related files, and symbol-level edits (dryRun by default; writes require adapters.semantic.allowWrite=true).",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "Jvw1SSVGEoBKVW3YmMMAAa+aC5J9NMj/dG/HiDvfhPsxghxIKNJSx93jAmYqAOUrGxWJtvYClr6AyTSudC9cAQ==",
+      "signedAt": "2026-12-26T05:46:44.235Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marina — free MCP host &amp; dashboard</title>
+<meta name="description" content="Marina is a free, open-source (MIT) MCP host, router and local dashboard for your MCP servers.">
+<style>
+:root{color-scheme:dark light;--bg:#0b1016;--fg:#e6edf3;--muted:#93a1b0;--card:#131b24;--line:#243140;--accent:#4da3ff}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+a{color:var(--accent)}.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+header{padding:18px 0;border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;gap:14px}
+header b{font-size:18px}header span{flex:1}nav a{margin-left:14px;text-decoration:none}
+.hero{padding:64px 0 36px}.hero h1{font-size:44px;line-height:1.1;margin:0 0 14px}
+.hero p{font-size:19px;color:var(--muted);max-width:660px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.cta a{padding:10px 16px;border-radius:8px;text-decoration:none;border:1px solid var(--line)}
+.cta a.primary{background:#1f6feb;border-color:#1f6feb;color:#fff}
+pre{background:#0f151d;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:28px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:13px;margin-top:40px}
+.stamp{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12px;color:var(--muted);margin-bottom:12px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>⚓ Marina</b><span></span><nav><a href="#features">Features</a><a href="#start">Quick start</a><a href="#faq">Privacy</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="stamp">MIT · free forever core · local-first · no telemetry</div>
+  <h1>One MCP host.<br>All your MCP servers.<br>A local dashboard.</h1>
+  <p>Marina sits in front of Git, Docker, Postgres, Playwright, Context7 and your own tools: one aggregated MCP endpoint, per-tool policy, secrets isolation, audit trail and a fast local dashboard.</p>
+  <div class="cta"><a class="primary" href="#start">Get started</a><a href="#features">What's inside</a></div>
+</section>
+<section id="features" class="grid">
+  <div class="card"><h3>Aggregated endpoint</h3><p>All enabled servers appear as one MCP stdio/HTTP endpoint with flat namespaced tools (<code>adapter_tool</code>; legacy <code>adapter__tool</code> aliases still accepted).</p></div>
+  <div class="card"><h3>Policy &amp; confirmations</h3><p>Per-tool allow/deny, argument deny lists, confirmation gates, timeouts and output caps — all editable in the dashboard.</p></div>
+  <div class="card"><h3>Secrets stay out of sight</h3><p>Env files are loaded server-side and injected only into the adapter that needs them; the UI masks values everywhere (the Update dialog fetches a value only to prefill it, hidden until Show).</p></div>
+  <div class="card"><h3>Audit trail</h3><p>Every tool call is logged locally (redacted args, duration, status) and exportable as JSONL.</p></div>
+  <div class="card"><h3>Adapter manifests</h3><p>External servers are launched from their own packages with pinned versions and recorded licenses — never vendored.</p></div>
+  <div class="card"><h3>Own MIT tools</h3><p>Built-in filesystem, HTTP client, git, PowerShell, Flutter, DB query (read-only guard), code/file search and repo stats.</p></div>
+</section>
+<section id="start">
+  <h2>Quick start</h2>
+  <pre>cd your-project
+node /path/to/marina/bin/marina.js init      # creates marina.config.json
+node /path/to/marina/bin/marina.js start     # dashboard on http://127.0.0.1:4310
+node /path/to/marina/bin/marina.js mcp       # aggregated MCP over stdio
+node /path/to/marina/bin/marina.js doctor    # check prerequisites</pre>
+  <p>Or: <code>powershell -ExecutionPolicy Bypass -File scripts/install.ps1</code> · <code>sh scripts/install.sh</code></p>
+</section>
+<section id="faq">
+  <h2>Privacy &amp; licensing</h2>
+  <p>Marina's own code is MIT. It does not bundle third-party MCP servers; GPL components (e.g. Serena) are never included and must be installed by the user separately. The local dashboard loads no external scripts and sends no telemetry. If paid hosting/ads are ever introduced, they will be opt-in, consent-first and limited to web pages — never inside CLI or MCP responses. See <code>docs/ADS-POLICY.md</code>.</p>
+</section>
+</main>
+<footer><div class="wrap">Marina · free and open-source (MIT) · <a href="https://github.com/">GitHub (link coming)</a> · <a href="../docs/ARCHITECTURE.md">Architecture</a> · <a href="../PERMISSIONS.md">Permissions</a></div></footer>
+</body>
+</html>

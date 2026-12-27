@@ -1,0 +1,27 @@
+{
+  "id": "code-tools",
+  "name": "Code tools (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "medium",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Clean-room static analysis, refactor, inspection and debug tools for Marina; generic, root-scoped, no external IDE dependency.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "L1oJeX2vatnDKrGEOX1DYdyx70vIlCrA3YyMKHIkKO5Ni0lztAcdGKFWJV3zQZpn/7qWumoRdqYvr4dfQqf0AA==",
+      "signedAt": "2026-12-26T05:46:44.197Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

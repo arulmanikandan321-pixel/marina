@@ -1,0 +1,25 @@
+{
+  "id": "notion",
+  "name": "Notion",
+  "type": "external-npm",
+  "source": {
+    "pkg": "@notionhq/notion-mcp-server",
+    "version": "2.7.0",
+    "license": "MIT",
+    "repo": "https://github.com/makenotion/notion-mcp-server"
+  },
+  "launch": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@notionhq/notion-mcp-server@2.7.0"
+    ]
+  },
+  "env": [
+    "NOTION_TOKEN"
+  ],
+  "risk": "medium",
+  "distribution": "upstream-mit",
+  "defaultEnabled": false,
+  "notes": "Verified 2026-12-23 on npm registry: @notionhq/notion-mcp-server 2.7.0, MIT. Env NOTION_TOKEN (or OPENAPI_MCP_HEADERS). Upstream recommends hosted https://mcp.notion.com/mcp (OAuth, reachable 401 without auth); this local package remains opt-in."
+}

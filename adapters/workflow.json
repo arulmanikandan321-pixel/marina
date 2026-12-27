@@ -1,0 +1,27 @@
+{
+  "id": "workflow",
+  "name": "Sequential thinking & plans (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "low",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Structured sequential reasoning sessions (think_step/think_history/think_reset with revisions and branches) and persistent multi-step plans (plan_create/list/get/update_step) under $MARINA_HOME/workflows.json plus named coding checkpoints (checkpoint_save/checkpoint_list/checkpoint_restore) under $MARINA_HOME/checkpoints.json.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "qL0kbl7HlYie9RKRh3k9wGnifRsRlQoKNN7097jeD0XPN0VurVzE0mjmP4SQvFEVxbWtBRMT5EtNXO6Dvho6BA==",
+      "signedAt": "2026-12-26T05:46:44.247Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

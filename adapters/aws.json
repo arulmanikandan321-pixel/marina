@@ -1,0 +1,27 @@
+{
+  "id": "aws",
+  "name": "AWS",
+  "type": "external-pypi",
+  "source": {
+    "pkg": "awslabs.aws-api-mcp-server",
+    "version": "1.6.2",
+    "license": "Apache-2.0",
+    "repo": "https://pypi.org/project/awslabs.aws-api-mcp-server/"
+  },
+  "launch": {
+    "command": "uvx",
+    "args": [
+      "--from",
+      "awslabs.aws-api-mcp-server==1.6.2",
+      "awslabs.aws-api-mcp-server"
+    ]
+  },
+  "env": [
+    "AWS_PROFILE",
+    "AWS_REGION"
+  ],
+  "risk": "high",
+  "distribution": "upstream-apache",
+  "defaultEnabled": false,
+  "notes": "Verified 2026-12-23 on PyPI: awslabs.aws-api-mcp-server 1.6.2, Apache-2.0. Uses local AWS CLI/profile credentials; env AWS_PROFILE/AWS_REGION optional. External launch-only manifest."
+}

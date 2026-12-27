@@ -1,0 +1,25 @@
+{
+  "id": "brave-search",
+  "name": "Brave Search",
+  "type": "external-npm",
+  "source": {
+    "pkg": "@brave/brave-search-mcp-server",
+    "version": "2.2.0",
+    "license": "MIT",
+    "repo": "https://github.com/brave/brave-search-mcp-server"
+  },
+  "launch": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@brave/brave-search-mcp-server@2.2.0"
+    ]
+  },
+  "env": [
+    "BRAVE_API_KEY"
+  ],
+  "risk": "low",
+  "distribution": "upstream-mit",
+  "defaultEnabled": false,
+  "notes": "Verified 2026-12-23 on npm registry: @brave/brave-search-mcp-server 2.2.0, MIT (official replacement for deprecated @modelcontextprotocol/server-brave-search). Default transport stdio; env BRAVE_API_KEY. Own web_search also supports BRAVE_API_KEY."
+}

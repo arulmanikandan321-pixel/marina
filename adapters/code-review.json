@@ -1,0 +1,27 @@
+{
+  "id": "code-review",
+  "name": "Code Review (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "low",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Clean-room graph-based code review (MIT): import/symbol graph over project sources with detect_changes (git diff + numstat), affected_flows (transitive importers + related tests), test_gaps, architecture_map (communities, cross-group edges, import cycles, Mermaid), risk-scored review_changes and pre_merge_check, and debug_context evidence bundles. Read-only. Exposes the five workflow prompts (debug_issue, review_changes, pre_merge_check, architecture_map, onboard_developer) as /marina:code_review_* commands. No third-party code copied; replaces the former external code-review-graph adapter (removed).",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "182yv/FeM9UACCdiaVeVVgkRVv3V5pYQTfgzjLSbWNtynEMQcaklm6U/2c9VOTTczSsJ8n8TS19LI301VRrADQ==",
+      "signedAt": "2026-12-26T05:46:44.196Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "docker-own",
+  "name": "Docker (Marina own replica)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "high",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Own clean-room replica of the external docker tool surface (run_command): docker compose exec (or docker exec fallback) inside an allowlisted service/container via docker CLI. Config: service/defaultService (used as the allowlist when allowedContainers is empty), allowedContainers (or env ALLOWED_CONTAINERS), docker path, cwd. An empty allowlist rejects execution (fail-closed). No Docker SDK or third-party code.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "Pz/EDaQyBc0heyFiQHqZ+bdiLDkRNVZLCewwPG5JEtn9GiiwsEU1QEG1AR6RR9BHh902UN2M2ZnSSxfgsURkDg==",
+      "signedAt": "2026-12-26T05:46:44.205Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

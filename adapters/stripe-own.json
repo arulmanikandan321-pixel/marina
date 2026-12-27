@@ -1,0 +1,29 @@
+{
+  "id": "stripe-own",
+  "name": "Stripe payments (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [
+    "STRIPE_SECRET_KEY"
+  ],
+  "risk": "high",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Read-only Stripe REST API adapter: balance, list resources (customers, payment_intents, subscriptions, invoices, charges, events, refunds, payouts, products, prices, disputes, checkout sessions), get object, search, subscription summary. Requires STRIPE_SECRET_KEY; baseUrl must be https:// (loopback http allowed for local tests), responses capped at 5 MB, token redacted from errors and secret/client_secret fields masked.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "n9DcRv2vP4kQgZZz+tIdMSCPJlqc2KJKlpCM6gFzqvw2PnklWZsH39MPIGhLQ2myEagAWqcdgUuLtV5AfCUvDg==",
+      "signedAt": "2026-12-26T05:46:44.243Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

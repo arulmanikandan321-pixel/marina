@@ -1,0 +1,23 @@
+{
+  "id": "linear",
+  "name": "Linear (remote)",
+  "type": "remote-http",
+  "source": {
+    "url": "https://mcp.linear.app/mcp",
+    "license": "Linear hosted service terms",
+    "repo": "https://linear.app"
+  },
+  "launch": {
+    "command": "remote",
+    "args": [
+      "https://mcp.linear.app/mcp"
+    ]
+  },
+  "env": [
+    "LINEAR_API_KEY"
+  ],
+  "risk": "low",
+  "distribution": "hosted-terms",
+  "defaultEnabled": false,
+  "notes": "Verified 2026-12-23: hosted Linear MCP endpoint reachable (HTTP 401 OAuth Bearer required, resource metadata https://mcp.linear.app/.well-known/oauth-protected-resource/mcp). Configure Authorization header via adapters.linear.headers (supports ${env:LINEAR_API_KEY}); env LINEAR_API_KEY."
+}

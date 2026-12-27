@@ -1,0 +1,25 @@
+{
+  "id": "tavily",
+  "name": "Tavily Search",
+  "type": "external-npm",
+  "source": {
+    "pkg": "tavily-mcp",
+    "version": "0.2.22",
+    "license": "MIT",
+    "repo": "https://github.com/tavily-ai/tavily-mcp"
+  },
+  "launch": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "tavily-mcp@0.2.22"
+    ]
+  },
+  "env": [
+    "TAVILY_API_KEY"
+  ],
+  "risk": "low",
+  "distribution": "upstream-mit",
+  "defaultEnabled": false,
+  "notes": "Verified 2026-12-23 on npm registry: tavily-mcp 0.2.22, MIT. Env TAVILY_API_KEY; own web_search also supports TAVILY_API_KEY."
+}

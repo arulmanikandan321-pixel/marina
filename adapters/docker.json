@@ -1,0 +1,25 @@
+{
+  "id": "docker",
+  "name": "Docker",
+  "type": "external-npm",
+  "source": {
+    "pkg": "mcp-server-docker",
+    "version": "1.0.0",
+    "license": "MIT",
+    "repo": "https://github.com/adamdude828/mcp-server-docker"
+  },
+  "launch": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "mcp-server-docker@1.0.0"
+    ]
+  },
+  "env": [
+    "DOCKER_HOST?"
+  ],
+  "risk": "high",
+  "distribution": "upstream-mit",
+  "defaultEnabled": false,
+  "notes": "Can start/stop containers; requires Docker socket access. Confirm-before-write recommended."
+}

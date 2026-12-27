@@ -1,0 +1,10 @@
+node_modules
+.git
+.github
+test
+fixtures
+site
+*.log
+marina.config.json
+.env
+.env.*

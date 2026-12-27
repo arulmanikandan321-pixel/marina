@@ -1,0 +1,51 @@
+{
+  "name": "marina-mcp",
+  "version": "1.0.0",
+  "description": "Marina - free, open-source own-first MCP host/aggregator with a local dashboard. One endpoint for all your MCP servers, with policy, audit and secrets. MIT.",
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "files": [
+    "bin/",
+    "src/",
+    "adapters/",
+    "docs/",
+    "docker/",
+    "scripts/",
+    "site/",
+    "LICENSE",
+    "README.md",
+    "PERMISSIONS.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "CODE_OF_CONDUCT.md",
+    "NOTICE.md"
+  ],
+  "bin": {
+    "marina": "bin/marina.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --require ./scripts/home-isolation.cjs --test",
+    "postinstall": "node scripts/postinstall.js",
+    "install-adapters": "node bin/marina.js install-adapters",
+    "start": "node bin/marina.js start",
+    "mcp": "node bin/marina.js mcp"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arulmanikandan321-pixel/marina.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-host",
+    "mcp-gateway",
+    "dashboard",
+    "tools"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "k8s-own",
+  "name": "Kubernetes diagnostics (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "medium",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Read-only kubectl wrapper: context, get, describe, logs, events, top, rollout status. No apply/delete/exec. Uses installed kubectl and kubeconfig.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "Rie0UnDVDv+S0AX1AAL5Xkg6LN1L2WEUuAa4kBCf4WwIDt4fGAvbm2AdxKLkSad0te4Puwli61HnMKtiOIIsAQ==",
+      "signedAt": "2026-12-26T05:46:44.221Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

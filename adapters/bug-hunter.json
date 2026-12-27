@@ -1,0 +1,27 @@
+{
+  "id": "bug-hunter",
+  "name": "Bug Hunter (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "low",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Clean-room adversarial bug/security scanning pipeline: recon hotspots, masked secret detection, injection/XSS/crypto/logic/error-handling rules, finding verification context + false-positive hints, git diff-scoped scan, and markdown/JSON reports (optionally saved under $MARINA_HOME/reports). Read-only on project files; findings are candidates for agent/human review.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "uDpY0FyAl1mk+LGY1HpHr2NhMXvsavmBS5Ra5n8rRlZXPpyxjXqqOFRYq1oqQcGreEKqcyheb7mFxMJZ7wcLCA==",
+      "signedAt": "2026-12-26T05:46:44.190Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "git",
+  "name": "Git",
+  "type": "external-pypi",
+  "source": {
+    "pkg": "mcp-server-git",
+    "version": "2026.7.10",
+    "license": "MIT",
+    "repo": "https://github.com/modelcontextprotocol/servers"
+  },
+  "launch": {
+    "command": "uvx",
+    "args": [
+      "--from",
+      "mcp-server-git==2026.7.10",
+      "mcp-server-git",
+      "--repository",
+      "${PROJECT_DIR}"
+    ]
+  },
+  "env": [],
+  "risk": "medium",
+  "distribution": "upstream-mit",
+  "defaultEnabled": false,
+  "notes": "Pinned via uvx --from mcp-server-git==2026.7.10 in real config. Needs git installed."
+}

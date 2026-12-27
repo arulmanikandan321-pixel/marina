@@ -1,0 +1,23 @@
+{
+  "id": "context7",
+  "name": "Context7 (remote)",
+  "type": "remote-http",
+  "source": {
+    "url": "https://mcp.context7.com/mcp",
+    "license": "Service terms (Upstash Context7)",
+    "repo": "https://context7.com"
+  },
+  "launch": {
+    "command": "remote",
+    "args": [
+      "https://mcp.context7.com/mcp"
+    ]
+  },
+  "env": [
+    "CONTEXT7_API_KEY?"
+  ],
+  "risk": "low",
+  "distribution": "hosted-terms",
+  "defaultEnabled": false,
+  "notes": "Remote hosted service. No code bundled; opt-in under the provider terms."
+}

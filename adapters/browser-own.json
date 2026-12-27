@@ -1,0 +1,27 @@
+{
+  "id": "browser-own",
+  "name": "Browser automation & DevTools (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "medium",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Clean-room Chrome DevTools Protocol client over Node WebSocket: launches installed Chrome/Edge/Chromium headless (single-flight; noSandbox=true opts into --no-sandbox), navigate, evaluate (output capped at 60000 chars), DOM snapshot, click, type, screenshot (explicit paths confined to projectDir; default writes to $MARINA_HOME/screenshots; atomic writer, confirm-gated), console/page errors, network request capture, press_key, dom_html, scroll, select_option, reload and close. Navigation allows http/https by default with local/private targets blocked (literal+DNS) unless allowLocal=true; about:blank always; data: only with allowDataUrls=true; file: only with allowFileUrls=true and confined to projectDir. No bundled browser or third-party library.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "PWyCviUiPgA4XyQsgUYiR6wFKxukpum+5zG70xMGWf8gW+Fi4f2l4Bq/9simy8JCiFlYsXllcJY+ASAcl3XlBQ==",
+      "signedAt": "2026-12-26T05:46:44.188Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "web",
+  "name": "Web research (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [
+    "BRAVE_API_KEY?",
+    "EXA_API_KEY?",
+    "TAVILY_API_KEY?"
+  ],
+  "risk": "medium",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Clean-room web fetch/scrape/search: URL to markdown/text with SSRF guard (literal IPv4/IPv6 special ranges + DNS resolution checks; blocks local/private unless config allowLocal=true — tool arguments cannot override), optional allowedDomains allowlist also enforced on redirects, caller headers sanitized, javascript:/data: links stripped; structured scrape (title/meta/headings/links); search via Brave/Exa/Tavily API keys on their fixed hosts or DuckDuckGo HTML fallback; sitemap, RSS feed, links extraction and robots parsing.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "SA1f/Xe/WDeDo4pVl9nPKVF6mw174I7vsbLIV8fXIyf2PTNfH8skYzxPNsPqIliUA+FZPHTDRk+WbLdYA6lLDA==",
+      "signedAt": "2026-12-26T05:46:44.246Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

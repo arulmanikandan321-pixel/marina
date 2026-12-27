@@ -1,0 +1,27 @@
+{
+  "id": "fast-anything",
+  "name": "Fast Anything (Marina own adapter)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "medium",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Clean-room Marina adapter that wraps the locally installed Fast Anything CLI (`fast-anything`) for performance profiling, scan/plan/resources/size/report workflows, and MCP config generation. No Fast Anything source is bundled; install the CLI separately (npm install -g @el4cteo/fast-anything). Tools: doctor/version, mcp_config, inspect, scan, status/history/context/diff, plan, resources/leaks, size, report/studio, and a generic run tool for advanced subcommands. Commands that execute project code or modify sessions should be treated as mutating/risky and gated by policy/mode.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "17KkHYXDSfSttKZzvMfz904fRR4qOdd7urP+uwazHDQ6JnwVoo2Tv35XhfhAWie8bn+AfnbCumtLO6p1h41RCw==",
+      "signedAt": "2026-12-26T05:46:44.207Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

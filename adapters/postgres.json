@@ -1,0 +1,26 @@
+{
+  "id": "postgres",
+  "name": "Postgres",
+  "type": "external-npm",
+  "source": {
+    "pkg": "@ahmetkca/mcp-server-postgres",
+    "version": "1.2.0",
+    "license": "MIT",
+    "repo": "https://github.com/ahmetkca/mcp-server-postgres"
+  },
+  "launch": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@ahmetkca/mcp-server-postgres@1.2.0",
+      "${env:POSTGRES_MCP_URL}"
+    ]
+  },
+  "env": [
+    "POSTGRES_MCP_URL"
+  ],
+  "risk": "high",
+  "distribution": "upstream-mit",
+  "defaultEnabled": false,
+  "notes": "Connection URL passed as argv (same as local wrapper). Use a read-only DB role where possible."
+}

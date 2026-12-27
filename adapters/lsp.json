@@ -1,0 +1,27 @@
+{
+  "id": "lsp",
+  "name": "LSP Orchestration (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "low",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Own clean-room LSP orchestration (MIT): 79-recipe language-server catalog (languages/extensions/commands/default settings + initializationOptions/install hints), lazy stdio JSON-RPC client, 55 lsp_* tools (status, diagnostics, workspace diagnostics, pull document/workspace diagnostics, session management (set-trace/restart/stop), will-save edit previews, configuration push, definition, declaration, type definition, references, implementation, hover, document/workspace/find symbols, completion, signature help, code actions, renameability preview, rename/range/on-type format previews, guarded rename/format/code-action apply (apply:true + adapters.lsp.allowWrite=true; atomic/rollback precompute, stale-doc check, negative/non-integer/out-of-range positions rejected, root/link containment), safe_delete/move_symbol/inline_symbol preview/apply, call/type hierarchy, inlay hints, code lens, folding ranges, document links, semantic tokens (full + range), document highlights, selection ranges, document colors, color presentations, linked editing ranges, inline values, monikers, completion/code-action/code-lens/inlay-hint/workspace-symbol resolve enrichment, smoke matrix), lsp://servers + lsp://guide resources, persistent symbol cache (sanitized recipe cache segments; symlinked/junctioned cache base/recipe dirs refused), incremental ranged didChange sync, created-file didOpen/didClose workaround, watched-file polling, diagnostics generation/grouping, bounded open-doc/diagnostic maps, 16 MB JSON-RPC framing cap with protocol-error close, serialized session creation, server pool with maxRunning admission loop + LRU eviction and idleTimeoutMs eviction, multi-root workspaceFolders/roots. Opt-in managed installs into $MARINA_HOME/lsp-servers via npm/go/rustup/pip/gem/cargo/dotnet/composer + official release assets (own HTTPS downloader refusing credentialed URLs + own ZIP reader with CRC32/size verification, system tar pre-list/validated extraction with --no-same-owner/--no-same-permissions, extracted-tree link/size/count validation, optional per-platform SHA-256 verification); manual system/SDK guides for remaining 24 recipes; nothing downloaded at startup/status. Read-only modes deny LSP lifecycle/mutations; interactive-family modes confirm-gate apply and lifecycle/config tools.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "+Ry3fQKdqyp25GQHPVRyxFhEJq5JV7M8zJwGEyhL2ybKW7h6spotbR29SLdJ/yTXitsv83929mSo6xGszVPhCQ==",
+      "signedAt": "2026-12-26T05:46:44.223Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

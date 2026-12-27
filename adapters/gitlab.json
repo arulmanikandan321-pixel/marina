@@ -1,0 +1,25 @@
+{
+  "id": "gitlab",
+  "name": "GitLab",
+  "type": "external-npm",
+  "source": {
+    "pkg": "@zereight/mcp-gitlab",
+    "version": "3.4.3",
+    "license": "MIT",
+    "repo": "https://github.com/zereight/gitlab-mcp"
+  },
+  "launch": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@zereight/mcp-gitlab@3.4.3"
+    ]
+  },
+  "env": [
+    "GITLAB_PERSONAL_ACCESS_TOKEN"
+  ],
+  "risk": "medium",
+  "distribution": "upstream-mit",
+  "defaultEnabled": false,
+  "notes": "Verified 2026-12-23 on npm registry: @zereight/mcp-gitlab 3.4.3, MIT (replaces deprecated @modelcontextprotocol/server-gitlab). Env GITLAB_PERSONAL_ACCESS_TOKEN; optional GITLAB_API_URL for self-hosted instances. External launch-only manifest."
+}

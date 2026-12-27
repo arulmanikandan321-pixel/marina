@@ -1,0 +1,27 @@
+{
+  "id": "dev-tools",
+  "name": "Dev tools (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "medium",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Generic developer checks (MIT): health endpoint (tool url arg must exactly match config.healthUrl; redirects not followed; capped body), loopback-only port checks, node --check, git status, npm test, run_node_test (validated target files, confirm-gated), list_test_files (convention-based discovery), runtime_versions (node/npm/git/flutter/dart/python), package_info (package.json summary, 2 MB cap), list_workspace_packages (nested package.json discovery), list_env_keys (names only, values never returned), run_tsc (config path confined to roots, confirm-gated typecheck), find_test_file (test conventions), list_lockfiles (discovery), lockfile_diff (snapshot/package comparison, git revs validated, in-root regular files only), npm_ls, npm_outdated, list_package_scripts, run_package_script (validated against package.json, confirm-gated), run_npm_audit, run_semgrep (registry p/r/auto or local config inside roots; paths confined to roots and passed after --; confirm-gated). All package/test/env reads are symlink-safe with size caps; execution tools denied in read-only modes. Configure healthUrl/ports/cwd; no hardcoded paths.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "oFc+Gle4nOJkv2okJWaF5u9xcw0YvFqInP1ysNOIADe/5lbAjYW2usBxM6snG2ykxNZ58N8BJKZDC/20nmM5Cg==",
+      "signedAt": "2026-12-26T05:46:44.204Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

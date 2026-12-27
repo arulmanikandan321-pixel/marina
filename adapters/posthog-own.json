@@ -1,0 +1,30 @@
+{
+  "id": "posthog-own",
+  "name": "PostHog analytics (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [
+    "POSTHOG_API_KEY",
+    "POSTHOG_PROJECT_ID"
+  ],
+  "risk": "medium",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Read-only PostHog REST API adapter: projects, single-statement read-only HogQL queries, feature flags, insights and event definitions. Requires POSTHOG_API_KEY and POSTHOG_PROJECT_ID (optional POSTHOG_HOST). Host override must be https:// (loopback http allowed for local tests), responses capped at 5 MB, token redacted from errors.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "ZFdLg0CSOfJkA1uAxOjqMrysJaWuj0QbMiLD1w4ow+43TT9a4LW4DJGP3CBNYh93Pj4Lf3CWuJ1EiIogg0icDw==",
+      "signedAt": "2026-12-26T05:46:44.230Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "slack",
+  "name": "Slack",
+  "type": "remote-http",
+  "source": {
+    "url": "https://mcp.slack.com/mcp",
+    "license": "Slack hosted service terms",
+    "repo": "https://api.slack.com"
+  },
+  "launch": {
+    "command": "remote",
+    "args": [
+      "https://mcp.slack.com/mcp"
+    ]
+  },
+  "env": [
+    "SLACK_ACCESS_TOKEN"
+  ],
+  "risk": "medium",
+  "distribution": "hosted-terms",
+  "defaultEnabled": false,
+  "notes": "Verified 2026-12-23: official hosted Slack MCP endpoint reachable (HTTP 401 OAuth Bearer required, resource metadata https://mcp.slack.com/.well-known/oauth-protected-resource). Replaces deprecated @modelcontextprotocol/server-slack. Configure Authorization header via adapters.slack.headers (supports ${env:VAR}); env SLACK_ACCESS_TOKEN."
+}

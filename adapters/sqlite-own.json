@@ -1,0 +1,27 @@
+{
+  "id": "sqlite-own",
+  "name": "SQLite (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "medium",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Own SQLite adapter via Node built-in node:sqlite: sqlite_tables, sqlite_schema, sqlite_indexes, read-only sqlite_query; sqlite_exec (writes) requires allowWrite=true, args.confirm:true and interactive __confirm:true, and is denied in read-only modes. Database path must end .db/.sqlite/.sqlite3 and be inside allowed roots; -wal/-shm/-journal sidecars and symlink/hardlink targets are refused.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "0SuFFIGr2rR+i8h/RNUoYD0UZCbbDXLJrzO8/EVlgutmAEQwbyUoyZGA/cN4iBdRcrVZkz/Z6UJvsWq4HW9PDA==",
+      "signedAt": "2026-12-26T05:46:44.241Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "firecrawl",
+  "name": "Firecrawl",
+  "type": "external-npm",
+  "source": {
+    "pkg": "firecrawl-mcp",
+    "version": "3.47.0",
+    "license": "MIT",
+    "repo": "https://github.com/mendableai/firecrawl-mcp-server"
+  },
+  "launch": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "firecrawl-mcp@3.47.0"
+    ]
+  },
+  "env": [
+    "FIRECRAWL_API_KEY"
+  ],
+  "risk": "medium",
+  "distribution": "upstream-mit",
+  "defaultEnabled": false,
+  "notes": "Verified 2026-12-23 on npm registry: firecrawl-mcp 3.47.0, MIT. Env FIRECRAWL_API_KEY. External fallback; own web covers basic fetch/scrape."
+}

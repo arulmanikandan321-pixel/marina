@@ -1,0 +1,23 @@
+{
+  "id": "chrome-devtools",
+  "name": "Chrome DevTools",
+  "type": "external-npm",
+  "source": {
+    "pkg": "chrome-devtools-mcp",
+    "version": "1.17.0",
+    "license": "BSD-3-Clause",
+    "repo": "https://github.com/ChromeDevTools/chrome-devtools-mcp"
+  },
+  "launch": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "chrome-devtools-mcp@1.17.0"
+    ]
+  },
+  "env": [],
+  "risk": "medium",
+  "distribution": "upstream-bsd",
+  "defaultEnabled": false,
+  "notes": "Verified 2026-12-23 on npm registry: chrome-devtools-mcp 1.17.0, BSD-3-Clause. External launch-only fallback; own browser-own covers local CDP automation."
+}

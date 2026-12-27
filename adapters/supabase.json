@@ -1,0 +1,26 @@
+{
+  "id": "supabase",
+  "name": "Supabase",
+  "type": "external-npm",
+  "source": {
+    "pkg": "@supabase/mcp-server-supabase",
+    "version": "0.23.0",
+    "license": "Apache-2.0",
+    "repo": "https://www.npmjs.com/package/@supabase/mcp-server-supabase"
+  },
+  "launch": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@supabase/mcp-server-supabase@0.23.0",
+      "--access-token=${env:SUPABASE_ACCESS_TOKEN}"
+    ]
+  },
+  "env": [
+    "SUPABASE_ACCESS_TOKEN"
+  ],
+  "risk": "high",
+  "distribution": "upstream-apache",
+  "defaultEnabled": false,
+  "notes": "Verified 2026-12-23 on npm registry: @supabase/mcp-server-supabase 0.23.0, Apache-2.0. Env SUPABASE_ACCESS_TOKEN. External launch-only manifest."
+}

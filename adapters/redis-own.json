@@ -1,0 +1,27 @@
+{
+  "id": "redis-own",
+  "name": "Redis (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "medium",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Own minimal RESP2 Redis client over node:net (redis:// or rediss:// only, bounded replies): ping, get, scan, info, dbsize, type, ttl, allowlisted read-only redis_command; writes (redis_set/redis_del) require allowWrite=true and interactive __confirm:true and are denied in read-only modes. Per-call url overrides are ignored unless allowUrlOverride=true. Default redis://127.0.0.1:6379 or REDIS_URL.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "qL825DPbMi58eARx68ODniGhxyocdFwzZxXABfI9U6Ub2CZzGKgGZRsVgoqUqhh5T9gUGcr7YYo+Gc9uHnRXDg==",
+      "signedAt": "2026-12-26T05:46:44.233Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

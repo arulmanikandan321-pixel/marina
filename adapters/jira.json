@@ -1,0 +1,25 @@
+{
+  "id": "jira",
+  "name": "Jira / Atlassian (remote)",
+  "type": "remote-http",
+  "source": {
+    "url": "https://mcp.atlassian.com/v1/mcp",
+    "license": "Atlassian hosted service terms",
+    "repo": "https://www.atlassian.com"
+  },
+  "launch": {
+    "command": "remote",
+    "args": [
+      "https://mcp.atlassian.com/v1/mcp"
+    ]
+  },
+  "env": [
+    "ATLASSIAN_API_TOKEN",
+    "ATLASSIAN_EMAIL",
+    "ATLASSIAN_SITE_URL"
+  ],
+  "risk": "medium",
+  "distribution": "hosted-terms",
+  "defaultEnabled": false,
+  "notes": "Verified 2026-12-23: hosted Atlassian MCP endpoint reachable (HTTP 401 OAuth Bearer required, resource metadata / OAuth protected resource). Configure Authorization/Bearer header via adapters.jira.headers (supports ${env:VAR}); env ATLASSIAN_API_TOKEN/EMAIL/SITE_URL for API-token setups."
+}

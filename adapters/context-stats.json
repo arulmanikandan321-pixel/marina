@@ -1,0 +1,27 @@
+{
+  "id": "context-stats",
+  "name": "Context stats (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "low",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Replaces context-compress.js; repo walk + import extraction, configurable root.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "tdPKdXIbFUGPA2Q7GsGo2PrNkkMDNyzKGqON6rR/oqSOUaqzp40Jtz0JigAEIVXdqwAmSomEh/LRj3KKVknNCg==",
+      "signedAt": "2026-12-26T05:46:44.199Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

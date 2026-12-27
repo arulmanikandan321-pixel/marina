@@ -1,0 +1,23 @@
+{
+  "id": "railway",
+  "name": "Railway",
+  "type": "remote-http",
+  "source": {
+    "url": "https://mcp.railway.com/mcp",
+    "license": "Railway hosted service terms",
+    "repo": "https://docs.railway.com/cli/mcp"
+  },
+  "launch": {
+    "command": "remote",
+    "args": [
+      "https://mcp.railway.com/mcp"
+    ]
+  },
+  "env": [
+    "RAILWAY_API_TOKEN"
+  ],
+  "risk": "medium",
+  "distribution": "hosted-terms",
+  "defaultEnabled": false,
+  "notes": "Verified 2026-12-23: hosted Railway MCP endpoint reachable (HTTP 401 OAuth Bearer required, resource metadata https://mcp.railway.com/.well-known/oauth-protected-resource/mcp). Deprecated npm @railway/mcp-server superseded by Railway CLI mcp / hosted endpoint. Configure Authorization header via adapters.railway.headers (supports ${env:VAR}); env RAILWAY_API_TOKEN."
+}

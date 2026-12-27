@@ -1,0 +1,24 @@
+{
+  "id": "serena",
+  "name": "Serena (user-installed, GPL)",
+  "type": "external-pypi",
+  "source": {
+    "pkg": "serena-agent",
+    "version": "2.1.0",
+    "license": "GPL-3.0-or-later",
+    "repo": "https://github.com/oraios/serena"
+  },
+  "launch": {
+    "command": "serena",
+    "args": [
+      "start-mcp-server",
+      "--project",
+      "${PROJECT_DIR}"
+    ]
+  },
+  "env": [],
+  "risk": "medium",
+  "distribution": "upstream-gpl-DO-NOT-BUNDLE",
+  "defaultEnabled": false,
+  "notes": "NEVER bundled/copied in Marina packages or images. User installs separately (e.g. uv tool install serena-agent); Marina only connects over MCP stdio. Default context exposes ~30 tools; custom args (e.g. --context=opencode-full) can override launch args in config."
+}

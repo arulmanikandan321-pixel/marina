@@ -1,0 +1,27 @@
+{
+  "id": "deps-audit",
+  "name": "Dependency & supply-chain audit (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "low",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Offline manifest audit (unpinned/remote deps, install hooks, typosquat candidates, licenses) + optional OSV vulnerability queries, npm/PyPI registry package risk profile, install-script scan, license audit and offline CycloneDX SBOM generation.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "el8qlCVjeEE0l5AF/1dZvk6gkCsWCaTPoB61lwGQPiXYsDjufEfEbNYLdZo7Pgou6e8QWdkykJcGat2umGw9BQ==",
+      "signedAt": "2026-12-26T05:46:44.202Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

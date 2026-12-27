@@ -1,0 +1,27 @@
+{
+  "id": "git-own",
+  "name": "Git (Marina own fallback)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "low",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Own clean-room git adapter (MIT), 44 tools: status, status_files (structured porcelain v2 staged/unstaged/untracked/conflicts), show_commit (structured metadata + files), tag_info, branch_contains, rev_count, diff/staged/unstaged, diff_refs, diff_name_status, commit_files, ls_tree, log, log_range, file_history, search_commits (pickaxe/regex), describe, reflog, branch, branch_list, branch_info (upstream ahead/behind), tags, ls_files, show_file (file at ref/line range), remotes, worktrees, stash_list, stash_show, merge_base, show, blame (whole file or 1-based line range), commit, add, reset, create_branch, checkout, diff_stats, file_at_rev, changed_files, fetch, stash_save, branch_delete, tag_create.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "+h+F3nwQr+utq/u0y9nEGw//7qIFY/486pb37i2Ed07Bu81lrZMt/z3xXkOBJ8lteWeAHEJr3CnutyifPIxUAA==",
+      "signedAt": "2026-12-26T05:46:44.216Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

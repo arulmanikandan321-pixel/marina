@@ -1,0 +1,30 @@
+{
+  "id": "sentry-own",
+  "name": "Sentry monitoring (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [
+    "SENTRY_AUTH_TOKEN",
+    "SENTRY_ORG"
+  ],
+  "risk": "medium",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Read-only Sentry REST API adapter: projects, issues search, issue detail, issue events, releases. Requires SENTRY_AUTH_TOKEN and SENTRY_ORG; base URL must be https:// (loopback http for local tests), responses capped at 5 MB, token redacted from errors, event user email omitted from output.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "yXv0/rTji5wdOwqR27NVRiIJCUZahISUH8QWsKY54FmlLBIJ5UqdB9ieRcE7B5fvff7QgyYf2io5eUdcmACsCA==",
+      "signedAt": "2026-12-26T05:46:44.236Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

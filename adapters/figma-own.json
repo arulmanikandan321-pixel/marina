@@ -1,0 +1,29 @@
+{
+  "id": "figma-own",
+  "name": "Figma design tokens (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [
+    "FIGMA_ACCESS_TOKEN"
+  ],
+  "risk": "low",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Read-only Figma REST API adapter: file summary, nodes, components, styles, extracted design tokens (colors/typography/effects) and rendered image URLs. Requires FIGMA_ACCESS_TOKEN from config/env (per-call token arguments ignored); responses capped at 10 MB and token redacted from errors.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "ohp1EjdKObqLheaZ3GUiz8gWsgkvGKycNTRZBubd+1YPELhMpA1C4JJaTcJuO+UIB55m/RU/gLn3GyeEGMRRAg==",
+      "signedAt": "2026-12-26T05:46:44.209Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

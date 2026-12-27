@@ -1,0 +1,27 @@
+{
+  "id": "code-memory",
+  "name": "Codebase Memory / Knowledge Graph (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "low",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Persistent clean-room codebase graph: indexes files, symbols, imports, routes and tests under $MARINA_HOME/graph; search, dependencies, dependents, shortest path, cycles, related, impact and stats tools.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "lDm036HLdePMowvwAib6hXr2gR0f/Seg65ErJEFmJH0Kc7+kazuvFLKvjNVdZmRAMaA8lU3PZmFQzL/oQj+6Dw==",
+      "signedAt": "2026-12-26T05:46:44.194Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+node_modules/
+dist/
+marina.config.json
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+coverage/
+.tmp/
+.serena/
+# Marina local project state; project memories are meant to travel with the project
+.marina/*
+!.marina/memory/
+!.marina/memory/**

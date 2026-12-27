@@ -1,0 +1,27 @@
+{
+  "id": "filesystem",
+  "name": "Filesystem (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [],
+  "risk": "low",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Root-scoped read/write/list/glob/grep (31 tools incl. apply_patch unified diff with dry-run/confirm gating, dir_diff, copy_file, unified_diff, wait_for_file/change).",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "E2xEZjYvu7VElQvKBxV2ZrH9dlsblKkKAFx4oT/qFg6EjNNLw4fNQbsQhGC/xTSJlqsBAzlKXP0DTxgAbv5TBw==",
+      "signedAt": "2026-12-26T05:46:44.212Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

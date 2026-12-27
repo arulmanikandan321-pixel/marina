@@ -1,0 +1,29 @@
+{
+  "id": "github",
+  "name": "GitHub (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [
+    "GITHUB_PERSONAL_ACCESS_TOKEN?"
+  ],
+  "risk": "high",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Own GitHub REST adapter (59 tools + GitHub repo/docs MCP resources; keyless public reads, optional GITHUB_PERSONAL_ACCESS_TOKEN for private/write access). Replaces the deprecated @modelcontextprotocol/server-github upstream package; no third-party code is bundled.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "MHnQ4IJ7WSQ+jTSjDnjaIYIShj0SaB4AQK2iq6NlQxSByXR8b7UM2b6+HTqe/VVx0/nC8AzWkz69LFUFsFhKBQ==",
+      "signedAt": "2026-12-26T05:46:44.217Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

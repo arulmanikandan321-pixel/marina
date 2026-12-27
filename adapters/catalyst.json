@@ -1,0 +1,23 @@
+{
+  "id": "catalyst",
+  "name": "Zoho Catalyst (remote)",
+  "type": "remote-http",
+  "source": {
+    "url": "https://catalyst.zohomcp.in/mcp/message",
+    "license": "Proprietary service terms (Zoho)",
+    "repo": "https://www.zoho.com/catalyst/"
+  },
+  "launch": {
+    "command": "remote",
+    "args": [
+      "https://catalyst.zohomcp.in/mcp/message"
+    ]
+  },
+  "env": [
+    "CATALYST_OAUTH?"
+  ],
+  "risk": "medium",
+  "distribution": "hosted-terms",
+  "defaultEnabled": false,
+  "notes": "Opt-in only, user Zoho account; never proxy or re-host."
+}

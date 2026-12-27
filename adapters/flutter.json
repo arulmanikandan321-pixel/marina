@@ -1,0 +1,29 @@
+{
+  "id": "flutter",
+  "name": "Flutter (Marina own)",
+  "type": "own",
+  "source": {
+    "license": "MIT",
+    "repo": "marina (this repo)"
+  },
+  "launch": {
+    "command": "builtin",
+    "args": []
+  },
+  "env": [
+    "FLUTTER_ROOT?"
+  ],
+  "risk": "medium",
+  "distribution": "own",
+  "defaultEnabled": true,
+  "notes": "Replaces flutter-tools.js; tool path from config not hard-coded. pub_get/clean/dart_format/dart_fix require adapters.flutter.allowWrite=true; path args confined to allowed roots and must not start with -; read-only modes deny test/pub_get/clean/format/fix while analyze/doctor/devices/format_check/dart_analyze remain available.",
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "keyId": "ed25519:f9872706f8291f7790be8f3d0a967fc8",
+      "value": "g+rdY1K01RqSo5Ce0GH3AKZ8rSr+GtVLptyBPuKRw9rnU03Gg1UcftVCgAJFLMrDhvqtnuZ1xK8tx5qD7nJ9Bw==",
+      "signedAt": "2026-12-26T05:46:44.214Z",
+      "publisher": "Marina Team"
+    }
+  ]
+}

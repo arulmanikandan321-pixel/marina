@@ -1,0 +1,25 @@
+{
+  "id": "vercel",
+  "name": "Vercel",
+  "type": "external-npm",
+  "source": {
+    "pkg": "vercel-mcp",
+    "version": "0.0.7",
+    "license": "MIT",
+    "repo": "https://www.npmjs.com/package/vercel-mcp"
+  },
+  "launch": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "vercel-mcp@0.0.7"
+    ]
+  },
+  "env": [
+    "VERCEL_TOKEN"
+  ],
+  "risk": "medium",
+  "distribution": "upstream-mit",
+  "defaultEnabled": false,
+  "notes": "Verified 2026-12-23 on npm registry: vercel-mcp 0.0.7, MIT. Env VERCEL_TOKEN. External launch-only manifest."
+}

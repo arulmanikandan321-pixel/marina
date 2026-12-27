@@ -1,0 +1,23 @@
+{
+  "id": "next-devtools",
+  "name": "Next.js DevTools",
+  "type": "external-npm",
+  "source": {
+    "pkg": "next-devtools-mcp",
+    "version": "0.4.2",
+    "license": "MIT",
+    "repo": "https://www.npmjs.com/package/next-devtools-mcp"
+  },
+  "launch": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "next-devtools-mcp@0.4.2"
+    ]
+  },
+  "env": [],
+  "risk": "low",
+  "distribution": "upstream-mit",
+  "defaultEnabled": false,
+  "notes": "Verified 2026-12-23 on npm registry: next-devtools-mcp 0.4.2, MIT. External launch-only manifest."
+}

@@ -1,0 +1,30 @@
+---
+name: Bug report
+about: Something in Marina is broken or misleading
+title: "[bug] "
+labels: ["bug"]
+---
+
+**What happened**
+A clear description of the bug.
+
+**Expected**
+What you expected instead.
+
+**Steps to reproduce**
+1. `marina ...`
+2. ...
+
+**Environment**
+- OS: (Windows/Linux/macOS, version)
+- Node: `node --version`
+- Marina: `marina --version`
+- Adapter ids involved:
+
+**Output / logs**
+Paste sanitized output (no secrets/tokens!). `marina doctor` output helps.
+
+**Config snippet (redacted)**
+```json
+{ "adapters": { "filesystem": { "enabled": true } } }
+```

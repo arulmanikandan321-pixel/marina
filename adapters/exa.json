@@ -1,0 +1,25 @@
+{
+  "id": "exa",
+  "name": "Exa Search",
+  "type": "external-npm",
+  "source": {
+    "pkg": "exa-mcp-server",
+    "version": "3.7.0",
+    "license": "MIT",
+    "repo": "https://github.com/exa-labs/exa-mcp-server"
+  },
+  "launch": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "exa-mcp-server@3.7.0"
+    ]
+  },
+  "env": [
+    "EXA_API_KEY"
+  ],
+  "risk": "low",
+  "distribution": "upstream-mit",
+  "defaultEnabled": false,
+  "notes": "Verified 2026-12-23 on npm registry: exa-mcp-server 3.7.0, MIT. Env EXA_API_KEY; own web_search also supports EXA_API_KEY."
+}
