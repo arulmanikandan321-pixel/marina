@@ -22,7 +22,7 @@
 | 7 | `context7` | remote `https://mcp.context7.com/mcp` (Upstash Context7) | hosted | Service terms, not a code license | `HOSTED-TERMS` | URL adapter, opt-in, user's own account/terms. Never mirror/scrape. |
 | 8 | `code-tools` | local `scripts/mcp-code-tools/server.js` | OWN | `OWN` | `OWN` | Own adapter (`code-tools`, 39 tools): generic clean-room rewrite shipped (no project paths, no "replacement for Serena" wording/branding), MIT header. |
 | 9 | `mcp-http` | local `scripts/mcp-http/server.js` | OWN | `OWN` | `OWN` | Own adapter (`http-client`), generic. |
-| 10 | `db-query` | local `~/.opencode/mcp/db-query.js` | OWN | `OWN` | `OWN` | Own adapter (`db-query`, 18 tools): genericized (no hard-coded delivery_app paths/exe paths); wraps user Prisma/psql. |
+| 10 | `db-query` | local `~/.opencode/mcp/db-query.js` | OWN | `OWN` | `OWN` | Own adapter (`db-query`, 18 tools): genericized (no hard-coded project paths/exe paths); wraps user Prisma/psql. |
 | 11 | `dev-tools` | local `~/.opencode/mcp/dev-tools.js` | OWN | `OWN` | `OWN` | Own adapter (`dev-tools`, 21 tools): genericized and shipped (health, ports, node_check, npm ls/outdated/audit, package scripts, targeted tests, tsc, semgrep); see also the own `dev-tools` row below. |
 | 12 | `powershell-ex` | local `~/.opencode/mcp/powershell-ex.js` | OWN | `OWN` | `OWN` | Own adapter (`powershell`, 7 tools): generic exe discovery; Windows-first. |
 | 13 | `serena-extra-tools` | local `~/.opencode/mcp/serena-extra-tools.js` | OWN | `OWN` | `OWN` | Own adapter (`file-tools`, 11 tools) — renamed (no "Serena" in the name), genericized paths. |
@@ -52,7 +52,7 @@ Every manifest in `adapters/` is covered by a numbered audit row above or by thi
 - Marina core, dashboard UI, docs: **MIT**.
 - Manifests in `adapters/` describing external servers: metadata only (id, package, command, env schema, license, risk) - no source.
 - At install time, `marina install-adapters` may fetch **permissive** external packages (`upstream-mit` / `upstream-apache` / `upstream-bsd`) from npm/PyPI into the user's `$MARINA_HOME/adapters` (outside the source tree/tarball) and launches them as separate processes. GPL adapters are skipped by default; an explicit user opt-in (`--include-gpl`) may fetch the upstream package into the same user-local area, still never copied/bundled into Marina source, tarball, or Docker image. The Dockerfile image contains Marina's own code plus the bundled skills library (`resources/`, per-skill licenses — see NOTICE.md), but still no third-party MCP server code; run `marina install-adapters` inside a container/volume if desired.
-- **Not included:** any `UPSTREAM-GPL` source or binary in Marina's source/package/image, any `HOSTED-TERMS` endpoint as a default, any `UPSTREAM-VERIFY` server, any project-proprietary script/path from delivery_app.
+- **Not included:** any `UPSTREAM-GPL` source or binary in Marina's source/package/image, any `HOSTED-TERMS` endpoint as a default, any `UPSTREAM-VERIFY` server, any project-proprietary script/path.
 
 ## Clean-room rules for overlapping features
 

@@ -246,6 +246,25 @@ test('atomic write: new files are 0600 on POSIX (existing files keep their mode)
   } finally { rmDir(dir); }
 });
 
+test('distribution stays MIT-clean and generic: no active project config, no GPL skills, no project-specific skills', () => {
+  const { execFileSync } = require('node:child_process');
+  const root = path.join(__dirname, '..');
+  const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
+  assert.match(read('LICENSE'), /^MIT License/);
+  assert.equal(JSON.parse(read('package.json')).license, 'MIT');
+  assert.match(read('.gitignore'), /^marina\.config\.json$/m);
+  assert.match(read('.gitignore'), /^\.marina\/$/m);
+  let tracked = '';
+  try { tracked = execFileSync('git', ['ls-files', 'marina.config.json', '.marina'], { cwd: root, encoding: 'utf8' }).trim(); } catch (_) { /* git absent */ }
+  assert.equal(tracked, '', 'active project config/state must never be committed');
+  const skillsRoot = path.join(root, 'resources', 'skills');
+  const notice = read('resources/skills/NOTICE.md');
+  assert.ok(!/GPL|AGPL|SSPL|EUPL|CPAL/i.test(notice), 'no copyleft skills in the bundled library');
+  for (const d of fs.readdirSync(skillsRoot, { withFileTypes: true })) {
+    if (d.isDirectory()) assert.ok(!/^delivery[-_]/i.test(d.name), 'no project-specific skill shipped: ' + d.name);
+  }
+});
+
 test('provenance docs stay honest: bundled skills documented, no-vendoring claim scoped to MCP servers', () => {
   const read = (p) => fs.readFileSync(path.join(__dirname, '..', p), 'utf8');
   const notice = read('NOTICE.md');

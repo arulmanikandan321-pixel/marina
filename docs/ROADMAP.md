@@ -150,5 +150,5 @@
 ## Out of scope / never
 - Copying or bundling any GPL/third-party source
 - Re-hosting Zoho Catalyst / Context7 endpoints
-- Shipping delivery_app-specific scripts or secrets
+- Shipping project-specific scripts or secrets
 - Ads inside tool results, CLI output, or local dashboard by default

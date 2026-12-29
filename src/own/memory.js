@@ -351,7 +351,7 @@ function createMemoryAdapter(cfg, ctx) {
       },
     },
     {
-      name: 'memory_list', description: 'List/search memory notes (summaries). Filter project=delivery_app returns universal notes plus that project notes only.',
+      name: 'memory_list', description: 'List/search memory notes (summaries). Filter project=my-project returns universal notes plus that project notes only.',
       inputSchema: { type: 'object', properties: { query: { type: 'string' }, tag: { type: 'string' }, project: { type: 'string', description: 'Optional project filter: notes for this project plus universal (blank project) notes. Use "all" for unfiltered.' }, limit: { type: 'number' } } },
       handler: async (a) => {
         const limit = Math.min(Math.max(Number(a.limit) || 50, 1), 500);

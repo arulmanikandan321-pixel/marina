@@ -25,9 +25,6 @@ Marina's MIT LICENSE does not relicense this content. Generated from folder cont
 | `atxp-memory` | Unspecified - see skill folder | https://docs.atxp.ai |
 | `automation` | Unspecified - see skill folder | - |
 | `avoid-loops` | Unspecified - see skill folder | - |
-| `backend-audit-fix-round` | Unspecified - see skill folder | - |
-| `backend-rate-limit-scoping` | Unspecified - see skill folder | - |
-| `backend-restart-await` | Unspecified - see skill folder | - |
 | `better-auth-best-practices` | Unspecified - see skill folder | - |
 | `bigquery-data-transfer-service` | Apache-2.0 | - |
 | `brainstorming` | Unspecified - see skill folder | - |
@@ -64,7 +61,6 @@ Marina's MIT LICENSE does not relicense this content. Generated from folder cont
 | `code-review-and-quality` | Unspecified - see skill folder | - |
 | `code-simplifier` | Unspecified - see skill folder | - |
 | `conversations` | Unspecified - see skill folder | - |
-| `coverage-fix-all` | Unspecified - see skill folder | - |
 | `create-design-system-rules` | Unspecified - see skill folder | - |
 | `create-image` | Unspecified - see skill folder | - |
 | `data-autocleaning` | Apache-2.0 | - |
@@ -74,46 +70,6 @@ Marina's MIT LICENSE does not relicense this content. Generated from folder cont
 | `dbsnp_database` | Unspecified - see skill folder | - |
 | `dbt-bigquery` | Apache-2.0 | - |
 | `debugging-and-error-recovery` | Unspecified - see skill folder | - |
-| `delivery-acceptance` | Unspecified - see skill folder | - |
-| `delivery-admin-enterprise` | Unspecified - see skill folder | - |
-| `delivery-admin-panel` | Unspecified - see skill folder | - |
-| `delivery-analytics-aggregation` | MIT | - |
-| `delivery-api-mastery` | Unspecified - see skill folder | - |
-| `delivery-app-reviewer` | Unspecified - see skill folder | - |
-| `delivery-app-settings-config` | MIT | - |
-| `delivery-app-toolkit` | Unspecified - see skill folder | - |
-| `delivery-auth-session-risk` | MIT | - |
-| `delivery-backend-core` | Unspecified - see skill folder | - |
-| `delivery-cancellation-refund-matrix` | MIT | - |
-| `delivery-capacity-slo-governance` | MIT | - |
-| `delivery-catalog-pim-gst` | MIT | - |
-| `delivery-chat-subsystem` | MIT | - |
-| `delivery-consoles` | Unspecified - see skill folder | - |
-| `delivery-documents` | Unspecified - see skill folder | - |
-| `delivery-domain-ownership` | MIT | - |
-| `delivery-driver-dispatch-assignment` | MIT | - |
-| `delivery-enterprise-audit` | Unspecified - see skill folder | - |
-| `delivery-flow-validator` | Unspecified - see skill folder | - |
-| `delivery-flutter-frontend` | Unspecified - see skill folder | - |
-| `delivery-infrastructure` | Unspecified - see skill folder | - |
-| `delivery-inventory-reservation` | MIT | - |
-| `delivery-knowledge-graph` | Unspecified - see skill folder | - |
-| `delivery-kv-financial-policy` | MIT | - |
-| `delivery-llm-endpoints` | Unspecified - see skill folder | - |
-| `delivery-notifications-fcm-email` | MIT | - |
-| `delivery-offline-idempotency` | MIT | - |
-| `delivery-order-lifecycle` | Unspecified - see skill folder | - |
-| `delivery-payment-finance` | Unspecified - see skill folder | - |
-| `delivery-penny-split-gst` | MIT | - |
-| `delivery-promo-loyalty-growth` | MIT | - |
-| `delivery-rbac-hierarchy` | MIT | - |
-| `delivery-realtime` | Unspecified - see skill folder | - |
-| `delivery-security-scan` | Unspecified - see skill folder | - |
-| `delivery-seeds-and-fixtures` | MIT | - |
-| `delivery-shop-srs` | Unspecified - see skill folder | - |
-| `delivery-test-control` | Unspecified - see skill folder | - |
-| `delivery-test-engineer` | Unspecified - see skill folder | - |
-| `delivery-zones-geo` | MIT | - |
 | `deploy-diagnosis` | Unspecified - see skill folder | - |
 | `design-then-build` | Unspecified - see skill folder | - |
 | `develop-web-game` | Apache-2.0 | - |
@@ -287,7 +243,6 @@ Marina's MIT LICENSE does not relicense this content. Generated from folder cont
 | `vercel-react-best-practices` | MIT | - |
 | `web-perf` | Unspecified - see skill folder | - |
 | `web-ui-ux` | Unspecified - see skill folder | - |
-| `webadmin-darkmode-audit` | Unspecified - see skill folder | - |
 | `webapp-testing` | Apache-2.0 | - |
 | `whatsapp-bot-scaffold` | Unspecified - see skill folder | - |
 | `whatsapp-brazil-knowledge` | Unspecified - see skill folder | - |

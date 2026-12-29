@@ -1887,7 +1887,7 @@ function playgroundIsMutatingTool(tool){
 }
 function playgroundCurrentProject(){
   try{ if(typeof CURRENT_PROJECT_NAME!=='undefined'&&CURRENT_PROJECT_NAME)return CURRENT_PROJECT_NAME; }catch(_){}
-  return 'delivery_app';
+  return '';
 }
 function playgroundActiveSpecFeature(){
   try{
@@ -5300,7 +5300,7 @@ const GLOSSARY=[
 ];
 const NEWBIE_SECTION_GUIDES={
   "sec-overview":{title:"What am I looking at?",what:"This is Marina's health dashboard. It shows whether the app is running, how many tools are available and which project is active. You do not need to change anything here to use your agent.",steps:["Green or blue badges mean things are working.","Current Configuration shows the active project, language helpers, active modes and agent context.","If something looks wrong, open System Health or ask an agent: Check Marina health and explain the problem."],terms:["Adapter","Tool","Policy","Context"]},
-  "sec-memory":{title:"What is Memory for?",what:"Memory is a notepad of facts your agents should remember between chats, like how to run tests or important project rules.",steps:["Add short notes such as: Tests run with npm test.","Leave Project blank for rules that suit all projects, or type a project name (for example delivery_app) so agents load that note only in that project.","Agents with memory tools can read these notes later.","Delete a note any time; nothing else is affected."],terms:["Memory","Resource"]},
+  "sec-memory":{title:"What is Memory for?",what:"Memory is a notepad of facts your agents should remember between chats, like how to run tests or important project rules.",steps:["Add short notes such as: Tests run with npm test.","Leave Project blank for rules that suit all projects, or type a project name (for example my-project) so agents load that note only in that project.","Agents with memory tools can read these notes later.","Delete a note any time; nothing else is affected."],terms:["Memory","Resource"]},
   "sec-workspace":{title:"Projects, modes and contexts?",what:"Projects are folders agents may work in. Modes decide how much an agent may do without asking. Context tells Marina which agent app you use.",steps:["Beginners: use interactive mode so risky actions ask first; planning is read-only (deny-list based).","Switch project only to the folder you want the agent to work on.","Changing modes never deletes files."],terms:["Project / Workspace","Mode","Context","Policy"]},
   "sec-adapters":{title:"What are adapters?",what:"Adapters are connectors that give Marina groups of tools. Built-in adapters work on this computer; external ones are optional add-ons.",steps:["Keep built-in adapters enabled for normal coding tasks.","You can turn an adapter off without uninstalling anything.","If you do not recognise an external adapter, leave it off."],terms:["Adapter","Tool"]},
   "sec-lsp":{title:"What are language servers?",what:"Language servers are optional coding helpers per language. They find errors, explain code and power safe renames. Marina has 79 recipes and can install many automatically.",steps:["Click the i icon on any row for plain help, commands and settings.","Install buttons download into Marina's own folder; no admin rights needed.","Manual rows have a Run button for your detected operating system.","Refactors preview first and only change files when apply is true."],terms:["LSP / Language Server","Diagnostics","Symbol","Refactor","Preview / Apply"]},
