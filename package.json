@@ -47,6 +47,25 @@
     "mcp-host",
     "mcp-gateway",
     "dashboard",
-    "tools"
-  ]
+    "tools",
+    "mcp-server",
+    "mcp-client",
+    "mcp-proxy",
+    "ai-agent",
+    "llm",
+    "nodejs",
+    "claude",
+    "opencode",
+    "cursor",
+    "local-first",
+    "developer-tools",
+    "automation",
+    "code-intelligence",
+    "lsp",
+    "open-source"
+  ],
+  "homepage": "https://github.com/arulmanikandan321-pixel/marina#readme",
+  "bugs": {
+    "url": "https://github.com/arulmanikandan321-pixel/marina/issues"
+  }
 }

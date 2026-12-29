@@ -1,5 +1,7 @@
 # Marina
 
+[![CI](https://github.com/arulmanikandan321-pixel/marina/actions/workflows/ci.yml/badge.svg)](https://github.com/arulmanikandan321-pixel/marina/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Node >= 20](https://img.shields.io/badge/node-%3E%3D20-brightgreen)](package.json)
+
 **Marina** is a free, open-source **own-first MCP host / aggregator + dashboard**: one place to run, route, govern and inspect your MCP servers (Git, Docker, Postgres, Playwright, Context7, …) with a single MCP endpoint and a local web dashboard.
 
 - **License:** MIT (this project's own code only)
