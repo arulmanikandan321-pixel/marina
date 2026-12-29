@@ -95,6 +95,7 @@ const RELEASE_SPECS = {
     'win32-x64': 'clangd-windows-23.1.0.zip',
     'linux-x64': 'clangd-linux-23.1.0.zip',
     'darwin-x64': 'clangd-mac-23.1.0.zip',
+    'darwin-arm64': 'clangd-mac-23.1.0.zip', // universal macOS asset
   }, 'clangd'),
   kotlin: gh('fwcd', 'kotlin-language-server', '1.3.13', {
     'win32-x64': 'server.zip', 'win32-arm64': 'server.zip',

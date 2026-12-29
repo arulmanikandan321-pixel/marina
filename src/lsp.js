@@ -1568,7 +1568,7 @@ function createLspService(cfg, ctx) {
         const existing = sessions.get(recipe.id);
         if (existing) return existing;
         await enforcePoolLimit(recipe.id);
-        const created = new LspSession(recipe, { cfg, projectDir, roots: rootList });
+        const created = new LspSession(recipe, { cfg, projectDir, roots: realRoots });
         sessions.set(recipe.id, created);
         return created;
       });

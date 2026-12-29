@@ -22,7 +22,7 @@ test('CLI init --enable enables requested adapters and rejects unknown ids', () 
     assert.equal(cfg.adapters['file-tools'].enabled, true);
     assert.equal(cfg.adapters['code-tools'].enabled, true);
     assert.equal(cfg.adapters.filesystem.enabled, true);
-    assert.deepEqual(cfg.adapters.filesystem.roots, [dir]);
+    assert.deepEqual(cfg.adapters.filesystem.roots.map((r) => fs.realpathSync(r)), [fs.realpathSync(dir)]);
 
     // Refuses to overwrite without --force.
     const r2 = spawnSync(process.execPath, [BIN, 'init', '--enable', 'git'], { cwd: dir, encoding: 'utf8' });

@@ -695,7 +695,7 @@ test('Dashboard LSP APIs: language-based release dry-run, live smoke route, reci
     assert.equal(manualServers.filter((s) => s.manualRun && s.manualRun.os === detectedOs && s.manualRun.command).length, 24);
     assert.equal(stDash.servers.filter((s) => s.installer.kind !== 'manual' && s.manualRun).length, 0);
     const swiftEntry = stDash.servers.find((s) => s.id === 'swift');
-    assert.ok(swiftEntry.manualRun.index >= 0 && /swift|winget|sourcekit/i.test(swiftEntry.manualRun.command));
+    assert.ok(swiftEntry.manualRun.index >= 0 && /swift|winget|sourcekit|xcode-select/i.test(swiftEntry.manualRun.command));
     const freshGuide = await (await fetch(dash.url + '/api/lsp/guide?server=swift')).json();
     const swiftCmd = freshGuide.commands[detectedOs].find((x) => x.index === swiftEntry.manualRun.index);
     assert.ok(swiftCmd && swiftCmd.runnable && swiftCmd.command === swiftEntry.manualRun.command);
