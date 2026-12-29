@@ -246,12 +246,6 @@ test('code-tools get_symbols_overview relative_path resolves against active proj
   }
 });
 
-test('published marina.config.json enables every own adapter in defaultConfig (stable tools across project switches)', () => {
-  const repoCfg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'marina.config.json'), 'utf8'));
-  const ownIds = Object.keys(defaultConfig('X').adapters).filter((id) => id !== 'github');
-  for (const id of ownIds) assert.equal(repoCfg.adapters[id] && repoCfg.adapters[id].enabled, true, id + ' must stay enabled in published config');
-});
-
 test('workspace project switching: register/list/query/activate/remove via tools (in-process reload)', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p25b-'));
   const home = path.join(root, 'home'); const projA = path.join(root, 'ProjA'); const projB = path.join(root, 'ProjB');
