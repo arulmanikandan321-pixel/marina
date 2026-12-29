@@ -162,6 +162,7 @@ const RELEASE_SPECS = {
     'win32-x64': 'tcl-lsp-server-x86_64-pc-windows-msvc.exe',
     'linux-x64': 'tcl-lsp-server-x86_64-unknown-linux-gnu',
     'darwin-x64': 'tcl-lsp-server-x86_64-apple-darwin',
+    'darwin-arm64': 'tcl-lsp-server-aarch64-apple-darwin',
   }, 'tcl-lsp'),
   jsonnet: gh('grafana', 'jsonnet-language-server', 'v0.18.0', {
     'win32-x64': 'jsonnet-language-server_0.18.0_windows_amd64.exe',
@@ -181,6 +182,7 @@ const RELEASE_SPECS = {
     'win32-x64': 'omnisharp-win-x64.zip',
     'linux-x64': 'omnisharp-linux-x64.zip',
     'darwin-x64': 'omnisharp-osx-x64.zip',
+    'darwin-arm64': 'omnisharp-osx-arm64.zip',
   }, 'OmniSharp'),
   dart: {
     version: 'latest-stable',
