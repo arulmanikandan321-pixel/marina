@@ -29,7 +29,7 @@ function createMcpHandler(marina, opts = {}) {
         return reply({
           protocolVersion: negotiated,
           capabilities: {
-            tools: { listChanged: false },
+            tools: { listChanged: true },
             resources: { subscribe: false, listChanged: false },
             prompts: { listChanged: false },
           },
@@ -322,7 +322,14 @@ function serveStdio(marina, opts = {}) {
         continue;
       }
       Promise.resolve(handler.handleMessage(msg))
-        .then((resp) => { if (resp) send(resp); })
+        .then((resp) => {
+          if (resp) send(resp);
+          // Project activation reloads adapters and can change tools/list; notify stdio clients.
+          const called = msg && msg.method === 'tools/call' && msg.params && String(msg.params.name || '');
+          if (resp && resp.result && !resp.result.isError && /(^|_)(workspace_|marina_)?activate_project$/.test(called)) {
+            send({ jsonrpc: '2.0', method: 'notifications/tools/list_changed' });
+          }
+        })
         .catch((e) => {
           if (msg && typeof msg === 'object' && msg.id !== undefined) {
             send({ jsonrpc: '2.0', id: msg.id, error: { code: -32603, message: e && e.message ? e.message : String(e) } });

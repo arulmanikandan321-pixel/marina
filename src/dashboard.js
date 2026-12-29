@@ -1601,12 +1601,13 @@ function startDashboard(initialMarina, opts = {}) {
         if (!rel || rel.startsWith('.') || !rel.toLowerCase().endsWith('.md')) return send(400, { ok: false, error: 'path must name a markdown file under .specify/' });
         const checked = specKitRealRoot(marina);
         if (!checked.ok) return send(checked.code, { ok: false, error: checked.error });
-        const { specRoot, realRoot, norm } = checked;
-        const abs = path.resolve(specRoot, rel);
-        if (!norm(abs).startsWith(norm(realRoot) + path.sep)) return send(400, { ok: false, error: 'path escapes the .specify directory' });
+        const { realRoot, norm } = checked;
+        // Build from the resolved root so symlinked OS temp dirs (macOS /var -> /private/var) match.
+        const abs = path.resolve(realRoot, rel);
+        if (!specKitInsideRealRoot(realRoot, abs, norm)) return send(400, { ok: false, error: 'path escapes the .specify directory' });
         try {
           const realAbs = fs.realpathSync(abs);
-          if (!norm(realAbs).startsWith(norm(realRoot) + path.sep)) return send(400, { ok: false, error: 'path escapes the .specify directory' });
+          if (!specKitInsideRealRoot(realRoot, realAbs, norm)) return send(400, { ok: false, error: 'path escapes the .specify directory' });
           const st = fs.statSync(realAbs);
           if (!st.isFile()) return send(404, { ok: false, error: 'not a file: ' + normalized });
           if (st.size > 256 * 1024) return send(400, { ok: false, error: 'file too large (max 256 KB)' });

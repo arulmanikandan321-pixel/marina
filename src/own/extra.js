@@ -1895,7 +1895,12 @@ function createCodeToolsAdapter(cfg, ctx) {
   const refsBase = tools.find((t) => t.name === 'find_references');
   if (outlineBase && findSymBase && refsBase) {
     tools.push(
-      { name: 'get_symbols_overview', description: 'Overview of symbols in a file (compatibility name for file_outline).', inputSchema: { type: 'object', properties: { path: { type: 'string' }, relative_path: { type: 'string' } }, additionalProperties: true }, handler: async (a) => outlineBase.handler({ ...(a || {}), path: (a && (a.path || a.relative_path)) || '' }) },
+      { name: 'get_symbols_overview', description: 'Overview of symbols in a file (compatibility name for file_outline).', inputSchema: { type: 'object', properties: { path: { type: 'string' }, relative_path: { type: 'string' } }, additionalProperties: true }, handler: async (a) => {
+        const raw = (a && (a.path || a.relative_path)) || '';
+        // relative_path is relative to the active project, not the MCP process cwd.
+        const resolved = raw && !path.isAbsolute(raw) ? path.resolve(ctx.projectDir || roots[0] || process.cwd(), raw) : raw;
+        return outlineBase.handler({ ...(a || {}), path: resolved });
+      } },
       { name: 'find_declaration', description: 'Find declarations of a symbol (compatibility name for find_symbol).', inputSchema: { type: 'object', properties: { name: { type: 'string' }, name_path: { type: 'string' }, path: { type: 'string' }, maxResults: { type: 'number' } }, additionalProperties: true }, handler: async (a) => {
         const nm = (a && (a.name || a.name_path)) ? String(a.name || a.name_path).split('/').pop() : '';
         return findSymBase.handler({ ...(a || {}), name: nm });

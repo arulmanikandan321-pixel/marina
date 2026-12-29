@@ -220,6 +220,38 @@ test('own aliases: memory CRUD names, filesystem line/edit aliases, semantic sym
   }
 });
 
+test('code-tools get_symbols_overview relative_path resolves against active project, not process cwd', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p25c-'));
+  const proj = path.join(root, 'proj'); const otherCwd = path.join(root, 'other');
+  fs.mkdirSync(proj, { recursive: true }); fs.mkdirSync(otherCwd, { recursive: true });
+  fs.writeFileSync(path.join(proj, 'sample.js'), 'function alpha() { return 1; }\n');
+  const cfg = defaultConfig(proj); cfg.audit = { enabled: false };
+  cfg.adapters = { 'code-tools': { enabled: true, roots: [proj] }, workspace: { enabled: true } };
+  const prevCwd = process.cwd();
+  const marina = new Marina(cfg, { projectDir: proj, log: () => {} });
+  try {
+    await marina.init();
+    process.chdir(otherCwd);
+    const ov = await marina.call('code_tools_get_symbols_overview', { relative_path: 'sample.js' });
+    assert.ok(!ov.isError, ov.content && ov.content[0] && ov.content[0].text);
+    assert.match(ov.content[0].text, /alpha/);
+    // Absolute paths outside the active project remain refused.
+    const bad = await marina.call('code_tools_get_symbols_overview', { relative_path: path.join(otherCwd, 'sample.js') });
+    assert.equal(bad.isError, true);
+    assert.match(bad.content[0].text, /outside allowed roots/);
+  } finally {
+    process.chdir(prevCwd);
+    marina.stop();
+    rmDir(root);
+  }
+});
+
+test('published marina.config.json enables every own adapter in defaultConfig (stable tools across project switches)', () => {
+  const repoCfg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'marina.config.json'), 'utf8'));
+  const ownIds = Object.keys(defaultConfig('X').adapters).filter((id) => id !== 'github');
+  for (const id of ownIds) assert.equal(repoCfg.adapters[id] && repoCfg.adapters[id].enabled, true, id + ' must stay enabled in published config');
+});
+
 test('workspace project switching: register/list/query/activate/remove via tools (in-process reload)', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p25b-'));
   const home = path.join(root, 'home'); const projA = path.join(root, 'ProjA'); const projB = path.join(root, 'ProjB');

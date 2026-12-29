@@ -330,7 +330,8 @@ test('marina mcp auto-starts dashboard + popup hook when MARINA_AUTO_DASHBOARD=1
     assert.ok(url, 'dashboard URL not printed. stderr=' + err);
     const st = await (await fetch(url + '/api/status')).json();
     assert.equal(st.ok, true);
-    assert.equal(st.projectDir, dir);
+    // macOS resolves /var to /private/var for process.cwd(); compare the real directory.
+    assert.equal(fs.realpathSync(st.projectDir), fs.realpathSync(dir));
     // MCP stdio still works alongside the auto-started dashboard.
     child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2024-11-05', capabilities: {}, clientInfo: { name: 't', version: '1' } } }) + '\n');
     const initDeadline = Date.now() + 5000;

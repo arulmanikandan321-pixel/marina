@@ -177,6 +177,37 @@ test('stdio serve: oversized line rejected with error while next message still w
   assert.deepEqual(lines[1].result, {});
 });
 
+test('stdio MCP advertises tools/list_changed and notifies clients after activate_project', async () => {
+  const init = await createMcpHandler(stubMarina()).handleMessage({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} });
+  assert.equal(init.result.capabilities.tools.listChanged, true);
+  const script = `const {serveStdio}=require(${JSON.stringify(path.join(__dirname, '..', 'src', 'mcpServer'))}); serveStdio({listTools:()=>[],listResources:()=>[],listPrompts:()=>[],readResource:async()=>null,getPrompt:async()=>null,call:async(tool,args)=>tool==='workspace_activate_project'&&args&&args.__confirm?{content:[{type:'text',text:'ok'}]}:{isError:true,content:[{type:'text',text:'no'}]}});`;
+  const child = spawn(process.execPath, ['-e', script], { stdio: ['pipe', 'pipe', 'pipe'] });
+  const lines = [];
+  let buf = '';
+  await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => { child.kill(); reject(new Error('stdio child timeout: ' + JSON.stringify(lines))); }, 8000);
+    child.stdout.setEncoding('utf8');
+    child.stdout.on('data', (c) => {
+      buf += c;
+      let idx;
+      while ((idx = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, idx).trim();
+        buf = buf.slice(idx + 1);
+        if (line) lines.push(JSON.parse(line));
+      }
+      if (lines.length >= 3) { clearTimeout(timer); resolve(); }
+    });
+    child.on('error', (e) => { clearTimeout(timer); reject(e); });
+    child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'workspace_activate_project', arguments: { project: 'x', __confirm: true } } }) + '\n');
+    child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'workspace_activate_project', arguments: { project: 'y' } } }) + '\n');
+  }).finally(() => { try { child.kill(); } catch (_) { /* ignore */ } });
+  assert.equal(lines[0].id, 1);
+  assert.equal(lines[1].method, 'notifications/tools/list_changed');
+  assert.equal(lines[2].id, 2);
+  assert.equal(lines[2].result.isError, true, JSON.stringify(lines));
+  assert.equal(lines.length, 3, 'failed activation does not emit list_changed');
+});
+
 test('StdioMcpClient: spawn error resets started state; stop() rejects pending immediately', async () => {
   const missing = path.join(os.tmpdir(), 'marina-no-such-exe-' + process.pid + '-' + Date.now());
   const bad = new StdioMcpClient('bad', missing, []);

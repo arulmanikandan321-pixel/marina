@@ -119,3 +119,45 @@ test('dashboard Spec Kit artifact viewer: confined .specify file reads, traversa
     rmDir(root);
   }
 });
+
+test('dashboard Spec Kit artifact viewer accepts a symlinked project directory (macOS /var -> /private/var)', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'marina-p137sym-'));
+  const realDir = path.join(root, 'real');
+  const linkDir = path.join(root, 'link');
+  fs.mkdirSync(path.join(realDir, '.specify', 'memory'), { recursive: true });
+  fs.writeFileSync(path.join(realDir, '.specify', 'memory', 'constitution.md'), '# Project Constitution\n');
+  let linked = false;
+  try { fs.symlinkSync(realDir, linkDir, process.platform === 'win32' ? 'junction' : 'dir'); linked = true; } catch (_) { /* symlinks unavailable */ }
+  if (!linked) { rmDir(root); return; }
+  const prev = process.env.MARINA_HOME;
+  process.env.MARINA_HOME = path.join(root, 'home');
+  let marina = null; let dash = null;
+  try {
+    const cfg = {
+      version: 1, projectDir: linkDir, mode: 'editing',
+      dashboard: { host: '127.0.0.1', port: 0 },
+      adapters: { 'spec-kit': { enabled: true } },
+      policy: { default: 'allow', perTool: {} }, audit: { enabled: false },
+    };
+    const cfgPath = path.join(root, 'marina.config.json');
+    fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2));
+    marina = new Marina(cfg, { projectDir: linkDir, configPath: cfgPath, log: () => {} });
+    await marina.init();
+    dash = await startDashboard(marina, { port: 0 });
+    const r = await fetch(dash.url + '/api/spec-kit/file?path=' + encodeURIComponent('.specify/memory/constitution.md'));
+    assert.equal(r.status, 200);
+    assert.match((await r.json()).content, /Project Constitution/);
+    // A symlinked .specify inside the project is still refused.
+    fs.rmSync(path.join(realDir, '.specify'), { recursive: true, force: true });
+    const outside = path.join(root, 'outside');
+    fs.mkdirSync(outside, { recursive: true });
+    fs.symlinkSync(outside, path.join(realDir, '.specify'), process.platform === 'win32' ? 'junction' : 'dir');
+    const bad = await fetch(dash.url + '/api/spec-kit/file?path=' + encodeURIComponent('.specify/memory/constitution.md'));
+    assert.equal(bad.status, 400);
+  } finally {
+    if (dash && dash.close) { try { await dash.close(); } catch (_) { /* ignore */ } }
+    if (marina) { try { marina.stop(); } catch (_) { /* ignore */ } }
+    if (prev == null) delete process.env.MARINA_HOME; else process.env.MARINA_HOME = prev;
+    rmDir(root);
+  }
+});
