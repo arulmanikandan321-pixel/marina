@@ -1,18 +1,16 @@
----
-name: Feature / adapter request
-about: Suggest a tool, adapter or dashboard improvement
-title: "[feat] "
+name: Feature request
+description: Suggest an improvement for Marina
 labels: ["enhancement"]
----
-
-**Problem**
-What are you trying to do that Marina doesn't support yet?
-
-**Proposal**
-What should Marina do?
-
-**If requesting an adapter**
-- Upstream project URL + package name/version:
-- License (required — see `PERMISSIONS.md`):
-- Is it a local package launch (`npx`/`uvx`), a remote HTTP MCP URL, or a Marina-owned adapter?
-- Risk notes (can it write files / run shell / mutate DB / spend money?):
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / use case
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+    validations:
+      required: true
